@@ -1,0 +1,50 @@
+import type { ResenaBruta } from '../resenas'
+
+export const RESENAS_PANTALONES: Record<string, ResenaBruta[]> = {
+  'chino-arena': [
+    [5, "Daniel F.", "Madrid", 5, "40", "f", 35, "El chino definitivo", "Sarga de algodón con un punto de elastano: cómodo desde el primer día y con la caída perfecta. Mido 1,85, la 40 me queda como al modelo y el largo sin bajo es el justo.", "The definitive chino", "Cotton twill with a touch of elastane: comfortable from day one with perfect drape. I'm 1.85 m, the 40 fits like it does on the model and the length works without hemming."],
+    [5, "Sergio M.", "Valencia", 24, "42", "f", 6, "Compra repetida", "Segundo par. No hay otro chino así en este rango de precio.", "Repeat purchase", "Second pair. There isn't another chino like it in this price range."],
+    [4, "Eugenio T.", "Sevilla", 61, "38", "g", 8, "Arena clásico", "El color arena es más claro que el beige de otras marcas. Lo uso con camisa azul y mocasines marrones. Algo suelto de cintura; con cinturón queda bien.", "Classic sand", "The sand is lighter than other brands' beige. I wear it with a blue shirt and brown loafers. A bit loose in the waist; with a belt it's fine."],
+    [5, "Pau C.", "Barcelona", 94, "40", "f", 2, "Cómodo todo el día", "Cómodo todo el día.", "Comfortable all day", "Comfortable all day."],
+    [4, "Isidro B.", "Alicante", 140, "44", "f", 3, "Buen tejido", "Tejido resistente que no pierde la raya del planchado. Los bolsillos son de algodón y se sienten cuidados.", "Good fabric", "A hard-wearing fabric that holds the crease. The pockets are cotton and feel well made."],
+    [3, "Joel P.", "Zaragoza", 197, "42", "p", 14, "Se mancha fácil", "El color arena es bonito pero se mancha con facilidad. Y la 42 me quedó más justa de muslo que otros chinos. Buen producto pero con cuidado.", "Marks easily", "The sand is pretty but marks easily. And the 42 is tighter in the thigh than other chinos. A good product but handle with care."],
+    [5, "Ismael G.", "Granada", 262, "40", "f", 4, "Dos años y como nuevo", "Casi dos años de uso con lavados normales, sin perder forma.", "Two years and like new", "Almost two years of use with regular washing, and no loss of shape."],
+    [2, "Tadeo R.", "Valladolid", 340, "46", "g", 7, "El bajo es largo", "Para mi estatura (1,70) el bajo es muy largo y tuve que arreglarlo. No avisa de la longitud de pierna.", "The hem is long", "For my height (1.70 m) the leg is very long and I had to have it altered. The listing doesn't mention inside leg length."],
+    [1, "Bartolomé V.", "Cáceres", 470, "38", "p", 5, "Defecto de cremallera", "La cremallera se atascó a las tres semanas. Me la cambiaron por otro pantalón. Doy una estrella por el defecto, el resto del proceso fue correcto.", "Zip fault", "The zip jammed after three weeks. They replaced it with another pair. One star for the fault; the rest of the process was fine."],
+  ],
+  'bermuda-marino': [
+    [5, "Víctor N.", "Valencia", 13, "40", "f", 19, "La bermuda del verano", "Algodón firme que no se arruga en exceso. Mido 1,88 y la 40 queda por la rodilla, que es como me gusta. Bolsillos profundos de verdad.", "The summer bermuda", "A firm cotton that doesn't crease excessively. I'm 1.88 m and the 40 sits at the knee, just how I like it. Properly deep pockets."],
+    [4, "Salva B.", "Málaga", 48, "42", "f", 4, "Muy práctica", "Muy práctica. La uso para la playa y para cenar.", "Very practical", "Very practical. I wear it for the beach and for dinner."],
+    [5, "Hugo R.", "Palma", 90, "38", "f", 3, "Azul marino de verdad", "Un azul marino sobrio, sin brillos.", "A genuine navy", "A sober navy, no sheen."],
+    [4, "Marc L.", "Barcelona", 135, "44", "g", 5, "Algo ancha de pierna", "Bonita pero ancha de pierna; me gusta así, pero a quien prefiera ajustada le puede quedar grande.", "A little wide in the leg", "Pretty but wide in the leg; I like that, but if you prefer a slim cut it might feel large."],
+    [3, "Juanjo S.", "Sevilla", 180, "40", "p", 10, "Sale corta", "Para mi gusto (1,92) queda por encima de la rodilla. Si sois altos, mirad la guía de tallas con atención.", "Runs short", "For my taste (1.92 m) it sits above the knee. If you're tall, check the size guide carefully."],
+    [5, "Cristian P.", "Cádiz", 230, "40", "f", 2, "Sigue como el primer día", "Después de dos veranos, sin descolorido apreciable.", "Like new", "After two summers, no noticeable fading."],
+    [4, "Nando M.", "Alicante", 305, "42", "f", 1, "Cumple", "Cumple.", "Does the job", "Does the job."],
+    [2, "Aníbal Q.", "Murcia", 398, "46", "g", 6, "Cintura elástica no hay", "Me hubiera gustado una cintura con algún elástico. Es rígida al sentarte tras una comida. Mi error al no leer la ficha.", "No stretch at the waist", "I'd have liked some elastic in the waist. It's stiff when sitting after a meal. My mistake for not reading the listing."],
+  ],
+  'pantalon-pinzas-lana': [
+    [5, "Ángel M.", "Madrid", 17, "46", "f", 21, "Caída de sastrería", "Lana fría con una caída maravillosa. Las pinzas están bien marcadas y la cintura queda cómoda sentado. Mido 1,79 y la 46 me queda como al modelo, sin necesidad de bajo.", "Tailor-made drape", "Tropical wool with a wonderful drape. The pleats are well defined and the waist is comfortable when sitting. I'm 1.79 m and the 46 fits like it does on the model, with no hemming needed."],
+    [4, "Joaquín C.", "Valencia", 61, "44", "f", 5, "Muy buen pantalón", "Muy buen pantalón de vestir. Se puede llevar con americana o con jersey.", "A very good dress trouser", "A very good dress trouser. Works with a jacket or a jumper."],
+    [5, "Teodoro G.", "Sevilla", 104, "48", "f", 2, "Elegante", "Elegante y cómodo.", "Elegant", "Elegant and comfortable."],
+    [3, "Isaac N.", "Bilbao", 168, "42", "p", 9, "Pide una talla más", "Calidad de lana buena, pero ajusta de muslo con las pinzas. Si tienes pierna fuerte, mejor una talla más.", "Order a size up", "Good wool quality, but it's snug in the thigh with the pleats. If you have strong legs, better a size up."],
+    [5, "Orlando P.", "Zaragoza", 250, "46", "f", 3, "Lo uso a diario", "Lo uso a diario en la oficina. Tras un año, sin brillos.", "I wear them daily", "I wear them daily at the office. A year on, no shine."],
+    [4, "Casimiro L.", "León", 370, "44", "g", 2, "Algo ancho", "Algo ancho en la cintura, el cinturón lo arregla.", "A little wide", "A little wide at the waist; a belt fixes it."],
+  ],
+  'pantalon-pinzas-mujer': [
+    [5, "Marta S.", "Madrid", 14, "38", "f", 17, "Elegancia cómoda", "Un punto de elastano y mucha caída. Mido 1,72, como la modelo, y la 38 me queda perfecta de largo con tacón bajo.", "Comfortable elegance", "A touch of elastane and lots of drape. I'm 1.72 m, like the model, and the 38 is the perfect length with a low heel."],
+    [4, "Carla P.", "Valencia", 58, "36", "f", 4, "Muy favorecedor", "Muy favorecedor, estiliza la figura. Lo uso con blusa de lino y americana.", "Very flattering", "Very flattering, elongates the figure. I wear it with a linen blouse and a blazer."],
+    [5, "Noelia V.", "Bilbao", 109, "40", "f", 2, "Excelente", "Excelente compra.", "Excellent", "An excellent buy."],
+    [3, "Rebeca T.", "Sevilla", 177, "42", "p", 8, "La cintura aprieta", "Es bonito pero la cintura me queda algo justa; la talla 44 me sobraba y la 42 aprieta. Quizá un corte más generoso en cadera ayudaría.", "The waist is snug", "Pretty but the waist is a bit tight; the 44 was too big and the 42 pinches. Perhaps a more generous hip cut would help."],
+    [5, "Alicia D.", "Zaragoza", 260, "36", "f", 3, "Para la oficina", "Ideal para la oficina, no se arruga.", "For the office", "Ideal for the office, doesn't crease."],
+    [2, "Sandra O.", "Madrid", 385, "38", "g", 5, "Se queda corto de largo", "Para mi estatura (1,80) queda corto y descubre el tobillo. Tampoco se menciona la longitud. Mejor para estaturas medias.", "Too short in the leg", "For my height (1.80 m) it's short and shows the ankle. The length isn't mentioned either. Better for average heights."],
+  ],
+  'bermuda-mujer': [
+    [5, "Elena P.", "Valencia", 20, "38", "f", 12, "Cómoda y con estilo", "La cintura con elastano es cómoda y la bermuda cae por encima de la rodilla. Mido 1,70, como la modelo, y la 38 me queda muy bien.", "Comfortable and stylish", "The elastane waist is comfortable and the bermuda falls just above the knee. I'm 1.70 m, like the model, and the 38 fits very well."],
+    [4, "Dani R.", "Málaga", 66, "36", "f", 3, "Fresca", "Fresca y fácil de combinar.", "Cool", "Cool and easy to match."],
+    [4, "Reyes C.", "Sevilla", 118, "40", "g", 4, "Algo ancha de pierna", "Es amplia; si la quieres entallada, baja una talla.", "A little wide in the leg", "It's full; if you want a closer fit, size down."],
+    [3, "Carmen N.", "Palma", 190, "42", "p", 9, "El tejido se marca", "Es de algodón sin forro y algunos colores claros se transparentan un poco. Elige ropa interior adecuada. Corte bonito.", "The fabric shows through", "It's unlined cotton and some light colours are slightly see-through. Choose underwear accordingly. Nice cut."],
+    [5, "Sonsoles A.", "Cádiz", 270, "38", "f", 2, "Preciosa", "Preciosa y bien hecha.", "Lovely", "Lovely and well made."],
+    [5, "Anabel M.", "Alicante", 350, "36", "f", 1, "La uso cada verano", "La uso todos los veranos y sigue como nueva.", "Worn every summer", "I wear it every summer and it still looks new."],
+    [2, "Leire F.", "Bilbao", 455, "34", "g", 5, "No se ajusta a mi cintura", "Pedí la 34 y me queda enorme de cintura. Devuelta. Las tallas son muy generosas.", "Doesn't fit my waist", "I ordered the 34 and the waist is huge on me. Returned. The sizes are very generous."],
+  ],
+}

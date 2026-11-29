@@ -1,0 +1,53 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-ecru);
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  color: var(--color-marino);
+  line-height: 1.1;
+  margin: 0;
+}
+p { margin: 0; max-width: 68ch; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--color-verde); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-camel); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.contenedor { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link:focus { width: auto; height: auto; clip: auto; white-space: normal; top: 8px; left: 8px; padding: 4px 12px; background: var(--color-ecru); color: var(--color-tinta); z-index: 9999; }
+
+.boton {
+  display: inline-block; padding: 14px 28px; border-radius: var(--radio);
+  font: 500 1rem var(--font-texto); text-decoration: none; cursor: pointer;
+  border: 1px solid var(--color-verde); background: var(--color-verde); color: var(--color-ecru);
+  transition: background .2s, color .2s;
+}
+.boton:hover { background: var(--color-marino); border-color: var(--color-marino); }
+.boton--claro { background: transparent; color: var(--color-ecru); border-color: var(--color-ecru); }
+.boton--claro:hover { background: var(--color-ecru); color: var(--color-marino); border-color: var(--color-ecru); }
+.boton--principal-claro { background: var(--color-ecru); color: var(--color-marino); border-color: var(--color-ecru); }
+.boton--principal-claro:hover { background: transparent; color: var(--color-ecru); }
+
+.rayas {
+  background: repeating-linear-gradient(90deg, var(--color-marino) 0 4px, var(--color-ecru) 4px 8px);
+}
+.marcador {
+  aspect-ratio: 4 / 5; width: 100%;
+  background: var(--marcador, var(--color-marino));
+  display: grid; place-items: end start; padding: 16px;
+  color: var(--color-ecru); font-size: .875rem;
+}

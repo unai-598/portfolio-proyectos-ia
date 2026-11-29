@@ -1,0 +1,61 @@
+.rejilla-productos { list-style: none; margin: 0; padding: 0; }
+.ficha { padding: 48px 0 96px; }
+.ficha__cuerpo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; margin-top: 32px; align-items: start; }
+.galeria { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: start; }
+.galeria__principal { grid-column: 2; grid-row: 1; }
+.galeria__mini { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.galeria__mini button { display: block; width: 100%; padding: 0; border: 2px solid transparent; border-radius: var(--radio); background: none; cursor: pointer; }
+.galeria__mini button.activa { border-color: var(--color-verde); }
+.galeria__mini .marcador { padding: 0; }
+.ficha__info { display: grid; gap: 16px; position: sticky; top: 96px; }
+.ficha__info h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.ficha__precio { font-family: var(--font-titulo); font-size: 1.75rem; color: var(--color-marino); }
+.ficha__material { font-size: .9375rem; }
+.selector { border: 0; margin: 0; padding: 0; }
+.selector legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
+.colores { display: flex; gap: 10px; }
+.muestra { position: relative; cursor: pointer; }
+.muestra input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.muestra > span { display: block; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--color-marino); outline: 2px solid transparent; outline-offset: 3px; }
+.muestra input:checked + span { outline-color: var(--color-verde); }
+.muestra input:focus-visible + span { outline: 2px solid var(--color-verde); outline-offset: 3px; }
+.chip--agotada span { color: color-mix(in srgb, var(--color-tinta) 55%, var(--color-ecru)); text-decoration: line-through; border-style: dashed; }
+.chip--agotada input { cursor: not-allowed; }
+.error-campo { color: var(--color-error); margin-top: 10px; }
+.ficha__anadir { width: 100%; font-size: 1.0625rem; }
+.ficha__anadir:disabled { opacity: .6; cursor: not-allowed; }
+.ficha__aviso { min-height: 1.6em; color: var(--color-verde); }
+.ficha__nota { font-size: .9375rem; border-top: 1px solid var(--color-marino); padding-top: 14px; }
+.ficha__rel { margin-top: 96px; }
+.ficha__rel h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 28px; }
+@media (max-width: 860px) {
+  .ficha__cuerpo { grid-template-columns: 1fr; gap: 32px; }
+  .ficha__info { position: static; }
+  .galeria { grid-template-columns: 1fr; }
+  .galeria__principal { grid-column: 1; grid-row: 1; }
+  .galeria__mini { grid-column: 1; grid-row: 2; grid-template-columns: repeat(3, 72px); }
+}
+
+/* Cesta */
+.cesta { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--color-ecru); z-index: 40; display: flex; flex-direction: column; padding: 24px; box-shadow: -8px 0 24px color-mix(in srgb, var(--color-marino) 25%, transparent); }
+.cesta__cab { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--color-marino); }
+.cesta__cab h2 { font-size: 1.75rem; }
+.cesta__vacia { display: grid; gap: 20px; justify-items: start; padding-top: 32px; }
+.cesta__lista { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.cesta__linea { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-marino) 25%, transparent); }
+.cesta__img .marcador { padding: 0; }
+.cesta__nombre { font-family: var(--font-titulo); font-size: 1.25rem; color: var(--color-marino); text-decoration: none; line-height: 1.15; display: block; }
+.cesta__nombre:hover { text-decoration: underline; }
+.cesta__meta { font-size: .9375rem; margin: 4px 0 10px; }
+.cesta__precio { text-align: right; display: grid; align-content: space-between; justify-items: end; }
+.cantidad { display: inline-flex; align-items: center; border: 1px solid var(--color-marino); border-radius: var(--radio); }
+.cantidad button { background: none; border: 0; width: 36px; height: 36px; font: 500 1.125rem var(--font-texto); color: var(--color-marino); cursor: pointer; }
+.cantidad button:disabled { opacity: .4; cursor: not-allowed; }
+.cantidad span { min-width: 28px; text-align: center; }
+.cesta__pie { padding-top: 16px; display: grid; gap: 14px; }
+.cesta__envio { font-size: .9375rem; }
+.cesta__totales { margin: 0; display: grid; gap: 6px; }
+.cesta__totales div { display: flex; justify-content: space-between; }
+.cesta__totales dt, .cesta__totales dd { margin: 0; }
+.cesta__total { border-top: 1px solid var(--color-marino); padding-top: 8px; font-weight: 500; font-size: 1.125rem; }
+.cesta__comprar { width: 100%; }
