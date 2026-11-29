@@ -3,3 +3,4 @@ Allow: /
 Disallow: /cuenta
 Disallow: /finalizar
 Disallow: /restablecer
+Sitemap: https://ferrer-quintana.vercel.app/sitemap.xml
