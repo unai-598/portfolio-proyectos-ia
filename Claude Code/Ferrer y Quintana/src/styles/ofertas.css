@@ -1,0 +1,75 @@
+/* Ofertas: página /ofertas, etiqueta de descuento, precio tachado y cuenta atrás.
+   Se carga tras premium.css. Acento de oferta = --color-error (burdeos rojizo), con contraste AA sobre ecru y arena. */
+
+/* Tarjeta y etiqueta de descuento */
+.etiqueta--oferta { left: auto; right: 12px; background: var(--color-error); color: var(--color-ecru); font-weight: 600; }
+.tarjeta__precio--oferta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.tarjeta__precio--oferta strong { color: var(--color-error); font-weight: 600; }
+.tarjeta__precio--oferta s { color: color-mix(in srgb, var(--color-tinta) 75%, var(--color-ecru)); font-size: .9375rem; font-weight: 400; text-decoration-thickness: 1px; }
+
+/* Ficha */
+.ficha__precio--oferta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.ficha__precio--oferta strong { color: var(--color-error); font-weight: 600; }
+.ficha__precio--oferta s { font-size: 1.25rem; font-weight: 400; color: color-mix(in srgb, var(--color-tinta) 75%, var(--color-ecru)); }
+.ficha__dto { align-self: center; padding: 2px 12px; border-radius: var(--radio); background: var(--color-error); color: var(--color-ecru); font: 600 .9375rem var(--font-texto); }
+.ficha__ahorro { margin-top: 2px; color: var(--color-error); font-weight: 500; }
+.ficha__flash { margin: 16px 0 8px; padding: 16px 20px; border-radius: var(--radio-grande); background: var(--color-marino); color: var(--color-ecru); }
+.ficha__flash-t { font: 600 .875rem var(--font-texto); letter-spacing: .08em; margin-bottom: 10px; }
+.ficha__flash .enlace-boton { color: var(--color-ecru); }
+.ficha__flash :focus-visible { outline-color: var(--color-camel); }
+.ficha__flash-n { margin-top: 10px; font-size: .875rem; opacity: .85; }
+
+/* Cuenta atrás */
+.cuenta { display: inline-flex; gap: 10px; }
+.cuenta__celda { display: grid; justify-items: center; min-width: 88px; padding: 14px 10px 10px; border-radius: var(--radio-grande); background: var(--color-ecru); color: var(--color-marino); }
+.cuenta__num { font: 600 3.25rem/1 var(--font-titulo); font-variant-numeric: tabular-nums; }
+.cuenta__etq { margin-top: 6px; font-size: .8125rem; letter-spacing: .08em; }
+.cuenta--compacta { gap: 8px; }
+.cuenta--compacta .cuenta__celda { min-width: 64px; padding: 8px 8px 6px; box-shadow: none; }
+.cuenta--compacta .cuenta__num { font-size: 2rem; }
+
+/* Página */
+.ofertas__cab { padding: 88px 0 56px; background: var(--color-arena); }
+.ofertas__cab h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); max-width: 18ch; margin-top: 8px; }
+.ofertas__lead { margin-top: 20px; font-size: 1.1875rem; max-width: 60ch; }
+.ofertas__sobre { font: 500 .875rem var(--font-texto); letter-spacing: .04em; color: var(--color-verde); }
+.ofertas__sobre--claro { color: var(--color-arena); }
+
+.ofertas__flash { padding: 72px 0 80px; background: var(--color-verde); color: var(--color-ecru); }
+.ofertas__flash h2 { color: var(--color-ecru); font-size: clamp(2rem, 4vw, 3.25rem); margin-top: 8px; max-width: 20ch; }
+.flash__cab { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 32px; margin-bottom: 48px; }
+.flash__nota { margin-top: 14px; }
+.flash__reloj-t { font: 500 .875rem var(--font-texto); letter-spacing: .04em; margin-bottom: 10px; }
+.flash__fin { display: grid; gap: 14px; justify-items: start; padding: 20px 24px; border: 1px solid var(--color-camel); border-radius: var(--radio-grande); }
+.ofertas__flash .tarjeta__titulo, .ofertas__flash .tarjeta:hover .tarjeta__titulo { color: var(--color-ecru); }
+.ofertas__flash .tarjeta__precio, .ofertas__flash .tarjeta__precio--oferta strong { color: var(--color-ecru); }
+.ofertas__flash .tarjeta__precio--oferta s { color: color-mix(in srgb, var(--color-ecru) 80%, var(--color-verde)); }
+.ofertas__rejilla { list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(4, 1fr); }
+.ofertas__flash .ofertas__rejilla { grid-template-columns: repeat(5, 1fr); }
+
+.ofertas__temporada { padding: 88px 0 64px; }
+.ofertas__temporada h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.ofertas__filtros { display: flex; flex-wrap: wrap; gap: 20px 40px; margin-bottom: 20px; }
+.ofertas__rotulo { display: block; margin-bottom: 8px; font: 500 .875rem var(--font-texto); letter-spacing: .08em; }
+.ofertas__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ofertas__chips button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--color-marino); border-radius: var(--radio); background: transparent; color: var(--color-marino); font: 500 1rem var(--font-texto); cursor: pointer; transition: background .2s, color .2s; }
+.ofertas__chips button:hover { background: var(--color-arena); }
+.ofertas__chips button[aria-pressed="true"] { background: var(--color-marino); color: var(--color-ecru); }
+.ofertas__cuenta { margin-bottom: 24px; font-size: .9375rem; }
+.ofertas__vacio { padding: 48px 24px; border-radius: var(--radio-grande); background: var(--color-arena); display: grid; gap: 16px; justify-items: start; }
+.ofertas__pie { padding-bottom: 96px; display: grid; gap: 8px; justify-items: start; font-size: .9375rem; }
+
+@media (max-width: 1180px) { .ofertas__flash .ofertas__rejilla { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 960px) { .ofertas__rejilla { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) {
+  .ofertas__cab { padding: 56px 0 40px; }
+  .ofertas__flash { padding: 48px 0 56px; }
+  .ofertas__temporada { padding: 56px 0 48px; }
+  .ofertas__flash .ofertas__rejilla, .ofertas__rejilla { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; }
+}
+@media (max-width: 520px) {
+  .cuenta { gap: 8px; }
+  .cuenta__celda { min-width: 76px; padding: 12px 8px 8px; }
+  .cuenta__num { font-size: 2.5rem; }
+  .ofertas__chips button { padding: 8px 14px; font-size: .9375rem; }
+}

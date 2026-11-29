@@ -1,0 +1,12 @@
+.pagos__intro { font-size: 1.1875rem; max-width: 62ch; }
+.pagos__nota { display: inline-block; margin-top: 20px; padding: 10px 16px; border-radius: var(--radio); background: var(--color-arena); font-size: .9375rem; }
+.pagos__rejilla { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.pagos__tarjeta { padding: 28px; border: 1px solid color-mix(in srgb, var(--color-camel) 55%, transparent); border-radius: var(--radio-grande); background: var(--color-blanco); scroll-margin-top: 110px; }
+.pagos__tarjeta h2 { font-size: 1.75rem; margin: 0; }
+.pagos__tarjeta h2 { width: fit-content; max-width: 100%; }
+.pagos__tarjeta h2::after { content: ""; display: block; width: 100%; height: 3px; margin-top: 12px; background: var(--color-camel); border-radius: var(--radio); }
+.pagos__tarjeta > p { margin-top: 14px; }
+.pagos__tarjeta ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: .9375rem; }
+.pagos__tarjeta ul li { position: relative; padding-left: 20px; }
+.pagos__tarjeta ul li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 1px; background: var(--color-verde); }
+.pagos__cierre { margin-top: 56px; }

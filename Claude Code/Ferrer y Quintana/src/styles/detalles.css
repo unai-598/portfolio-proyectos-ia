@@ -1,0 +1,18 @@
+/* Composición, cuidados y altura del modelo (datos ficticios de demostración) */
+.modelo-altura { display: flex; align-items: center; gap: 8px; margin: 4px 0 16px; padding: 8px 12px; border-radius: var(--radio); background: color-mix(in srgb, var(--color-arena) 55%, transparent); font-size: .875rem; color: color-mix(in srgb, var(--color-tinta) 80%, transparent); }
+.modelo-altura svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--color-verde); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.detalles { padding-bottom: 18px; }
+.detalles__t { margin: 0 0 8px; font: 500 .8125rem var(--font-texto); letter-spacing: .08em; color: var(--color-verde); }
+.detalles__t:not(:first-child) { margin-top: 18px; }
+.detalles__lista { margin: 0; display: grid; gap: 0; }
+.detalles__fila { display: grid; grid-template-columns: minmax(96px, 34%) 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-marino) 12%, transparent); font-size: .9375rem; }
+.detalles__fila dt { color: color-mix(in srgb, var(--color-tinta) 70%, transparent); }
+.detalles__fila dd { margin: 0; }
+.detalles__cuidados { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .9375rem; }
+.detalles__origen { margin: 16px 0 0; padding-bottom: 0 !important; font-size: .875rem; }
+.detalles__origen span { display: block; margin-top: 2px; font-size: .8125rem; opacity: .7; }
+
+@media (max-width: 480px) {
+  .detalles__fila { grid-template-columns: 1fr; gap: 2px; }
+}

@@ -1,0 +1,12 @@
+project_id = "ferrer-quintana"
+
+# Stripe firma sus llamadas; no envía JWT de Supabase.
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.crear-checkout]
+verify_jwt = true
+
+# Asistente de chat: acepta la clave anon (visitantes) o la sesión del cliente.
+[functions.chat]
+verify_jwt = true

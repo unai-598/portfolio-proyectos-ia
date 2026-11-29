@@ -1,0 +1,21 @@
+:root {
+  --color-ecru: #F3EEE3;
+  --color-marino: #14213D;
+  --color-verde: #1F3D2E;
+  --color-camel: #B08A57;
+  --color-camel-claro: #D9B37C; /* camel para texto sobre fondo oscuro (marino): aprox. 8:1 */
+  --color-tinta: #1B1A17;
+  --color-error: #8A1C1C;
+  --font-titulo: "Cormorant Garamond", serif;
+  --font-texto: "Jost", sans-serif;
+  --radio: 2px;
+  --radio-grande: 2px;
+  --color-arena: #E9DFCB;
+  --color-papel: #FBF8F1;
+  /* La marca solo admite sombra en menús desplegables y en el panel del carrito (con valores propios). */
+  --sombra-suave: none;
+  --sombra-desplegable: 0 16px 32px -16px color-mix(in srgb, var(--color-marino) 40%, transparent); /* solo menús desplegables y buscador */
+  --color-blanco: #FFFFFF; /* superficie de campos y tarjetas sobre ecru */
+  --color-estrella: #9C7440; /* camel profundo: 3:1 sobre ecru */
+  --espacio-base: 8px;
+}

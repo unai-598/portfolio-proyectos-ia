@@ -1,0 +1,90 @@
+/* Valoraciones y reseñas (datos ficticios de demostración).
+   Estrella: camel más profundo que --color-camel para llegar a 3:1 sobre ecru. */
+:root { --color-estrella-vacia: color-mix(in srgb, var(--color-tinta) 16%, transparent); }
+.on-dark { --color-estrella: var(--color-camel-claro); --color-estrella-vacia: color-mix(in srgb, var(--color-ecru) 28%, transparent); }
+
+.estrellas { --e: 1.125rem; position: relative; display: inline-block; flex: none; line-height: 0; vertical-align: middle; }
+.estrellas--sm { --e: .875rem; }
+.estrellas--lg { --e: 1.5rem; }
+.estrellas__base, .estrellas__lleno { display: inline-flex; white-space: nowrap; }
+.estrellas__lleno { position: absolute; top: 0; left: 0; height: 100%; overflow: hidden; }
+.estrellas svg { width: var(--e); height: var(--e); flex: none; }
+.estrellas__base svg { fill: var(--color-estrella-vacia); }
+.estrellas__lleno svg { fill: var(--color-estrella); }
+
+/* Resumen junto al título de la ficha */
+.valoracion { display: inline-flex; align-items: center; gap: 8px; width: fit-content; min-height: 32px; color: inherit; text-decoration: none; font-size: .9375rem; border-radius: var(--radio); }
+.valoracion__nota { font-weight: 500; }
+.valoracion__total { color: var(--color-marino); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--color-marino) 45%, transparent); }
+.valoracion:hover .valoracion__total { text-decoration-color: currentColor; }
+
+/* Valoración en tarjetas: informativa, discreta */
+.tarjeta__valoracion { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: .8125rem; line-height: 1; color: color-mix(in srgb, var(--color-tinta) 78%, var(--color-ecru)); }
+.ofertas__flash .tarjeta__valoracion { color: color-mix(in srgb, var(--color-ecru) 88%, var(--color-verde)); }
+
+/* Sección de reseñas */
+.resenas { margin-top: 96px; scroll-margin-top: 120px; }
+.resenas h2 { width: fit-content; }
+.resenas h2:focus { outline: none; }
+.resenas h2:focus-visible { outline: 2px solid var(--color-verde); outline-offset: 6px; border-radius: var(--radio); }
+.resenas h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 28px; }
+.resenas__cab { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 32px 64px; align-items: center; padding: 28px; border: 1px solid color-mix(in srgb, var(--color-camel) 55%, transparent); border-radius: var(--radio-grande); background: var(--color-blanco); }
+.resenas__media { display: grid; gap: 6px; justify-items: start; }
+.resenas__nota { margin: 0; font-variant-numeric: lining-nums; font-family: var(--font-titulo); font-size: 4rem; line-height: 1; color: var(--color-marino); }
+.resenas__nota small { font: 400 .9375rem var(--font-texto); color: color-mix(in srgb, var(--color-tinta) 72%, var(--color-ecru)); }
+.resenas__total { margin: 0; font-size: .9375rem; }
+.resenas__desglose { display: grid; gap: 4px; max-width: 520px; }
+.barra { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 3rem; align-items: center; gap: 12px; min-height: 36px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--radio); background: none; font: 400 .9375rem var(--font-texto); color: var(--color-tinta); cursor: pointer; text-align: left; }
+.barra:hover { background: color-mix(in srgb, var(--color-arena) 60%, transparent); }
+.barra--activa { border-color: var(--color-verde); background: color-mix(in srgb, var(--color-arena) 60%, transparent); }
+.barra__e { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.barra__e svg { width: .8rem; height: .8rem; fill: var(--color-estrella); }
+.barra__pista { height: 10px; border-radius: var(--radio); background: color-mix(in srgb, var(--color-marino) 12%, transparent); overflow: hidden; }
+.barra__pista span { display: block; height: 100%; border-radius: var(--radio); background: var(--color-estrella); }
+.barra__pct { text-align: right; font-variant-numeric: tabular-nums; }
+
+.resenas__nota-ficticia { margin: 16px 0 0; font-size: .875rem; color: color-mix(in srgb, var(--color-tinta) 75%, var(--color-ecru)); }
+.resenas__controles { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 28px 0 8px; padding-bottom: 16px; border-bottom: 1px solid color-mix(in srgb, var(--color-marino) 25%, transparent); }
+.resenas__filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-filtro { min-height: 40px; padding: 0 16px; border: 1px solid var(--color-marino); border-radius: var(--radio); background: transparent; font: 400 .9375rem var(--font-texto); color: var(--color-tinta); cursor: pointer; }
+.chip-filtro:hover { background: color-mix(in srgb, var(--color-arena) 70%, transparent); }
+.chip-filtro--activo { background: var(--color-verde); border-color: var(--color-verde); color: var(--color-ecru); }
+.resenas__orden { display: inline-flex; align-items: center; gap: 10px; font-size: .9375rem; }
+.resenas__orden select { min-height: 40px; padding: 0 12px; border: 1px solid var(--color-marino); border-radius: var(--radio); background: transparent; font: 400 .9375rem var(--font-texto); color: var(--color-tinta); }
+
+.resenas__lista { list-style: none; margin: 0; padding: 0; }
+.resenas__lista > li { padding: 24px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-marino) 14%, transparent); }
+.resena { display: grid; gap: 8px; max-width: 760px; }
+.resena__linea { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.resena__titulo { margin: 0; font: 500 1.0625rem var(--font-texto); }
+.resena__autor { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .875rem; color: color-mix(in srgb, var(--color-tinta) 78%, var(--color-ecru)); }
+.resena__autor strong { color: var(--color-tinta); font-weight: 500; }
+.resena__texto { margin: 4px 0 0; line-height: 1.65; }
+.resena__datos { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .875rem; color: color-mix(in srgb, var(--color-tinta) 78%, var(--color-ecru)); }
+.resena__verificada { display: inline-flex; align-items: center; gap: 4px; color: var(--color-verde); font-weight: 500; }
+.resena__verificada svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.resena__util { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--color-marino); border-radius: var(--radio); background: transparent; font: 400 .9375rem var(--font-texto); color: var(--color-tinta); cursor: pointer; }
+.resena__util svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.resena__util:hover { background: color-mix(in srgb, var(--color-arena) 70%, transparent); }
+.resena__util[aria-pressed="true"] { background: var(--color-verde); border-color: var(--color-verde); color: var(--color-ecru); }
+
+.boton--contorno { background: transparent; color: var(--color-verde); }
+.boton--contorno:hover { background: var(--color-verde); border-color: var(--color-verde); color: var(--color-ecru); }
+.resenas__mas { margin-top: 28px; }
+.resenas__vacio { margin-top: 32px; padding: 32px; text-align: center; border: 1px dashed color-mix(in srgb, var(--color-marino) 40%, transparent); border-radius: var(--radio-grande); }
+.resenas__vacio p { margin-bottom: 16px; }
+
+@media (max-width: 760px) {
+  .resenas { margin-top: 64px; scroll-margin-top: 104px; }
+  .resenas__cab { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+  .resenas__nota { font-size: 3.25rem; }
+  .barra { grid-template-columns: 2.25rem minmax(0, 1fr) 2.75rem; gap: 10px; min-height: 44px; }
+  .resenas__controles { flex-direction: column; align-items: stretch; }
+  .resenas__filtros { position: relative; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .chip-filtro { flex: none; min-height: 44px; }
+  .resenas__orden { justify-content: space-between; }
+  .resenas__orden select { flex: 1; max-width: 220px; min-height: 44px; }
+  .resena__util, .resenas__mas { min-height: 44px; }
+  .resenas__mas { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .barra, .chip-filtro, .resena__util { transition: none; } }

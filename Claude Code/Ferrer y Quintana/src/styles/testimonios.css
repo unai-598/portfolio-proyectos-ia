@@ -1,0 +1,37 @@
+/* Slider continuo de testimonios: solo CSS, sin pausa (petición expresa). */
+.tslider { overflow: hidden; margin-top: 40px; padding: 12px 0 20px; max-width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.tslider__pista { display: flex; width: max-content; animation: tslider-mover 56s linear infinite; will-change: transform; }
+.tslider__grupo { display: flex; gap: 24px; padding-right: 24px; flex: none; }
+.tslider__card { margin: 0; flex: none; width: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px;
+  background: var(--color-papel); border: 1px solid color-mix(in srgb, var(--color-camel) 55%, transparent); border-left: 3px solid var(--color-camel);
+  border-radius: var(--radio-grande); padding: 28px; box-shadow: none; transition: transform .35s ease; }
+.tslider__card:hover { transform: translateY(-6px); }
+.tslider__card blockquote { margin: 0; padding: 0; border: 0; background: none; flex: 1; }
+.tslider__card blockquote p { font-family: var(--font-titulo); font-size: 1.5rem; line-height: 1.3; color: var(--color-marino); margin: 0; }
+.tslider__card figcaption { display: flex; align-items: center; gap: 12px; font-size: .9375rem; color: var(--color-tinta); line-height: 1.4; }
+.tslider__ini { width: 40px; height: 40px; border-radius: 50%; background: var(--color-marino); color: var(--color-ecru); display: grid; place-items: center; font-family: var(--font-titulo); font-size: 1.25rem; flex: none; }
+.tslider__estrellas { display: inline-flex; gap: 2px; color: var(--color-estrella); letter-spacing: 2px; }
+.tslider__estrellas svg { fill: none; stroke: var(--color-camel); stroke-width: 1.3; }
+.tslider__estrellas svg.on { fill: var(--color-camel); }
+@keyframes tslider-mover { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@media (max-width: 640px) { .tslider__card { width: 300px; padding: 22px; } .tslider__card blockquote p { font-size: 1.375rem; } }
+
+/* Movimiento reducido: sin animación, rejilla estática y sin copia */
+@media (prefers-reduced-motion: reduce) {
+  .tslider { -webkit-mask-image: none; mask-image: none; }
+  .tslider__pista { animation: none; display: block; width: auto; will-change: auto; }
+  .tslider__copia { display: none; }
+  .tslider__grupo { flex-wrap: wrap; padding-right: 0; padding-bottom: 0; width: 100%; box-sizing: border-box; }
+  .tslider__card { width: calc((100% - 48px) / 3); }
+  .tslider__card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) { .tslider__card { width: 100%; } }
+
+/* Banda arena de la sección (antes colgaba de .testimonios) */
+/* Fondo a sangre (misma técnica que .editorial en layout.css), no es una sombra visible. */
+.seccion.contenedor:has(.tslider) { background: var(--color-arena); box-shadow: 0 0 0 100vmax var(--color-arena); clip-path: inset(0 -100vmax); }
+
+.testimonios__nota { margin: 8px 0 0; font-size: .875rem; color: color-mix(in srgb, var(--color-tinta) 75%, var(--color-ecru)); }

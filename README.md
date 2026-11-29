@@ -4,7 +4,7 @@ Soy Unai. Aquí reúno proyectos en los que uso IA para diseñar webs y converti
 
 ## Índice de proyectos
 
-- [Webs y aplicaciones](#webs-y-aplicaciones) · Linde & Arce Abogados y Velora Chairs
+- [Webs y aplicaciones](#webs-y-aplicaciones) · Linde & Arce Abogados, Velora Chairs y Ferrer & Quintana
 - [Análisis de datos](#análisis-de-datos) · Evaluación de proveedores
 
 ## Webs y aplicaciones
@@ -13,6 +13,7 @@ Soy Unai. Aquí reúno proyectos en los que uso IA para diseñar webs y converti
 | --- | --- | --- |
 | **Linde & Arce Abogados** · ChatGPT Sites | Una web que guía a quien tiene una duda legal desde su situación hasta el área correspondiente y el formulario de prueba. | [Ver el vídeo de 2:43](https://unai-598.github.io/portfolio-linde-arce-abogados/) · [Leer el caso](Webs%20creadas%20con%20ChatGPT%20Sites/Linde%20y%20Arce%20Abogados/) |
 | **Velora Chairs** · Lovable | Una tienda de prueba con diez modelos de sillas, filtros para comparar opciones y un carrito de demostración. | [Probar la demo](https://velora-chairs.lovable.app/) · [Leer el caso](Webs%20creadas%20con%20Lovable/Velora%20Chairs/) |
+| **Ferrer & Quintana** · Claude Code | Una tienda de ropa clásica ficticia con catálogo, filtros, cesta, cuenta de cliente, pago de prueba con Stripe y un asistente de IA. | Demo próximamente · [Ver el código](Claude%20Code/Ferrer%20y%20Quintana/) |
 
 ## Análisis de datos
 

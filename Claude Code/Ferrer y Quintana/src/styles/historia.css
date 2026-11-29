@@ -1,0 +1,81 @@
+/* Página Historia: maqueta editorial. Se carga después de premium.css. */
+.historia { overflow-x: clip; }
+.historia h1, .historia h2, .historia h3 { font-family: var(--font-titulo); color: var(--color-marino); line-height: 1.08; }
+.historia h1 { font-size: clamp(2.5rem, 5.6vw, 4.75rem); font-weight: 500; }
+.historia h2 { font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 500; }
+.historia h3 { font-size: 1.5rem; font-weight: 600; }
+.hist-sobre { font: 500 .9375rem var(--font-texto); letter-spacing: .08em; color: var(--color-verde); margin: 0 0 12px; }
+.hist-sobre::before { content: ""; display: inline-block; width: 28px; height: 2px; background: var(--color-camel); vertical-align: middle; margin-right: 12px; border-radius: var(--radio); }
+.hist-lead { font-size: 1.3125rem; line-height: 1.55; max-width: 34em; margin-top: 20px; }
+.hist-nota { font-size: .9375rem; font-style: italic; opacity: .8; max-width: 40em; }
+
+.hist-foto { margin: 0; }
+.hist-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio-grande); background: var(--color-arena); }
+.hist-foto figcaption { margin-top: 12px; font-size: .9375rem; color: color-mix(in srgb, var(--color-tinta) 78%, transparent); max-width: none; }
+
+.hist-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; padding-block: 80px 64px; }
+.hist-bloque { padding-block: 72px; }
+.hist-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.hist-dos--inversa .hist-dos__texto { order: 2; }
+.hist-dos__texto p { margin-top: 16px; max-width: 36em; }
+.hist-dos__texto h2 { margin-bottom: 8px; }
+.hist-lista { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.hist-lista li { padding-left: 28px; position: relative; }
+.hist-lista li::before { content: ""; position: absolute; left: 0; top: .7em; width: 14px; height: 2px; background: var(--color-camel); }
+
+.hist-cita { margin: 40px 0; padding: 88px 24px; background: var(--color-marino); color: var(--color-ecru); text-align: center; }
+.hist-cita p { font: italic 500 clamp(1.875rem, 4.2vw, 3.5rem)/1.2 var(--font-titulo); max-width: 22em; margin: 0 auto; }
+.hist-cita cite { display: block; margin-top: 20px; font: 400 1rem var(--font-texto); font-style: normal; color: var(--color-camel); }
+
+.hist-cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-block: 48px; }
+.hist-cifra { border-top: 2px solid var(--color-camel); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
+.hist-cifra strong { font: 600 clamp(2.5rem, 4vw, 3.5rem)/1 var(--font-titulo); color: var(--color-verde); }
+.hist-cifra span { font-size: 1rem; line-height: 1.45; }
+
+.hist-linea { padding-block: 72px; }
+.hist-linea__cab { max-width: 40em; margin-bottom: 48px; }
+.hist-linea__cab p:last-child { margin-top: 12px; }
+.hist-hitos { list-style: none; margin: 0; padding: 0 0 0 36px; position: relative; display: grid; gap: 36px; }
+.hist-hitos::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: color-mix(in srgb, var(--color-camel) 70%, transparent); }
+.hist-hito { position: relative; display: grid; grid-template-columns: 120px 1fr; column-gap: 32px; align-items: baseline; padding: 24px 28px; background: var(--color-arena); border-radius: var(--radio-grande); }
+.hist-hito::before { content: ""; position: absolute; left: -36px; top: 36px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-ecru); border: 3px solid var(--color-verde); }
+.hist-hito__a { grid-row: span 2; font: 600 2.25rem/1 var(--font-titulo); color: var(--color-verde); }
+.hist-hito h3 { margin: 0; }
+.hist-hito p { margin: 6px 0 0; max-width: 40em; }
+
+.hist-banda { background: var(--color-arena); padding-block: 88px; margin-block: 24px; }
+.hist-banda__cab { max-width: 42em; margin-bottom: 40px; }
+.hist-banda__cab p:last-child { margin-top: 12px; }
+.hist-pareja { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.hist-enlace { margin-top: 28px; font-weight: 500; }
+.hist-enlace a { color: var(--color-verde); text-underline-offset: 4px; }
+
+.hist-valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.hist-valor { padding: 32px 28px; border: 1px solid color-mix(in srgb, var(--color-marino) 22%, transparent); border-radius: var(--radio-grande); background: color-mix(in srgb, var(--color-ecru) 60%, white); }
+.hist-valor p { margin-top: 12px; }
+
+.hist-cierre { background: var(--color-verde); color: var(--color-ecru); padding-block: 96px; text-align: center; margin-top: 48px; }
+.hist-cierre h2 { color: var(--color-ecru); max-width: 18em; margin-inline: auto; }
+.hist-cierre p { max-width: 38em; margin: 20px auto 0; }
+.hist-cierre__botones { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 32px; }
+.hist-nota--claro { color: var(--color-ecru); margin-top: 40px !important; }
+
+@media (max-width: 980px) {
+  .hist-hero, .hist-dos { grid-template-columns: 1fr; gap: 32px; }
+  .hist-dos--inversa .hist-dos__texto { order: 0; }
+  .hist-hero { padding-block: 48px 40px; }
+  .hist-cifras { grid-template-columns: repeat(2, 1fr); }
+  .hist-valores { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hist-bloque, .hist-linea { padding-block: 48px; }
+  .hist-banda, .hist-cierre { padding-block: 64px; }
+  .hist-cita { padding-block: 64px; }
+  .hist-pareja { grid-template-columns: 1fr; }
+  .hist-hitos { padding-left: 28px; gap: 20px; }
+  .hist-hito { grid-template-columns: 1fr; padding: 20px; }
+  .hist-hito::before { left: -28px; top: 26px; }
+  .hist-hito__a { grid-row: auto; margin-bottom: 6px; }
+  .hist-lead { font-size: 1.125rem; }
+  .hist-cierre__botones .boton { width: 100%; text-align: center; }
+}
