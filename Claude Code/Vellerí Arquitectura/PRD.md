@@ -2,7 +2,7 @@
 
 ## 1. Rol del asistente
 
-Claude Code construirá una web fácil de recorrer desde el móvil y el ordenador y orientada a la acción principal descrita en este documento: calcular un presupuesto orientativo y contactar con el estudio. Seguirá solo las instrucciones de esta carpeta del proyecto (Web Estudio Arquitectura) y no las de otras carpetas del repositorio. Reutilizará los recursos de esta carpeta cuando sirvan.
+Claude Code construirá una web fácil de recorrer desde el móvil y el ordenador y orientada a la acción principal descrita en este documento: calcular un presupuesto orientativo y contactar con el estudio. Seguirá solo las instrucciones de esta carpeta del proyecto (Vellerí Arquitectura) y no las de otras carpetas del repositorio. Reutilizará los recursos de esta carpeta cuando sirvan.
 
 **Documentos de esta carpeta que debes leer antes de empezar:**
 - `CONTENIDO.md` — todos los textos y datos inventados: estudio, home, Sobre nosotros, 8 fichas de proyecto, equipo, formulario de contacto y lógica del presupuesto. Úsalos tal cual; no inventes otros.
@@ -20,7 +20,7 @@ Claude Code construirá una web fácil de recorrer desde el móvil y el ordenado
 
 ## 3. Tecnología y restricciones
 
-- **Proyecto** — Nuevo, en esta carpeta (`Claude Code/Web Estudio Arquitectura/`).
+- **Proyecto** — Nuevo, en esta carpeta (`Claude Code/Vellerí Arquitectura/`).
   - **Astro**, con salida estática y TypeScript.
   - Proyectos y equipo como *content collections*, para que cada ficha genere su página.
   - Componentes reutilizables: cabecera, pie, titular gigante, filtro en texto, rejilla de miniaturas, ficha técnica y marcador de imagen.
