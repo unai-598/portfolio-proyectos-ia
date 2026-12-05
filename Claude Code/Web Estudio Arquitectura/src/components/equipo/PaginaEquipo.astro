@@ -1,0 +1,180 @@
+---
+/**
+ * Contenido de la página Equipo (CONTENIDO §6), común a /equipo y /en/team.
+ * Titular partido, filtro en texto por departamento con contador, rejilla de
+ * retratos (nombre y cargo en mono, más su frase) y cierre de empleo.
+ */
+import TitularPartido from '@/components/TitularPartido.astro';
+import FiltroTexto from '@/components/FiltroTexto.astro';
+import Imagen from '@/components/Imagen.astro';
+import { idiomaDe, traducir } from '@/i18n';
+import { textosEquipo } from '@/i18n/textos/equipo';
+import { getEquipo } from '@/lib/datos';
+import { departamentos } from '@/lib/constantes';
+import { estudio } from '@/lib/estudio';
+
+const idioma = idiomaDe(Astro);
+const t = traducir(idioma);
+const tx = textosEquipo[idioma];
+const equipo = await getEquipo(idioma);
+
+const opciones = departamentos.map((d) => ({
+  valor: d,
+  etiqueta: t(`departamento.${d}`),
+  cantidad: equipo.filter((p) => p.departamento === d).length,
+}));
+
+const [cierreAntes, cierreDespues] = tx.cierreTexto.split('{email}');
+---
+
+<TitularPartido inicio="EQUI" fin="PO" textoAccesible={tx.titularAccesible} centro={tx.entradilla} />
+
+<section class="contenedor equipo" aria-labelledby="equipo-lista-titulo">
+  <h2 id="equipo-lista-titulo" class="sr-only">{tx.listaEtiqueta}</h2>
+  <FiltroTexto
+    etiqueta={t('filtro.equipo.etiqueta')}
+    etiquetaTodos={t('categoria.todos')}
+    total={equipo.length}
+    opciones={opciones}
+    objetivo="[data-lista-equipo]"
+    textoUno={t('filtro.equipo.uno')}
+    textoVarios={t('filtro.equipo.varios')}
+    textoVacio={t('filtro.equipo.vacio')}
+    parametroUrl="departamento"
+    class="equipo__filtro"
+  />
+
+  <ul class="equipo__rejilla" role="list" data-lista-equipo>
+    {
+      equipo.map((p, i) => (
+        <li class="persona" data-filtro={p.departamento} data-aparece style={`--retraso: ${i * 70}ms`}>
+          <article aria-labelledby={`persona-${p.slug}`}>
+            <Imagen
+              src={p.retrato.archivo}
+              formato={p.retrato.formato}
+              alt={p.retrato.alt}
+              sizes="(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw"
+              encuadre="center 30%"
+            />
+            <div class="persona__datos">
+              <h3 class="persona__nombre" id={`persona-${p.slug}`}>{p.nombre}</h3>
+              <p class="persona__cargo">{p.cargo}</p>
+              <p class="persona__departamento etiqueta texto-gris">{t(`departamento.${p.departamento}`)}</p>
+            </div>
+            <p class="persona__frase">{p.descripcion}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<section class="contenedor seccion cierre" aria-labelledby="equipo-cierre">
+  <hr class="regla" />
+  <div class="cierre__contenido">
+    <h2 id="equipo-cierre" class="titular-l cierre__titulo">{tx.cierreTitulo}</h2>
+    <p class="cierre__texto">
+      {cierreAntes}<a href={`mailto:${estudio.emailPrensa}`}>{estudio.emailPrensa}</a>{cierreDespues}
+    </p>
+  </div>
+</section>
+
+<style>
+  .equipo {
+    padding-bottom: var(--esp-8);
+  }
+
+  .equipo :global(.equipo__filtro) {
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    max-width: 22em;
+  }
+
+  .equipo__rejilla {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--esp-7) var(--esp-5);
+  }
+
+  @media (min-width: 600px) {
+    .equipo__rejilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .equipo__rejilla {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .persona article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+    height: 100%;
+  }
+
+  .persona__datos {
+    display: grid;
+    gap: var(--esp-1);
+    padding-top: var(--esp-3);
+    border-top: var(--grosor-linea) solid var(--linea-fuerte);
+  }
+
+  .persona__nombre,
+  .persona__cargo {
+    font-family: var(--fuente-mono);
+    font-size: 0.9375rem;
+    font-weight: var(--peso-normal);
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .persona__cargo {
+    font-size: var(--etiqueta-tamano);
+    letter-spacing: var(--etiqueta-tracking);
+  }
+
+  .persona__departamento {
+    margin-top: var(--esp-1);
+  }
+
+  .persona__frase {
+    max-width: 38ch;
+    font-size: var(--texto-base);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .persona[data-aparece] {
+      transition-delay: var(--retraso, 0ms);
+    }
+  }
+
+  .cierre {
+    padding-top: 0;
+  }
+
+  .cierre__contenido {
+    display: grid;
+    gap: var(--esp-5);
+    padding-top: var(--esp-7);
+  }
+
+  @media (min-width: 900px) {
+    .cierre__contenido {
+      grid-template-columns: 1.6fr 1fr;
+      align-items: end;
+    }
+  }
+
+  .cierre__titulo {
+    max-width: 14ch;
+  }
+
+  .cierre__texto {
+    font-size: var(--texto-l);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+</style>

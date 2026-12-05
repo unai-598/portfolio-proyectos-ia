@@ -1,0 +1,539 @@
+---
+/**
+ * Página Proyectos (ES y EN): filtro en texto, conmutador Rejilla · Lista
+ * (?vista=lista) y mapa de obras. Las páginas /proyectos y /en/projects
+ * solo envuelven este componente en el layout.
+ */
+import FiltroTexto from '@/components/FiltroTexto.astro';
+import Imagen from '@/components/Imagen.astro';
+import MapaObras from './MapaObras.astro';
+import { idiomaDe, rutaProyecto, traducir, type ClaveUI } from '@/i18n';
+import { textosProyectos } from '@/i18n/textos/proyectos';
+import { contarPorCategoria, getProyectos, type Proyecto } from '@/lib/datos';
+import { categorias } from '@/lib/constantes';
+import { formatoNumero } from '@/lib/formato';
+
+const idioma = idiomaDe(Astro);
+const t = traducir(idioma);
+const tp = textosProyectos(idioma);
+
+const proyectos = await getProyectos(idioma);
+const cuenta = contarPorCategoria(proyectos);
+const nombreCategoria = (c: string) => t(`categoria.${c}` as ClaveUI);
+const listaCategorias = (p: Proyecto) => p.categorias.map(nombreCategoria).join(', ');
+
+/* Rejilla irregular: patrón de proporción, ancho y alineación que se repite cada 8 */
+const patron = [
+  { proporcion: '4/5', ancho: '100%', alinear: 'start' },
+  { proporcion: '1/1', ancho: '72%', alinear: 'end' },
+  { proporcion: '3/4', ancho: '86%', alinear: 'start' },
+  { proporcion: '4/3', ancho: '100%', alinear: 'start' },
+  { proporcion: '1/1', ancho: '80%', alinear: 'start' },
+  { proporcion: '4/5', ancho: '100%', alinear: 'end' },
+  { proporcion: '4/3', ancho: '90%', alinear: 'end' },
+  { proporcion: '3/4', ancho: '76%', alinear: 'start' },
+];
+---
+
+<div data-proyectos>
+  <header class="contenedor cabecera-proyectos">
+    <h1 class="titular-xl cabecera-proyectos__titulo">
+      {t('nav.proyectos')}<span class="cabecera-proyectos__total mono" aria-hidden="true">({proyectos.length})</span>
+    </h1>
+    <p class="entradilla">{tp('pagina.entradilla')}</p>
+  </header>
+
+  <section class="contenedor listado" aria-labelledby="listado-titulo">
+    <h2 id="listado-titulo" class="sr-only">{tp('pagina.listado')}</h2>
+
+    <div class="listado__barra">
+      <FiltroTexto
+        etiqueta={t('filtro.proyectos.etiqueta')}
+        etiquetaTodos={t('categoria.todos')}
+        total={proyectos.length}
+        opciones={categorias.map((c) => ({ valor: c, etiqueta: nombreCategoria(c), cantidad: cuenta[c] ?? 0 }))}
+        objetivo="[data-rejilla], [data-lista], [data-mapa]"
+        textoUno={t('filtro.proyectos.uno')}
+        textoVarios={t('filtro.proyectos.varios')}
+        textoVacio={t('filtro.proyectos.vacio')}
+        parametroUrl="categoria"
+        class="listado__filtro"
+      />
+
+      <div class="vista" role="group" aria-label={t('proyectos.vista.etiqueta')} data-vista-conmutador>
+        <button type="button" class="vista__opcion" data-vista="rejilla" aria-pressed="true">{t('proyectos.vista.rejilla')}</button>
+        <span class="vista__punto" aria-hidden="true">·</span>
+        <button type="button" class="vista__opcion" data-vista="lista" aria-pressed="false">{t('proyectos.vista.lista')}</button>
+      </div>
+    </div>
+
+    <!-- Vista rejilla -->
+    <ul class="rejilla" role="list" data-rejilla>
+      {
+        proyectos.map((p, i) => {
+          const forma = patron[i % patron.length];
+          return (
+            <li
+              class="rejilla__item"
+              data-filtro={p.categorias.join(' ')}
+              style={`--ancho: ${forma.ancho}; --alinear: ${forma.alinear}`}
+            >
+              <a class="tarjeta" href={rutaProyecto(p.slug, idioma)}>
+                <Imagen
+                  src={p.imagenes.portada.archivo}
+                  formato="portada"
+                  proporcion={forma.proporcion}
+                  alt={p.imagenes.portada.alt}
+                  carga={i < 2 ? 'eager' : 'lazy'}
+                  sizes="(min-width: 900px) 25vw, (min-width: 600px) 33vw, 50vw"
+                  transitionName={`proyecto-${p.slug}`}
+                  class="tarjeta__imagen"
+                />
+                <span class="tarjeta__nombre">{p.nombre}</span>
+                <span class="tarjeta__datos etiqueta texto-gris">
+                  {listaCategorias(p)} · {p.anio}
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <!-- Vista lista: índice técnico -->
+    <div class="lista" data-lista hidden>
+      <table class="indice">
+        <caption class="sr-only">{tp('lista.leyenda')}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t('proyectos.col.proyecto')}</th>
+            <th scope="col" class="indice__col-cat">{t('proyectos.col.categoria')}</th>
+            <th scope="col" class="indice__col-ubi">{t('proyectos.col.ubicacion')}</th>
+            <th scope="col" class="indice__num">{t('proyectos.col.anio')}</th>
+            <th scope="col" class="indice__num">{t('proyectos.col.m2')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            proyectos.map((p) => (
+              <tr class="indice__fila" data-filtro={p.categorias.join(' ')} data-slug={p.slug}>
+                <th scope="row" class="indice__proyecto">
+                  <a class="indice__enlace" href={rutaProyecto(p.slug, idioma)}>
+                    <span class="indice__mini">
+                      <Imagen src={p.imagenes.portada.archivo} formato="portada" proporcion="1/1" alt="" sizes="4rem" />
+                    </span>
+                    <span class="indice__texto">
+                      <span class="indice__nombre">{p.nombre}</span>
+                      <span class="indice__sub texto-gris">
+                        {listaCategorias(p)} · {p.ubicacion}
+                      </span>
+                    </span>
+                  </a>
+                </th>
+                <td class="indice__col-cat">{listaCategorias(p)}</td>
+                <td class="indice__col-ubi">{p.ubicacion}</td>
+                <td class="indice__num">{p.anio}</td>
+                <td class="indice__num">{formatoNumero(p.superficie, idioma)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <!-- Portada flotante (escritorio), decorativa: el enlace de la fila ya da el nombre -->
+      <div class="flotante" aria-hidden="true" data-flotante hidden>
+        {
+          proyectos.map((p) => (
+            <div class="flotante__imagen" data-flotante-slug={p.slug} hidden>
+              <Imagen src={p.imagenes.portada.archivo} formato="portada" proporcion="4/3" alt="" sizes="22rem" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor seccion mapa-seccion" aria-labelledby="mapa-titulo">
+    <div class="mapa-seccion__cabecera">
+      <h2 id="mapa-titulo" class="titular-l">{t('proyectos.mapa.titulo')}</h2>
+      <p class="entradilla">{t('proyectos.mapa.entradilla')}</p>
+    </div>
+    <MapaObras proyectos={proyectos} />
+  </section>
+</div>
+
+<script>
+  type Vista = 'rejilla' | 'lista';
+
+  function iniciarProyectos() {
+    const raiz = document.querySelector<HTMLElement>('[data-proyectos]');
+    if (!raiz || raiz.dataset.iniciado) return;
+    raiz.dataset.iniciado = 'true';
+
+    const rejilla = raiz.querySelector<HTMLElement>('[data-rejilla]');
+    const lista = raiz.querySelector<HTMLElement>('[data-lista]');
+    const botones = Array.from(raiz.querySelectorAll<HTMLButtonElement>('[data-vista]'));
+    if (!rejilla || !lista) return;
+
+    /* ---- Conmutador Rejilla · Lista, recordado en ?vista=lista ---- */
+    function aplicarVista(vista: Vista, actualizarUrl: boolean) {
+      rejilla!.hidden = vista === 'lista';
+      lista!.hidden = vista !== 'lista';
+      for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.vista === vista));
+      if (actualizarUrl) {
+        const url = new URL(window.location.href);
+        if (vista === 'lista') url.searchParams.set('vista', 'lista');
+        else url.searchParams.delete('vista');
+        history.replaceState(history.state, '', url);
+      }
+      if (vista === 'rejilla') ocultar();
+    }
+
+    for (const b of botones) {
+      b.addEventListener('click', () => aplicarVista((b.dataset.vista as Vista) ?? 'rejilla', true));
+    }
+    /* ---- Portada flotante en la lista (solo escritorio) ---- */
+    const flotante = lista.querySelector<HTMLElement>('[data-flotante]');
+    const imagenes = Array.from(lista.querySelectorAll<HTMLElement>('[data-flotante-slug]'));
+    const escritorio = window.matchMedia('(min-width: 900px)');
+    const MARGEN = 16;
+
+    function mostrar(slug: string) {
+      if (!flotante || !escritorio.matches) return;
+      for (const img of imagenes) img.hidden = img.dataset.flotanteSlug !== slug;
+      flotante.hidden = false;
+    }
+
+    function ocultar() {
+      if (flotante) flotante.hidden = true;
+    }
+
+    function colocar(x: number, y: number) {
+      if (!flotante || flotante.hidden) return;
+      const { width, height } = flotante.getBoundingClientRect();
+      let izq = x + 32;
+      if (izq + width > window.innerWidth - MARGEN) izq = x - width - 32;
+      const arriba = Math.min(Math.max(y - height / 2, MARGEN), window.innerHeight - height - MARGEN);
+      flotante.style.transform = `translate(${Math.round(izq)}px, ${Math.round(arriba)}px)`;
+    }
+
+    for (const fila of lista.querySelectorAll<HTMLTableRowElement>('tr[data-slug]')) {
+      const slug = fila.dataset.slug ?? '';
+      fila.addEventListener('mouseenter', (e) => {
+        mostrar(slug);
+        colocar(e.clientX, e.clientY);
+      });
+      fila.addEventListener('mousemove', (e) => {
+        if (flotante?.hidden) mostrar(slug);
+        colocar(e.clientX, e.clientY);
+      });
+      fila.addEventListener('mouseleave', ocultar);
+      fila.addEventListener('focusin', () => {
+        mostrar(slug);
+        const r = fila.getBoundingClientRect();
+        colocar(r.left + r.width * 0.42, r.top + r.height / 2);
+      });
+      fila.addEventListener('focusout', ocultar);
+    }
+    window.addEventListener('scroll', ocultar, { passive: true });
+    document.addEventListener('astro:before-swap', () => window.removeEventListener('scroll', ocultar), { once: true });
+
+    const inicial: Vista = new URL(window.location.href).searchParams.get('vista') === 'lista' ? 'lista' : 'rejilla';
+    aplicarVista(inicial, false);
+  }
+
+  document.addEventListener('astro:page-load', iniciarProyectos);
+</script>
+
+<style>
+  /* ---- Cabecera ---- */
+  .cabecera-proyectos {
+    display: grid;
+    gap: var(--esp-5);
+    padding-block: clamp(3rem, 2rem + 5vw, 7rem) var(--esp-7);
+  }
+
+  .cabecera-proyectos__titulo {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25em;
+    text-transform: uppercase;
+  }
+
+  .cabecera-proyectos__total {
+    font-size: 0.22em;
+    font-weight: var(--peso-normal);
+    letter-spacing: 0;
+    line-height: 1;
+    margin-top: 0.4em;
+  }
+
+  /* ---- Barra: filtro + conmutador ---- */
+  .listado__barra {
+    display: grid;
+    gap: var(--esp-5);
+    align-items: end;
+    padding-bottom: var(--esp-7);
+  }
+
+  @media (min-width: 900px) {
+    .listado__barra {
+      grid-template-columns: 1fr auto;
+      gap: var(--esp-7);
+    }
+  }
+
+  .listado__filtro {
+    max-width: 52rem;
+  }
+
+  .vista {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    font-family: var(--fuente-mono);
+    font-size: var(--etiqueta-tamano);
+    letter-spacing: var(--etiqueta-tracking);
+    text-transform: uppercase;
+  }
+
+  .vista__opcion {
+    min-height: 2.75rem;
+    padding: 0 0.15em;
+    border: 0;
+    background: none;
+    color: var(--gris);
+    letter-spacing: inherit;
+    text-transform: inherit;
+    font: inherit;
+  }
+
+  .vista__opcion:hover,
+  .vista__opcion[aria-pressed='true'] {
+    color: var(--texto);
+  }
+
+  .vista__opcion[aria-pressed='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: var(--grosor-linea);
+    text-underline-offset: 0.35em;
+  }
+
+  .vista__punto {
+    color: var(--gris);
+  }
+
+  /* ---- Rejilla irregular ---- */
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-7) var(--esp-4);
+    align-items: start;
+  }
+
+  @media (min-width: 600px) {
+    .rejilla {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--esp-5);
+    }
+    .rejilla__item {
+      width: var(--ancho);
+      justify-self: var(--alinear);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .rejilla {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: var(--esp-8);
+      column-gap: var(--esp-6);
+    }
+    /* Desfase vertical de la segunda y cuarta columna */
+    .rejilla__item:nth-child(4n + 2),
+    .rejilla__item:nth-child(4n + 4) {
+      margin-top: var(--esp-8);
+    }
+  }
+
+  .tarjeta {
+    display: grid;
+    gap: var(--esp-2);
+    text-decoration: none;
+  }
+
+  .tarjeta :global(.tarjeta__imagen) {
+    margin-bottom: var(--esp-1);
+  }
+
+  .tarjeta :global(.tarjeta__imagen img) {
+    transition: transform 600ms var(--curva);
+  }
+
+  .tarjeta:hover :global(.tarjeta__imagen img),
+  .tarjeta:focus-visible :global(.tarjeta__imagen img) {
+    transform: scale(1.03);
+  }
+
+  .tarjeta__nombre {
+    font-size: var(--texto-base);
+    font-weight: var(--peso-medio);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .tarjeta:hover .tarjeta__nombre {
+    text-decoration: underline;
+    text-decoration-thickness: var(--grosor-linea);
+    text-underline-offset: 0.2em;
+  }
+
+  /* ---- Lista: índice técnico en mono ---- */
+  .indice {
+    width: 100%;
+    font-family: var(--fuente-mono);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .indice thead th {
+    padding: 0 var(--esp-3) var(--esp-3) 0;
+    font-size: var(--etiqueta-tamano);
+    font-weight: var(--peso-normal);
+    letter-spacing: var(--etiqueta-tracking);
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--gris);
+    border-bottom: var(--grosor-linea) solid var(--texto);
+  }
+
+  .indice__fila {
+    position: relative;
+    border-bottom: var(--grosor-linea) solid var(--linea);
+    transition: background-color var(--duracion) var(--curva);
+  }
+
+  .indice__fila:hover,
+  .indice__fila:focus-within {
+    background: color-mix(in srgb, var(--piedra) 45%, transparent);
+  }
+
+  .indice__fila > * {
+    padding: var(--esp-3) var(--esp-3) var(--esp-3) 0;
+    text-align: left;
+    font-weight: var(--peso-normal);
+    vertical-align: middle;
+  }
+
+  .indice .indice__num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .indice__fila > .indice__num:last-child,
+  .indice thead th:last-child {
+    padding-right: var(--esp-2);
+  }
+
+  .indice__enlace {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+    text-decoration: none;
+  }
+
+  /* Toda la fila es clicable */
+  .indice__enlace::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .indice__enlace:focus-visible {
+    outline: none;
+  }
+
+  .indice__fila:has(.indice__enlace:focus-visible) {
+    outline: 2px solid var(--foco);
+    outline-offset: -2px;
+  }
+
+  .indice__mini {
+    flex: 0 0 3.5rem;
+    width: 3.5rem;
+  }
+
+  .indice__texto {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .indice__nombre {
+    font-family: var(--fuente-sans);
+    font-size: var(--texto-base);
+    font-weight: var(--peso-medio);
+    letter-spacing: -0.01em;
+  }
+
+  .indice__sub {
+    font-size: 0.75rem;
+  }
+
+  /* Móvil: categoría y ubicación van bajo el nombre, con miniatura */
+  .indice__col-cat,
+  .indice__col-ubi {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .indice {
+      font-size: 0.9375rem;
+    }
+    .indice__col-cat,
+    .indice__col-ubi {
+      display: table-cell;
+    }
+    .indice__mini,
+    .indice__sub {
+      display: none;
+    }
+    .indice__fila > * {
+      padding-block: var(--esp-4);
+    }
+  }
+
+  .flotante {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: clamp(16rem, 22vw, 24rem);
+    pointer-events: none;
+    box-shadow: 0 0 0 var(--grosor-linea) var(--linea);
+  }
+
+  @media (max-width: 899px) {
+    .flotante {
+      display: none !important;
+    }
+  }
+
+  /* ---- Mapa ---- */
+  .mapa-seccion {
+    margin-top: var(--seccion);
+    border-top: var(--grosor-linea) solid var(--texto);
+  }
+
+  .mapa-seccion__cabecera {
+    display: grid;
+    gap: var(--esp-4);
+    margin-bottom: var(--esp-8);
+  }
+
+  @media (min-width: 900px) {
+    .mapa-seccion__cabecera {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+  }
+</style>

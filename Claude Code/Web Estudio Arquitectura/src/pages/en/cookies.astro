@@ -1,0 +1,11 @@
+---
+import Base from '@/layouts/Base.astro';
+import PaginaLegal from '@/components/legal/PaginaLegal.astro';
+import { traducir } from '@/i18n';
+
+const t = traducir('en');
+---
+
+<Base titulo={t('meta.cookies.titulo')} descripcion={t('meta.cookies.descripcion')}>
+  <PaginaLegal pagina="cookies" />
+</Base>

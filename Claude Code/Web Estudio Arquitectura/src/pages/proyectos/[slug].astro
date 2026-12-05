@@ -1,0 +1,25 @@
+---
+/**
+ * Ficha de proyecto. Una página por entrada de la collection «proyectos».
+ * Un slug inexistente no se genera y cae en la 404.
+ */
+import Base from '@/layouts/Base.astro';
+import FichaProyecto from '@/components/proyectos/FichaProyecto.astro';
+import { descripcionProyecto } from '@/components/proyectos/descripcion';
+import { getProyectos, type Proyecto } from '@/lib/datos';
+
+export async function getStaticPaths() {
+  const proyectos = await getProyectos('es');
+  return proyectos.map((proyecto) => ({ params: { slug: proyecto.slug }, props: { proyecto } }));
+}
+
+interface Props {
+  proyecto: Proyecto;
+}
+
+const { proyecto } = Astro.props;
+---
+
+<Base titulo={proyecto.nombre} descripcion={descripcionProyecto(proyecto)} tipoOg="article">
+  <FichaProyecto proyecto={proyecto} />
+</Base>

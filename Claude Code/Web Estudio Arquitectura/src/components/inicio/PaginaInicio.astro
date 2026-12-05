@@ -1,0 +1,440 @@
+---
+/**
+ * Home (CONTENIDO §3), común a / y /en/. Sigue la secuencia de secciones de
+ * la referencia visual: titular gigante, filtro + rejilla, proyecto
+ * destacado, servicios, bloque oscuro del equipo, proceso y CTA.
+ */
+import Base from '@/layouts/Base.astro';
+import TitularPartido from '@/components/TitularPartido.astro';
+import FiltroTexto from '@/components/FiltroTexto.astro';
+import Imagen from '@/components/Imagen.astro';
+import Etiqueta from '@/components/Etiqueta.astro';
+import BloqueOscuro from '@/components/BloqueOscuro.astro';
+import RejillaProyectos from './RejillaProyectos.astro';
+import Servicios from './Servicios.astro';
+import Proceso from './Proceso.astro';
+import { ruta, rutaProyecto, traducir, type Idioma } from '@/i18n';
+import { textosInicio } from '@/i18n/textos/inicio';
+import { contarPorCategoria, getEquipo, getProyectos } from '@/lib/datos';
+import { categorias } from '@/lib/constantes';
+import { formatoNumero, formatoSuperficie } from '@/lib/formato';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = traducir(idioma);
+const tx = textosInicio[idioma];
+
+const proyectos = await getProyectos(idioma);
+const equipo = await getEquipo(idioma);
+const cuenta = contarPorCategoria(proyectos);
+const destacado = proyectos.find((p) => p.destacado) ?? proyectos[0];
+const barrio = destacado.ubicacion.split(',')[0].trim();
+
+const datosDestacado = [
+  { etiqueta: t('ficha.ubicacion'), valor: destacado.ubicacion },
+  { etiqueta: t('ficha.anio'), valor: String(destacado.anio) },
+  { etiqueta: t('ficha.superficie'), valor: formatoSuperficie(destacado.superficie, idioma) },
+  { etiqueta: t('ficha.cliente'), valor: destacado.cliente },
+  { etiqueta: t('ficha.intervencion'), valor: destacado.intervencion },
+  { etiqueta: t('ficha.presupuesto'), valor: destacado.presupuestoObra },
+  { etiqueta: t('ficha.duracion'), valor: destacado.duracion },
+];
+---
+
+<Base titulo={t('meta.inicio.titulo')} descripcion={t('meta.inicio.descripcion')}>
+  <!-- 1. Titular gigante sobre la foto -->
+  <TitularPartido
+    inicio="ARQUI"
+    fin="TECTURA"
+    izquierda={tx.titular.izquierda}
+    centro={tx.titular.centro}
+    derecha={t('estudio.ciudad')}
+    textoAccesible={tx.titular.textoAccesible}
+    sobreImagen
+  >
+    <Imagen slot="fondo" src="home/hero.webp" formato="portada" alt="" carga="eager" sizes="max(100vw, 110vh)" />
+  </TitularPartido>
+
+  <!-- 2. Filtro en texto + rejilla irregular -->
+  <section class="contenedor seccion inicio-proyectos" aria-labelledby="proyectos-titulo">
+    <h2 id="proyectos-titulo" class="sr-only">{tx.proyectos.titulo}</h2>
+    <FiltroTexto
+      etiqueta={t('filtro.proyectos.etiqueta')}
+      etiquetaTodos={t('categoria.todos')}
+      total={proyectos.length}
+      opciones={categorias.map((c) => ({ valor: c, etiqueta: t(`categoria.${c}`), cantidad: cuenta[c] ?? 0 }))}
+      objetivo="#rejilla-inicio"
+      textoUno={t('filtro.proyectos.uno')}
+      textoVarios={t('filtro.proyectos.varios')}
+      textoVacio={t('filtro.proyectos.vacio')}
+      class="inicio-proyectos__filtro"
+    />
+    <RejillaProyectos idioma={idioma} proyectos={proyectos} id="rejilla-inicio" />
+    <div class="inicio-proyectos__pie">
+      <p class="inicio-proyectos__texto">{tx.proyectos.textoFinal}</p>
+      <a class="enlace-flecha" href={ruta('proyectos', idioma)}>
+        {t('proyectos.verTodos')} <span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. Proyecto destacado -->
+  <section class="contenedor destacado" aria-labelledby="destacado-etiqueta">
+    <div class="destacado__cabecera">
+      <Etiqueta as="h2" id="destacado-etiqueta">{tx.destacado.etiqueta}</Etiqueta>
+    </div>
+    <div class="destacado__cuerpo">
+      <a class="destacado__imagen" href={rutaProyecto(destacado.slug, idioma)} tabindex="-1" aria-hidden="true">
+        <Imagen
+          src={destacado.imagenes.portada.archivo}
+          formato={destacado.imagenes.portada.formato}
+          proporcion="4/3"
+          alt=""
+          sizes="(min-width: 900px) 62vw, 100vw"
+        />
+      </a>
+      <article class="destacado__panel tema-oscuro" aria-labelledby="destacado-titulo">
+        <div class="destacado__intro">
+          <h3 id="destacado-titulo" class="destacado__nombre">{destacado.nombre}</h3>
+          <p class="etiqueta destacado__meta">
+            {t(`categoria.${destacado.categorias[0]}`)} · {barrio} · {destacado.anio} ·{' '}
+            <span class="sin-mayusculas">{formatoSuperficie(destacado.superficie, idioma)}</span>
+          </p>
+          <p class="destacado__resumen">{destacado.resumenDestacado}</p>
+        </div>
+        <dl class="destacado__datos" aria-label={tx.destacado.datosTitulo}>
+          {
+            datosDestacado.map((d) => (
+              <div class="destacado__dato">
+                <dt class="etiqueta">{d.etiqueta}</dt>
+                <dd class="mono">{d.valor}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a class="boton" href={rutaProyecto(destacado.slug, idioma)}>
+          {t('proyectos.verProyecto')} <span aria-hidden="true">→</span>
+          <span class="sr-only">: {destacado.nombre}</span>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Servicios en palabras grandes -->
+  <Servicios idioma={idioma} />
+
+  <!-- 5. Bloque oscuro: equipo y cifras -->
+  <BloqueOscuro etiquetadoPor="equipo-titulo" class="inicio-equipo">
+    <div class="inicio-equipo__cabecera">
+      <h2 id="equipo-titulo" class="titular-l inicio-equipo__titulo" data-aparece>{tx.equipo.titulo}</h2>
+      <div class="inicio-equipo__texto">
+        <p class="entradilla">{tx.equipo.texto}</p>
+        <dl class="cifras">
+          {
+            tx.equipo.cifras.map((c) => (
+              <div class="cifra">
+                <dt class="etiqueta texto-gris cifra__etiqueta">{c.etiqueta}</dt>
+                <dd class="cifra__valor">{typeof c.valor === 'number' ? formatoNumero(c.valor, idioma) : c.valor}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    <ul class="retratos" role="list" aria-label={tx.equipo.retratosTitulo}>
+      {
+        equipo.map((persona) => (
+          <li class="retrato" data-aparece>
+            <Imagen
+              src={persona.retrato.archivo}
+              formato={persona.retrato.formato}
+              alt={persona.retrato.alt}
+              sizes="(min-width: 900px) 24vw, 48vw"
+            />
+            <p class="retrato__nombre etiqueta">{persona.nombre}</p>
+            <p class="retrato__cargo etiqueta texto-gris">{persona.cargoCorto}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a class="enlace-flecha inicio-equipo__enlace" href={ruta('equipo', idioma)}>
+      {tx.equipo.enlace} <span class="flecha" aria-hidden="true">→</span>
+    </a>
+  </BloqueOscuro>
+
+  <!-- 6. Proceso con plano técnico -->
+  <Proceso idioma={idioma} />
+
+  <!-- 7. CTA al presupuesto -->
+  <section class="contenedor inicio-cta" aria-label={tx.cta.etiqueta}>
+    <a class="inicio-cta__enlace" href={ruta('presupuesto', idioma)}>
+      <span class="inicio-cta__texto">{t('nav.cta')}</span>
+      <span class="inicio-cta__flecha" aria-hidden="true">→</span>
+    </a>
+  </section>
+</Base>
+
+<style>
+  /* ---------- Proyectos ---------- */
+  .inicio-proyectos :global(.inicio-proyectos__filtro) {
+    max-width: 22em;
+    margin: 0 auto var(--esp-8);
+    text-align: center;
+  }
+
+  .inicio-proyectos__pie {
+    display: grid;
+    gap: var(--esp-5);
+    justify-items: start;
+    margin-top: var(--esp-9);
+  }
+
+  .inicio-proyectos__texto {
+    max-width: 52ch;
+    font-family: var(--fuente-mono);
+    font-size: var(--etiqueta-tamano);
+    letter-spacing: var(--etiqueta-tracking);
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 900px) {
+    .inicio-proyectos__pie {
+      justify-items: center;
+      text-align: center;
+    }
+  }
+
+  /* ---------- Destacado ---------- */
+  .destacado {
+    padding-bottom: var(--seccion);
+  }
+
+  .destacado__cabecera {
+    padding-top: var(--esp-6);
+    margin-bottom: var(--esp-5);
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .destacado__cuerpo {
+    display: grid;
+  }
+
+  @media (min-width: 900px) {
+    .destacado__cuerpo {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    }
+  }
+
+  .destacado__imagen {
+    display: block;
+    overflow: hidden;
+  }
+
+  .destacado__imagen :global(.imagen) {
+    height: 100%;
+  }
+
+  .destacado__imagen :global(img) {
+    transition: transform 900ms var(--curva);
+  }
+
+  .destacado__imagen:hover :global(img) {
+    transform: scale(1.02);
+  }
+
+  .destacado__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-6);
+    padding: var(--esp-6) var(--esp-5);
+  }
+
+  @media (min-width: 900px) {
+    .destacado__panel {
+      padding: var(--esp-7) var(--esp-6);
+    }
+  }
+
+  .destacado__intro {
+    display: grid;
+    gap: var(--esp-4);
+  }
+
+  .destacado__nombre {
+    font-size: var(--titular-l);
+    letter-spacing: var(--titular-tracking);
+    line-height: var(--titular-altura);
+  }
+
+  .destacado__meta {
+    color: var(--gris);
+  }
+
+  .sin-mayusculas {
+    text-transform: none;
+  }
+
+  .destacado__resumen {
+    max-width: 46ch;
+  }
+
+  .destacado__datos {
+    margin: 0;
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .destacado__dato {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--esp-4);
+    padding-block: var(--esp-2);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .destacado__dato dt {
+    color: var(--gris);
+    padding-top: 0.15em;
+  }
+
+  .destacado__dato dd {
+    margin: 0;
+    font-size: var(--texto-s);
+    line-height: 1.45;
+  }
+
+  .destacado__panel .boton {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  /* ---------- Equipo (bloque oscuro) ---------- */
+  .inicio-equipo__cabecera {
+    display: grid;
+    gap: var(--esp-6);
+    margin-bottom: var(--esp-8);
+  }
+
+  .inicio-equipo__titulo {
+    max-width: 12ch;
+  }
+
+  .inicio-equipo__texto {
+    display: grid;
+    gap: var(--esp-7);
+    align-content: start;
+  }
+
+  @media (min-width: 900px) {
+    .inicio-equipo__cabecera {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--esp-8);
+    }
+  }
+
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-6) var(--esp-5);
+    margin: 0;
+  }
+
+  .cifra {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end; /* en column-reverse, arriba */
+    gap: var(--esp-2);
+    padding-top: var(--esp-3);
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .cifra__valor {
+    margin: 0;
+    font-size: var(--titular-l);
+    font-weight: var(--peso-medio);
+    letter-spacing: var(--titular-tracking);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .retratos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-6) var(--esp-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .retratos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--esp-5);
+    }
+  }
+
+  .retrato {
+    display: grid;
+    align-content: start;
+    gap: var(--esp-1);
+  }
+
+  .retrato :global(.imagen) {
+    margin-bottom: var(--esp-2);
+  }
+
+  .retrato__nombre {
+    color: var(--texto);
+  }
+
+  /* Escalonado suave de la aparición de los retratos */
+  .retrato:nth-child(2) { transition-delay: 80ms; }
+  .retrato:nth-child(3) { transition-delay: 160ms; }
+  .retrato:nth-child(4) { transition-delay: 240ms; }
+
+  .inicio-equipo__enlace {
+    margin-top: var(--esp-7);
+  }
+
+  /* ---------- CTA ---------- */
+  .inicio-cta {
+    padding-bottom: var(--seccion);
+  }
+
+  .inicio-cta__enlace {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--esp-5);
+    padding-block: var(--esp-6);
+    border-block: var(--grosor-linea) solid var(--texto);
+    font-size: var(--titular-l);
+    font-weight: var(--peso-medio);
+    letter-spacing: var(--titular-tracking);
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .inicio-cta__flecha {
+    flex: none;
+    transition: transform var(--duracion) var(--curva);
+  }
+
+  .inicio-cta__enlace:hover .inicio-cta__texto,
+  .inicio-cta__enlace:focus-visible .inicio-cta__texto {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+
+  .inicio-cta__enlace:hover .inicio-cta__flecha,
+  .inicio-cta__enlace:focus-visible .inicio-cta__flecha {
+    transform: translateX(0.15em);
+    color: var(--acento);
+  }
+</style>

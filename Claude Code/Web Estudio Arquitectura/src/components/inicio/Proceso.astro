@@ -1,0 +1,258 @@
+---
+/**
+ * Proceso (home): frase, plano técnico dibujado en SVG de línea fina y las
+ * 5 fases (CONTENIDO §2). El plano es decorativo (aria-hidden); las fases
+ * son texto real. Cada estancia del plano lleva el número de una fase y se
+ * resalta al pasar el ratón por esa fase. Al entrar en pantalla, las líneas
+ * se dibujan (sin animación con prefers-reduced-motion).
+ */
+import Etiqueta from '@/components/Etiqueta.astro';
+import { textosInicio } from '@/i18n/textos/inicio';
+import type { Idioma } from '@/i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const { proceso } = textosInicio[idioma];
+const cota = (m: number) => m.toFixed(2).replace('.', idioma === 'es' ? ',' : '.');
+
+// Estancias del plano (coordenadas del viewBox 0 0 800 520), una por fase.
+const salas = [
+  { x: 60, y: 60, w: 200, h: 180 },
+  { x: 260, y: 60, w: 260, h: 180 },
+  { x: 520, y: 60, w: 220, h: 180 },
+  { x: 60, y: 240, w: 280, h: 200 },
+  { x: 340, y: 240, w: 400, h: 200 },
+];
+---
+
+<section class="proceso contenedor seccion" aria-labelledby="proceso-titulo">
+  <div class="proceso__cabecera">
+    <Etiqueta as="h2" id="proceso-titulo">{proceso.etiqueta}</Etiqueta>
+    <p class="proceso__frase titular-m" data-aparece>{proceso.frase}</p>
+  </div>
+
+  <div class="proceso__cuerpo">
+    <figure class="proceso__plano" data-aparece aria-hidden="true">
+      <svg viewBox="0 0 800 520" focusable="false" class="plano">
+        <!-- Resaltado de estancias -->
+        {salas.map((s, i) => <rect class={`plano__sala plano__sala--${i + 1}`} x={s.x} y={s.y} width={s.w} height={s.h} />)}
+
+        <!-- Muros exteriores (doble línea) -->
+        <rect class="plano__trazo plano__muro" x="60" y="60" width="680" height="380" pathLength="1" />
+        <rect class="plano__trazo" x="72" y="72" width="656" height="356" pathLength="1" />
+
+        <!-- Tabiques, con huecos de paso -->
+        <path class="plano__trazo" pathLength="1" d="M72 240 H150 M200 240 H430 M480 240 H728" />
+        <path class="plano__trazo" pathLength="1" d="M260 72 V150 M260 200 V240" />
+        <path class="plano__trazo" pathLength="1" d="M520 72 V120 M520 170 V240" />
+        <path class="plano__trazo" pathLength="1" d="M340 240 V320 M340 370 V428" />
+
+        <!-- Puertas: hoja y arco de giro -->
+        <path class="plano__trazo plano__fino" pathLength="1" d="M150 240 V190 M150 190 A50 50 0 0 1 200 240" />
+        <path class="plano__trazo plano__fino" pathLength="1" d="M430 240 V290 M430 290 A50 50 0 0 0 480 240" />
+        <path class="plano__trazo plano__fino" pathLength="1" d="M260 150 H310 M310 150 A50 50 0 0 1 260 200" />
+        <path class="plano__trazo plano__fino" pathLength="1" d="M520 120 H470 M470 120 A50 50 0 0 0 520 170" />
+        <path class="plano__trazo plano__fino" pathLength="1" d="M340 320 H390 M390 320 A50 50 0 0 1 340 370" />
+        <!-- Acceso -->
+        <path class="plano__trazo plano__fino" pathLength="1" d="M90 440 V490 M90 490 A50 50 0 0 0 140 440" />
+
+        <!-- Ventanas en fachada -->
+        <path class="plano__trazo plano__fino" pathLength="1" d="M330 60 H450 M330 66 H450 M600 60 H690 M600 66 H690 M500 440 H660 M500 434 H660 M740 300 V400 M734 300 V400" />
+
+        <!-- Mobiliario y escalera esquemáticos -->
+        <path class="plano__trazo plano__fino" pathLength="1" d="M560 280 H700 V340 H560 Z M100 100 H220 V130 H100 Z" />
+        <path class="plano__trazo plano__fino" pathLength="1" d="M90 280 H150 M90 300 H150 M90 320 H150 M90 340 H150 M90 360 H150 M90 380 H150 M90 280 V380 M150 280 V380" />
+
+        <!-- Cotas -->
+        <path class="plano__trazo plano__cota" pathLength="1" d="M60 28 H740 M60 20 V36 M260 20 V36 M520 20 V36 M740 20 V36" />
+        <path class="plano__trazo plano__cota" pathLength="1" d="M772 60 V440 M764 60 H780 M764 240 H780 M764 440 H780" />
+        <text class="plano__texto-cota" x="160" y="18" text-anchor="middle">{cota(4)}</text>
+        <text class="plano__texto-cota" x="390" y="18" text-anchor="middle">{cota(5.2)}</text>
+        <text class="plano__texto-cota" x="630" y="18" text-anchor="middle">{cota(4.4)}</text>
+
+        <!-- Eje de sección -->
+        <path class="plano__trazo plano__eje" pathLength="1" d="M40 500 H760" />
+
+        <!-- Números de fase -->
+        {
+          salas.map((s, i) => (
+            <text class={`plano__numero plano__numero--${i + 1}`} x={s.x + s.w / 2} y={s.y + s.h / 2 + 8} text-anchor="middle">
+              {String(i + 1).padStart(2, '0')}
+            </text>
+          ))
+        }
+      </svg>
+    </figure>
+
+    <ol class="proceso__fases" role="list" aria-label={proceso.fasesTitulo}>
+      {
+        proceso.fases.map((f, i) => (
+          <li class={`fase fase--${i + 1}`}>
+            <span class="fase__numero etiqueta">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="fase__nombre">{f.nombre}</h3>
+            <p class="fase__descripcion">{f.descripcion}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proceso__cabecera {
+    display: grid;
+    gap: var(--esp-5);
+    margin-bottom: var(--esp-7);
+  }
+
+  .proceso__frase {
+    max-width: 30ch;
+  }
+
+  @media (min-width: 900px) {
+    .proceso__cabecera {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: var(--esp-7);
+      margin-bottom: var(--esp-8);
+    }
+  }
+
+  .proceso__cuerpo {
+    display: grid;
+    gap: var(--esp-7);
+  }
+
+  @media (min-width: 900px) {
+    .proceso__cuerpo {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--esp-8);
+    }
+  }
+
+  .proceso__plano {
+    margin: 0;
+  }
+
+  .plano {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .plano__trazo {
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 1.6;
+  }
+
+  .plano__muro {
+    stroke-width: 2.4;
+  }
+
+  .plano__fino {
+    stroke-width: 1.1;
+  }
+
+  .plano__cota {
+    stroke: var(--gris);
+    stroke-width: 1.1;
+  }
+
+  .plano__eje {
+    stroke: var(--gris);
+    stroke-width: 1.1;
+    stroke-dasharray: 14 4 2 4;
+  }
+
+  .plano__texto-cota {
+    fill: var(--gris);
+    font-family: var(--fuente-mono);
+    font-size: 15px;
+  }
+
+  .plano__sala {
+    fill: var(--piedra);
+    opacity: 0;
+    transition: opacity var(--duracion) var(--curva);
+  }
+
+  .plano__numero {
+    fill: var(--gris);
+    font-family: var(--fuente-mono);
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    transition: fill var(--duracion) var(--curva);
+  }
+
+  /* Al pasar por una fase, se resalta su estancia en el plano */
+  .proceso:has(.fase--1:hover) .plano__sala--1,
+  .proceso:has(.fase--2:hover) .plano__sala--2,
+  .proceso:has(.fase--3:hover) .plano__sala--3,
+  .proceso:has(.fase--4:hover) .plano__sala--4,
+  .proceso:has(.fase--5:hover) .plano__sala--5 {
+    opacity: 0.7;
+  }
+
+  .proceso:has(.fase--1:hover) .plano__numero--1,
+  .proceso:has(.fase--2:hover) .plano__numero--2,
+  .proceso:has(.fase--3:hover) .plano__numero--3,
+  .proceso:has(.fase--4:hover) .plano__numero--4,
+  .proceso:has(.fase--5:hover) .plano__numero--5 {
+    fill: var(--acento);
+  }
+
+  /* Las líneas se dibujan al entrar en pantalla */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .proceso__plano[data-aparece] {
+      transform: none;
+    }
+    :global(html.js) .proceso__plano .plano__trazo:not(.plano__eje) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1800ms var(--curva) 200ms;
+    }
+    :global(html.js) .proceso__plano.es-visible .plano__trazo:not(.plano__eje) {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .proceso__fases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .fase {
+    display: grid;
+    grid-template-columns: 3ch minmax(0, 1fr);
+    column-gap: var(--esp-4);
+    row-gap: var(--esp-1);
+    padding-block: var(--esp-4);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .fase__numero {
+    grid-row: span 2;
+    padding-top: 0.2em;
+    color: var(--gris);
+    transition: color var(--duracion) var(--curva);
+  }
+
+  .fase:hover .fase__numero {
+    color: var(--texto);
+  }
+
+  .fase__nombre {
+    font-size: var(--titular-s);
+    letter-spacing: -0.02em;
+  }
+
+  .fase__descripcion {
+    color: var(--gris);
+  }
+</style>

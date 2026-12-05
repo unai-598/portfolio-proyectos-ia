@@ -1,0 +1,11 @@
+---
+import Base from '@/layouts/Base.astro';
+import PaginaPresupuesto from '@/components/presupuesto/PaginaPresupuesto.astro';
+import { traducir } from '@/i18n';
+
+const t = traducir('en');
+---
+
+<Base titulo={t('meta.presupuesto.titulo')} descripcion={t('meta.presupuesto.descripcion')} claseBody="pagina-presupuesto">
+  <PaginaPresupuesto idioma="en" />
+</Base>

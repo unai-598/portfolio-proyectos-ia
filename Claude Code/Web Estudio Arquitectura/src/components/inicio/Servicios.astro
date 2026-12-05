@@ -1,0 +1,198 @@
+---
+/**
+ * Servicios en palabras grandes (home). La palabra activa va en negro y el
+ * resto en gris; se activa al pasar el ratón, con el foco o al pulsar.
+ * Cada palabra es un botón de despliegue (aria-expanded) que muestra su
+ * descripción. Sin JS se ven todas las palabras en negro con su descripción.
+ */
+import Etiqueta from '@/components/Etiqueta.astro';
+import Imagen from '@/components/Imagen.astro';
+import { textosInicio } from '@/i18n/textos/inicio';
+import { textosSobre } from '@/i18n/textos/sobre';
+import type { Idioma } from '@/i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const { servicios } = textosInicio[idioma];
+const foto = textosSobre[idioma].taller[1];
+---
+
+<section class="servicios contenedor seccion" aria-labelledby="servicios-titulo" data-servicios>
+  <div class="servicios__lateral">
+    <Etiqueta as="h2" id="servicios-titulo">{servicios.etiqueta}</Etiqueta>
+    <div class="servicios__foto" data-aparece>
+      <Imagen src={foto.archivo} formato={foto.formato} proporcion="4/5" alt={foto.alt} sizes="(min-width: 900px) 20vw, 60vw" />
+    </div>
+  </div>
+
+  <ol class="servicios__lista" role="list">
+    {
+      servicios.lista.map((s, i) => (
+        <li class:list={['servicio', i === 0 && 'es-activo']} data-servicio>
+          <h3 class="servicio__titulo">
+            <button
+              type="button"
+              class="servicio__boton"
+              aria-expanded={i === 0 ? 'true' : 'false'}
+              aria-controls={`servicio-${i}`}
+            >
+              <span class="servicio__numero etiqueta" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="servicio__nombre">{s.nombre}</span>
+            </button>
+          </h3>
+          <div class="servicio__panel" id={`servicio-${i}`}>
+            <p class="servicio__descripcion">{s.descripcion}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  function iniciarServicios(raiz: HTMLElement) {
+    if (raiz.dataset.iniciado) return;
+    raiz.dataset.iniciado = 'true';
+    raiz.classList.add('servicios--interactivo');
+
+    const items = Array.from(raiz.querySelectorAll<HTMLElement>('[data-servicio]'));
+
+    function activar(elegido: HTMLElement) {
+      for (const item of items) {
+        const activo = item === elegido;
+        item.classList.toggle('es-activo', activo);
+        item.querySelector('button')?.setAttribute('aria-expanded', String(activo));
+      }
+    }
+
+    for (const item of items) {
+      const boton = item.querySelector<HTMLButtonElement>('button');
+      if (!boton) continue;
+      item.addEventListener('mouseenter', () => activar(item));
+      boton.addEventListener('focus', () => activar(item));
+      boton.addEventListener('click', () => activar(item));
+    }
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-servicios]').forEach(iniciarServicios);
+  });
+</script>
+
+<style>
+  .servicios {
+    display: grid;
+    gap: var(--esp-6);
+  }
+
+  .servicios__foto {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .servicios {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: var(--esp-7);
+    }
+    .servicios__lateral {
+      display: flex;
+      flex-direction: column;
+      gap: var(--esp-6);
+    }
+    .servicios__foto {
+      display: block;
+      max-width: 15rem;
+    }
+  }
+
+  .servicios__lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .servicio {
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .servicio__titulo {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+  }
+
+  .servicio__boton {
+    display: flex;
+    align-items: baseline;
+    gap: var(--esp-4);
+    width: 100%;
+    padding: var(--esp-4) 0 var(--esp-3);
+    border: 0;
+    background: none;
+    color: var(--texto);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .servicio__numero {
+    flex: none;
+    min-width: 2.5ch;
+    color: var(--gris);
+  }
+
+  .servicio__nombre {
+    /* Algo menor que --titular-xl en móvil para que «Rehabilitación» quepa a 375 px */
+    font-size: clamp(2rem, 1.2rem + 4.8vw, 6rem);
+    font-weight: var(--peso-medio);
+    letter-spacing: var(--titular-tracking);
+    line-height: 1;
+    overflow-wrap: anywhere;
+    transition: color var(--duracion) var(--curva);
+  }
+
+  .servicio__panel {
+    padding: 0 0 var(--esp-5) calc(2.5ch + var(--esp-4));
+  }
+
+  .servicio__descripcion {
+    max-width: 44ch;
+    font-size: var(--texto-l);
+    line-height: 1.45;
+  }
+
+  /* Con JS: activa en negro, resto en gris; descripción solo en la activa */
+  .servicios--interactivo .servicio:not(.es-activo) .servicio__nombre {
+    color: var(--gris);
+  }
+
+  .servicios--interactivo .servicio__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    padding-bottom: 0;
+    transition: grid-template-rows 400ms var(--curva), padding-bottom 400ms var(--curva);
+  }
+
+  .servicios--interactivo .servicio__panel > p {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 400ms;
+  }
+
+  .servicios--interactivo .es-activo .servicio__panel {
+    grid-template-rows: 1fr;
+    padding-bottom: var(--esp-5);
+  }
+
+  .servicios--interactivo .es-activo .servicio__panel > p {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+</style>

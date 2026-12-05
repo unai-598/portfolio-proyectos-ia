@@ -1,0 +1,510 @@
+---
+/**
+ * Ficha de proyecto (ES y EN). Completa: portada, ficha técnica, introducción,
+ * reto, solución, antes/después (si lo hay), galería, materiales,
+ * sostenibilidad, plano, cita y reconocimientos. Corta: portada, ficha técnica,
+ * texto, antes/después (si lo hay), galería corta y materiales.
+ * Todas: CTA al presupuesto, anterior/siguiente y otros proyectos.
+ */
+import Imagen from '@/components/Imagen.astro';
+import Etiqueta from '@/components/Etiqueta.astro';
+import BloqueOscuro from '@/components/BloqueOscuro.astro';
+import AntesDespues from './AntesDespues.astro';
+import Galeria from './Galeria.astro';
+import { idiomaDe, ruta, rutaProyecto, traducir, type ClaveUI } from '@/i18n';
+import { textosProyectos } from '@/i18n/textos/proyectos';
+import { getRelacionados, getVecinos, type Proyecto } from '@/lib/datos';
+import { formatoSuperficie } from '@/lib/formato';
+
+interface Props {
+  proyecto: Proyecto;
+}
+
+const { proyecto: p } = Astro.props;
+const idioma = idiomaDe(Astro);
+const t = traducir(idioma);
+const tp = textosProyectos(idioma);
+
+const relacionados = await getRelacionados(p.slug, idioma);
+const vecinos = await getVecinos(p.slug, idioma);
+const completa = p.ficha === 'completa';
+
+const nombreCategoria = (c: string) => t(`categoria.${c}` as ClaveUI);
+const categoriasDe = (x: Proyecto) => x.categorias.map(nombreCategoria).join(', ');
+const comillas = idioma === 'es' ? ['«', '»'] : ['“', '”'];
+
+const datos: { etiqueta: string; valor: string }[] = [
+  { etiqueta: t('ficha.ubicacion'), valor: p.ubicacion },
+  { etiqueta: t('ficha.anio'), valor: String(p.anio) },
+  { etiqueta: t('ficha.superficie'), valor: formatoSuperficie(p.superficie, idioma) },
+  { etiqueta: t('ficha.cliente'), valor: p.cliente },
+  { etiqueta: t('ficha.intervencion'), valor: p.intervencion },
+  { etiqueta: t('ficha.estado'), valor: p.estado },
+  { etiqueta: t('ficha.presupuesto'), valor: p.presupuestoObra },
+  { etiqueta: t('ficha.duracion'), valor: p.duracion },
+  { etiqueta: t('ficha.equipo'), valor: p.equipo.join(', ') },
+  ...(p.colaboradores.length
+    ? [{ etiqueta: t('ficha.colaboradores'), valor: p.colaboradores.map((c) => `${c.nombre} (${c.rol})`).join(', ') }]
+    : []),
+  { etiqueta: t('ficha.fotografia'), valor: p.fotografia },
+];
+
+const hayAntesDespues = Boolean(p.imagenes.antes && p.imagenes.despues && p.antesDespues);
+---
+
+<article class="ficha" aria-labelledby="ficha-titulo">
+  <!-- Cabecera -->
+  <header class="contenedor ficha__cabecera">
+    <p class="etiqueta ficha__migas">
+      <a href={ruta('proyectos', idioma)}>{tp('ficha.volver')}</a>
+      <span aria-hidden="true">/</span>
+      <span class="texto-gris">{categoriasDe(p)}</span>
+    </p>
+    <h1 id="ficha-titulo" class="titular-xl ficha__titulo">{p.nombre}</h1>
+    <p class="etiqueta ficha__resumen">
+      {p.ubicacion}<span aria-hidden="true"> · </span><span class="sr-only">, </span>{p.anio}<span aria-hidden="true"> · </span><span class="sr-only">, </span>{formatoSuperficie(p.superficie, idioma)}
+    </p>
+  </header>
+
+  <div class="contenedor">
+    <Imagen
+      src={p.imagenes.portada.archivo}
+      formato={p.imagenes.portada.formato}
+      alt={p.imagenes.portada.alt}
+      carga="eager"
+      transitionName={`proyecto-${p.slug}`}
+      sizes="100vw"
+      class="ficha__portada"
+    />
+  </div>
+
+  <!-- Ficha técnica + texto -->
+  <div class="contenedor seccion ficha__cuerpo">
+    <section class="ficha__tecnica" aria-labelledby="tecnica-titulo">
+      <Etiqueta as="h2" id="tecnica-titulo">{t('ficha.titulo')}</Etiqueta>
+      <dl class="tecnica">
+        {
+          datos.map((d) => (
+            <div class="tecnica__fila">
+              <dt class="texto-gris">{d.etiqueta}</dt>
+              <dd>{d.valor}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <div class="ficha__textos">
+      {
+        completa ? (
+          <>
+            <section aria-labelledby="intro-titulo" class="ficha__bloque">
+              <Etiqueta as="h2" id="intro-titulo" tono="gris">{t('ficha.introduccion')}</Etiqueta>
+              <p class="ficha__intro">{p.introduccion}</p>
+            </section>
+            <section aria-labelledby="reto-titulo" class="ficha__bloque">
+              <Etiqueta as="h2" id="reto-titulo" tono="gris">{t('ficha.reto')}</Etiqueta>
+              <p class="ficha__parrafo">{p.reto}</p>
+            </section>
+            <section aria-labelledby="solucion-titulo" class="ficha__bloque">
+              <Etiqueta as="h2" id="solucion-titulo" tono="gris">{t('ficha.solucion')}</Etiqueta>
+              <p class="ficha__parrafo">{p.solucion}</p>
+            </section>
+          </>
+        ) : (
+          <section aria-labelledby="texto-titulo" class="ficha__bloque">
+            <Etiqueta as="h2" id="texto-titulo" tono="gris">{tp('ficha.texto')}</Etiqueta>
+            <p class="ficha__intro">{p.texto}</p>
+          </section>
+        )
+      }
+    </div>
+  </div>
+
+  <!-- Antes / después -->
+  {
+    hayAntesDespues && p.imagenes.antes && p.imagenes.despues && p.antesDespues && (
+      <section class="contenedor ficha__seccion" aria-labelledby="antes-titulo">
+        <h2 id="antes-titulo" class="titular-m ficha__h2">{tp('antesDespues.titulo')}</h2>
+        <AntesDespues
+          antes={p.imagenes.antes}
+          despues={p.imagenes.despues}
+          textoAntes={p.antesDespues.antes}
+          textoDespues={p.antesDespues.despues}
+        />
+      </section>
+    )
+  }
+
+  <!-- Galería -->
+  {
+    p.imagenes.galeria.length > 0 && (
+      <section class="contenedor ficha__seccion" aria-labelledby="galeria-titulo">
+        <h2 id="galeria-titulo" class="titular-m ficha__h2">{t('ficha.galeria')}</h2>
+        <Galeria imagenes={p.imagenes.galeria} nombre={p.nombre} corta={!completa} />
+      </section>
+    )
+  }
+
+  <!-- Materiales y sostenibilidad -->
+  <div class="contenedor ficha__seccion ficha__materiales">
+    <section aria-labelledby="materiales-titulo">
+      <Etiqueta as="h2" id="materiales-titulo">{t('ficha.materiales')}</Etiqueta>
+      <ul class="materiales" role="list">
+        {p.materiales.map((m) => <li>{m}</li>)}
+      </ul>
+    </section>
+    {
+      p.sostenibilidad && (
+        <section aria-labelledby="sostenibilidad-titulo">
+          <Etiqueta as="h2" id="sostenibilidad-titulo">{t('ficha.sostenibilidad')}</Etiqueta>
+          <p class="ficha__parrafo">{p.sostenibilidad}</p>
+        </section>
+      )
+    }
+  </div>
+
+  <!-- Plano -->
+  {
+    p.imagenes.plano && (
+      <section class="contenedor ficha__seccion" aria-labelledby="plano-titulo">
+        <Etiqueta as="h2" id="plano-titulo">{t('ficha.plano')}</Etiqueta>
+        <figure class="ficha__plano">
+          <Imagen src={p.imagenes.plano.archivo} formato={p.imagenes.plano.formato} alt={p.imagenes.plano.alt} sizes="(min-width: 900px) 80vw, 100vw" />
+        </figure>
+      </section>
+    )
+  }
+
+  <!-- Cita -->
+  {
+    p.cita && (
+      <figure class="contenedor ficha__seccion ficha__cita">
+        <blockquote>
+          <p class="titular-l">
+            {comillas[0]}
+            {p.cita.texto}
+            {comillas[1]}
+          </p>
+        </blockquote>
+        <figcaption class="etiqueta texto-gris">— {p.cita.autor}</figcaption>
+      </figure>
+    )
+  }
+
+  <!-- Reconocimientos -->
+  {
+    p.reconocimientos.length > 0 && (
+      <section class="contenedor ficha__seccion" aria-labelledby="reconocimientos-titulo">
+        <Etiqueta as="h2" id="reconocimientos-titulo">{t('ficha.reconocimientos')}</Etiqueta>
+        <ul class="reconocimientos" role="list">
+          {p.reconocimientos.map((r) => <li>{r}</li>)}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- CTA -->
+  <BloqueOscuro class="ficha__cta" relleno="compacto">
+    <p class="titular-m cta">
+      <span>{t('ficha.cta.pregunta')}</span>{' '}
+      <a class="enlace-flecha" href={ruta('presupuesto', idioma)}>
+        {t('ficha.cta.boton')} <span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </p>
+  </BloqueOscuro>
+
+  <!-- Anterior / siguiente -->
+  {
+    vecinos && (
+      <nav class="contenedor vecinos" aria-label={tp('ficha.navegacion')}>
+        <a class="vecinos__enlace" href={rutaProyecto(vecinos.anterior.slug, idioma)} rel="prev">
+          <span class="etiqueta texto-gris">
+            <span aria-hidden="true">← </span>
+            {t('ficha.anterior')}
+          </span>
+          <span class="titular-s">{vecinos.anterior.nombre}</span>
+        </a>
+        <a class="vecinos__enlace vecinos__enlace--siguiente" href={rutaProyecto(vecinos.siguiente.slug, idioma)} rel="next">
+          <span class="etiqueta texto-gris">
+            {t('ficha.siguiente')}
+            <span aria-hidden="true"> →</span>
+          </span>
+          <span class="titular-s">{vecinos.siguiente.nombre}</span>
+        </a>
+      </nav>
+    )
+  }
+
+  <!-- Otros proyectos -->
+  {
+    relacionados.length > 0 && (
+      <section class="contenedor seccion relacionados" aria-labelledby="relacionados-titulo">
+        <h2 id="relacionados-titulo" class="titular-l">{t('proyectos.relacionados')}</h2>
+        <ul class="relacionados__lista" role="list">
+          {relacionados.map((r) => (
+            <li>
+              <a class="relacionado" href={rutaProyecto(r.slug, idioma)}>
+                <Imagen
+                  src={r.imagenes.portada.archivo}
+                  formato="portada"
+                  proporcion="4/3"
+                  alt={r.imagenes.portada.alt}
+                  sizes="(min-width: 900px) 33vw, 100vw"
+                  transitionName={`proyecto-${r.slug}`}
+                />
+                <span class="relacionado__nombre">{r.nombre}</span>
+                <span class="etiqueta texto-gris">
+                  {categoriasDe(r)} · {r.anio}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="relacionados__todos">
+          <a class="enlace-flecha" href={ruta('proyectos', idioma)}>
+            {t('proyectos.verTodos')} <span class="flecha" aria-hidden="true">→</span>
+          </a>
+        </p>
+      </section>
+    )
+  }
+</article>
+
+<style>
+  /* ---- Cabecera ---- */
+  .ficha__cabecera {
+    display: grid;
+    gap: var(--esp-4);
+    padding-block: clamp(2.5rem, 2rem + 4vw, 6rem) var(--esp-7);
+  }
+
+  .ficha__migas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+  }
+
+  .ficha__migas a {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .ficha__titulo {
+    max-width: 16ch;
+  }
+
+  /* ---- Ficha técnica + textos ---- */
+  .ficha__cuerpo {
+    display: grid;
+    gap: var(--esp-8);
+  }
+
+  @media (min-width: 900px) {
+    .ficha__cuerpo {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--esp-9);
+      align-items: start;
+    }
+    .ficha__tecnica {
+      position: sticky;
+      top: calc(var(--altura-cabecera) + var(--esp-5));
+    }
+  }
+
+  .tecnica {
+    margin-top: var(--esp-4);
+    border-top: var(--grosor-linea) solid var(--texto);
+    font-family: var(--fuente-mono);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .tecnica__fila {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 2fr) 3fr;
+    gap: var(--esp-4);
+    padding-block: var(--esp-3);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .tecnica dt {
+    font-size: var(--etiqueta-tamano);
+    letter-spacing: var(--etiqueta-tracking);
+    text-transform: uppercase;
+    padding-top: 0.1em;
+  }
+
+  .ficha__textos {
+    display: grid;
+    gap: var(--esp-7);
+  }
+
+  .ficha__bloque {
+    display: grid;
+    gap: var(--esp-4);
+  }
+
+  .ficha__intro {
+    font-size: var(--titular-s);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    max-width: 36ch;
+  }
+
+  .ficha__parrafo {
+    max-width: var(--ancho-texto);
+  }
+
+  /* ---- Secciones ---- */
+  .ficha__seccion {
+    display: grid;
+    gap: var(--esp-6);
+    padding-bottom: var(--seccion);
+  }
+
+  .ficha__h2 {
+    padding-top: var(--esp-5);
+    border-top: var(--grosor-linea) solid var(--texto);
+  }
+
+  .ficha__materiales {
+    gap: var(--esp-8);
+  }
+
+  .ficha__materiales > section {
+    display: grid;
+    gap: var(--esp-4);
+    align-content: start;
+    padding-top: var(--esp-5);
+    border-top: var(--grosor-linea) solid var(--texto);
+  }
+
+  @media (min-width: 900px) {
+    .ficha__materiales {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--esp-9);
+    }
+  }
+
+  .materiales {
+    padding: 0;
+    font-size: var(--titular-s);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  .materiales li {
+    display: inline;
+  }
+
+  .materiales li + li::before {
+    content: ' · ';
+    color: var(--gris);
+  }
+
+  .ficha__plano {
+    padding: var(--esp-4);
+    border: var(--grosor-linea) solid var(--linea);
+  }
+
+  .ficha__cita {
+    gap: var(--esp-5);
+  }
+
+  .ficha__cita blockquote p {
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+
+  .reconocimientos {
+    padding: 0;
+    border-top: var(--grosor-linea) solid var(--texto);
+    font-family: var(--fuente-mono);
+    font-size: 0.9375rem;
+  }
+
+  .reconocimientos li {
+    padding-block: var(--esp-3);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  /* ---- CTA ---- */
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 0.5em;
+    align-items: baseline;
+  }
+
+  /* ---- Anterior / siguiente ---- */
+  .vecinos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--esp-5);
+    padding-block: var(--esp-7);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .vecinos__enlace {
+    display: grid;
+    gap: var(--esp-2);
+    align-content: start;
+    text-decoration: none;
+  }
+
+  .vecinos__enlace:hover .titular-s {
+    text-decoration: underline;
+    text-decoration-thickness: var(--grosor-linea);
+    text-underline-offset: 0.15em;
+  }
+
+  .vecinos__enlace--siguiente {
+    text-align: right;
+  }
+
+  /* ---- Otros proyectos ---- */
+  .relacionados {
+    display: grid;
+    gap: var(--esp-7);
+  }
+
+  .relacionados__lista {
+    display: grid;
+    gap: var(--esp-7) var(--esp-5);
+    padding: 0;
+  }
+
+  @media (min-width: 600px) {
+    .relacionados__lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .relacionados__lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--esp-6);
+    }
+  }
+
+  .relacionado {
+    display: grid;
+    gap: var(--esp-2);
+    text-decoration: none;
+  }
+
+  .relacionado__nombre {
+    margin-top: var(--esp-2);
+    font-size: var(--titular-s);
+    font-weight: var(--peso-medio);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .relacionado:hover .relacionado__nombre {
+    text-decoration: underline;
+    text-decoration-thickness: var(--grosor-linea);
+    text-underline-offset: 0.15em;
+  }
+</style>

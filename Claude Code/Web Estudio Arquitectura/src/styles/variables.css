@@ -1,0 +1,109 @@
+/*
+ * Sistema visual de Vellerí Arquitectura (PRD §6).
+ * Solo 5 colores. Los grises son mezclas de esos colores, calculadas para cumplir AA.
+ *
+ * Breakpoints (móvil primero, usar siempre min-width; las variables CSS no
+ * funcionan dentro de @media, así que se documentan aquí):
+ *   --bp-s   600px   móvil grande / tablet vertical
+ *   --bp-m   900px   tablet horizontal / portátil pequeño
+ *   --bp-l  1200px   escritorio (cabecera completa a partir de aquí)
+ *   --bp-xl 1440px   escritorio grande
+ */
+
+:root {
+  /* ---- Paleta (los únicos 5 colores) ---- */
+  --blanco: #f4f1ec;   /* blanco roto: fondo */
+  --piedra: #d9d2c5;   /* piedra: superficies, marcadores, líneas suaves */
+  --marron: #1e1813;   /* marrón oscuro: bloques oscuros y pie */
+  --carbon: #1a1a1a;   /* carbón: texto */
+  --terracota: #b5563a; /* acento, con mucha moderación. Contraste 4,3:1 sobre blanco:
+                           solo texto grande (>= 24 px), líneas o el anillo de foco. */
+
+  /* ---- Colores de uso (cambian dentro de .tema-oscuro) ---- */
+  --fondo: var(--blanco);
+  --texto: var(--carbon);
+  /* Gris para elementos inactivos y texto secundario: ~4,9:1 sobre blanco roto (AA). */
+  --gris: color-mix(in srgb, var(--carbon) 64%, var(--blanco));
+  --linea: color-mix(in srgb, var(--carbon) 22%, var(--blanco));
+  --linea-fuerte: var(--carbon);
+  --superficie: var(--piedra);
+  --foco: var(--terracota);
+  --acento: var(--terracota);
+
+  /* ---- Tipografía ---- */
+  --fuente-sans: 'Switzer', ui-sans-serif, system-ui, sans-serif;
+  --fuente-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-semi: 600;
+
+  /* Texto corrido: 16-18 px */
+  --texto-s: 0.875rem;                              /* 14 px: notas, pies de foto */
+  --texto-base: clamp(1rem, 0.95rem + 0.22vw, 1.125rem); /* 16 -> 18 px */
+  --texto-l: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);    /* entradillas */
+  --altura-texto: 1.6;
+
+  /* Etiquetas en mono: más grandes en móvil, más pequeñas en escritorio */
+  --etiqueta-tamano: 0.8125rem; /* 13 px */
+  --etiqueta-tracking: 0.08em;
+
+  /* Titulares (fluidos con clamp) */
+  --titular-xl: clamp(2.5rem, 1.6rem + 4.6vw, 6rem);    /* títulos de sección grandes */
+  --titular-l: clamp(2rem, 1.4rem + 3vw, 4.25rem);
+  --titular-m: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+  --titular-s: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --titular-tracking: -0.04em;
+  --titular-altura: 0.95;
+
+  /* Titular gigante partido («ARQUI — TECTURA»): ver TitularPartido.astro */
+  --gigante-apilado: 19vw;                     /* < 700 px: dos líneas */
+  --gigante-linea: clamp(4.5rem, 10.4vw, 11.5rem); /* >= 700 px: una línea */
+
+  /* ---- Espaciado (escala de 4 px) ---- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+  --esp-9: 6rem;
+  --esp-10: 8rem;
+
+  /* Márgenes laterales y separación entre secciones */
+  --margen: clamp(1.25rem, 4vw, 4rem);
+  --seccion: clamp(4rem, 3rem + 6vw, 9rem);
+  --ancho-max: 1760px;   /* ancho máximo del contenido */
+  --ancho-texto: 68ch;   /* medida cómoda de lectura */
+
+  /* ---- Otros ---- */
+  --radio: 0;           /* sin esquinas redondeadas: lenguaje arquitectónico */
+  --grosor-linea: 1px;
+  --duracion: 220ms;
+  --curva: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --altura-cabecera: 4.5rem;
+  --z-cabecera: 50;
+  --z-menu: 60;
+}
+
+/* Contexto oscuro: BloqueOscuro, pie y cualquier sección con .tema-oscuro */
+.tema-oscuro {
+  --fondo: var(--marron);
+  --texto: var(--blanco);
+  /* ~7:1 sobre marrón oscuro */
+  --gris: color-mix(in srgb, var(--blanco) 62%, var(--marron));
+  --linea: color-mix(in srgb, var(--blanco) 24%, var(--marron));
+  --linea-fuerte: var(--blanco);
+  --superficie: color-mix(in srgb, var(--blanco) 8%, var(--marron));
+  --foco: var(--blanco);
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --etiqueta-tamano: 0.75rem; /* 12 px en escritorio */
+  }
+}

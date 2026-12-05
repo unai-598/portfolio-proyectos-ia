@@ -1,0 +1,238 @@
+---
+/**
+ * Imagen: carga un archivo de public/media/ y, si no existe, muestra un
+ * marcador neutro con el nombre esperado y la misma proporción (PRD §3).
+ * Al añadir el archivo y volver a generar la web (o en `npm run dev`), aparece
+ * sin tocar código.
+ *
+ *   <Imagen src="proyectos/finca-camprovell/00-portada.webp" formato="portada"
+ *           alt="Fachada de piedra..." carga="eager"
+ *           transitionName="proyecto-finca-camprovell" />
+ *
+ *   // Miniatura recortada a 4:5 de una portada 16:9:
+ *   <Imagen src={p.imagenes.portada.archivo} formato="portada" proporcion="4/5"
+ *           alt={p.imagenes.portada.alt} sizes="(min-width: 900px) 25vw, 50vw"
+ *           transitionName={`proyecto-${p.slug}`} />
+ *
+ * Tamaños responsivos: si junto al archivo existen variantes con sufijo de
+ * ancho (p. ej. 00-portada-800w.webp, 00-portada-1600w.webp), se añaden
+ * solas al srcset.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { formatosImagen, type FormatoImagen } from '@/lib/constantes';
+import { idiomaDe, traducir } from '@/i18n';
+
+interface Props {
+  /** Ruta relativa a public/media/ (también acepta «/media/...»). */
+  src: string;
+  /** Texto alternativo descriptivo. Obligatorio. Usa "" solo si es puramente decorativa. */
+  alt: string;
+  /** Formato de ASSETS.md: define width/height intrínsecos. Por defecto 'horizontal'. */
+  formato?: FormatoImagen;
+  /** Ancho y alto intrínsecos explícitos (sustituyen al formato). */
+  ancho?: number;
+  alto?: number;
+  /** Proporción de visualización si se recorta, p. ej. "4/5" o "1/1". Por defecto la del formato. */
+  proporcion?: string;
+  /** 'lazy' por defecto; 'eager' para la imagen visible al abrir la página (también sube su prioridad). */
+  carga?: 'lazy' | 'eager';
+  /** view-transition-name compartido (miniatura ↔ portada). Se aplica al elemento raíz. */
+  transitionName?: string;
+  /** Atributo sizes. Por defecto 100vw. */
+  sizes?: string;
+  /** object-position del recorte, p. ej. "center 30%". */
+  encuadre?: string;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  formato = 'horizontal',
+  ancho: anchoProp,
+  alto: altoProp,
+  proporcion,
+  carga = 'lazy',
+  transitionName,
+  sizes = '100vw',
+  encuadre = 'center',
+  class: clase,
+} = Astro.props;
+
+const t = traducir(idiomaDe(Astro));
+
+const relativa = src.replace(/^\/?(media\/)?/, '');
+const url = `/media/${relativa}`;
+const dirMedia = path.join(process.cwd(), 'public', 'media');
+const rutaDisco = path.join(dirMedia, relativa);
+const existe = fs.existsSync(rutaDisco);
+
+const ancho = anchoProp ?? formatosImagen[formato].ancho;
+const alto = altoProp ?? formatosImagen[formato].alto;
+const ratio = proporcion ?? `${ancho}/${alto}`;
+
+// Variantes responsivas opcionales: nombre-800w.webp, nombre-1600w.webp...
+let srcset: string | undefined;
+if (existe) {
+  const ext = path.extname(relativa);
+  const base = relativa.slice(0, -ext.length);
+  const dir = path.dirname(rutaDisco);
+  const prefijo = path.basename(base) + '-';
+  const carpeta = path.posix.dirname(relativa);
+  const variantes = fs
+    .readdirSync(dir)
+    .filter((f) => f.startsWith(prefijo) && f.endsWith(`w${ext}`))
+    .map((f) => ({ f, medida: f.slice(prefijo.length, -(ext.length + 1)) }))
+    .filter(({ medida }) => /^\d+$/.test(medida))
+    .map(({ f, medida }) => ({ ancho: Number(medida), url: `/media/${carpeta === '.' ? '' : carpeta + '/'}${f}` }))
+    .sort((a, b) => a.ancho - b.ancho);
+  if (variantes.length) {
+    srcset = [...variantes.map((v) => `${v.url} ${v.ancho}w`), `${url} ${ancho}w`].join(', ');
+  }
+}
+
+// Si se recorta a una proporción más estrecha (portada 16:9 mostrada en 4:5),
+// con object-fit: cover la imagen se pinta más ancha que su hueco: se escala
+// cada medida de sizes para que el navegador no elija una variante borrosa.
+const [rw, rh] = ratio.split('/').map(Number);
+const factorRecorte = rw && rh ? ancho / alto / (rw / rh) : 1;
+const sizesFinal =
+  factorRecorte > 1.05
+    ? sizes
+        .split(',')
+        .map((parte) => {
+          const m = parte.trim().match(/^(\(.*\)\s+)?(.+)$/);
+          return m ? `${m[1] ?? ''}calc(${m[2]} * ${factorRecorte.toFixed(2)})` : parte;
+        })
+        .join(', ')
+    : sizes;
+
+const estilo = [`--proporcion: ${ratio}`, `--encuadre: ${encuadre}`, transitionName && `view-transition-name: ${transitionName}`]
+  .filter(Boolean)
+  .join('; ');
+---
+
+{
+  existe ? (
+    <div class:list={['imagen', clase]} style={estilo} data-imagen={relativa}>
+      <img
+        src={url}
+        srcset={srcset}
+        sizes={srcset ? sizesFinal : undefined}
+        alt={alt}
+        width={ancho}
+        height={alto}
+        loading={carga}
+        decoding={carga === 'eager' ? 'sync' : 'async'}
+        fetchpriority={carga === 'eager' ? 'high' : undefined}
+      />
+    </div>
+  ) : (
+    <div
+      class:list={['imagen', 'imagen--marcador', clase]}
+      style={estilo}
+      data-imagen={relativa}
+      data-imagen-pendiente
+      role={alt ? 'img' : undefined}
+      aria-label={alt || undefined}
+      aria-hidden={alt ? undefined : 'true'}
+    >
+      <svg class="imagen__lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <line x1="0" y1="0" x2="100" y2="100" vector-effect="non-scaling-stroke" />
+        <line x1="100" y1="0" x2="0" y2="100" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span class="imagen__texto" aria-hidden="true">
+        <span class="imagen__estado">{t('imagen.pendiente')}</span>
+        <span class="imagen__ruta">media/{relativa}</span>
+        <span class="imagen__medidas">{ancho} × {alto}</span>
+      </span>
+    </div>
+  )
+}
+
+<style>
+  .imagen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--proporcion);
+    overflow: hidden;
+    background: var(--piedra);
+  }
+
+  .imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--encuadre);
+  }
+
+  /* Marcador neutro: piedra, cruz de líneas finas y nombre esperado en mono */
+  .imagen--marcador {
+    container-type: inline-size; /* el texto se adapta al ancho del propio marcador */
+    display: grid;
+    place-items: center;
+    color: var(--carbon);
+    background: var(--piedra);
+    outline: var(--grosor-linea) solid color-mix(in srgb, var(--carbon) 18%, var(--piedra));
+    outline-offset: -1px;
+  }
+
+  .imagen__lineas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .imagen__lineas line {
+    stroke: color-mix(in srgb, var(--carbon) 14%, var(--piedra));
+    stroke-width: 1;
+  }
+
+  /* Absoluto: así no hereda el subrayado si la imagen va dentro de un enlace */
+  .imagen__texto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    max-width: calc(100% - 1.5rem);
+    padding: 0.4rem 0.6rem;
+    background: var(--piedra);
+    font-family: var(--fuente-mono);
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .imagen__estado {
+    text-transform: uppercase;
+    letter-spacing: var(--etiqueta-tracking);
+  }
+
+  .imagen__medidas {
+    color: color-mix(in srgb, var(--carbon) 70%, var(--piedra));
+  }
+
+  /* Marcadores estrechos: primero solo el estado; por debajo de ~120 px, solo la cruz.
+     Así el texto nunca se desborda en miniaturas (lista de Proyectos, galerías pequeñas). */
+  @container (max-width: 220px) {
+    .imagen__ruta,
+    .imagen__medidas {
+      display: none;
+    }
+  }
+
+  @container (max-width: 120px) {
+    .imagen__texto {
+      display: none;
+    }
+  }
+</style>

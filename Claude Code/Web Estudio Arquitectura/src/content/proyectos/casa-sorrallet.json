@@ -1,0 +1,113 @@
+{
+  "slug": "casa-sorrallet",
+  "orden": 2,
+  "nombre": "Casa Sorrallet",
+  "destacado": false,
+  "ficha": "completa",
+  "categorias": ["vivienda"],
+  "ubicacion": "Collserola, Barcelona",
+  "anio": 2023,
+  "superficie": 240,
+  "coordenadas": { "lat": 41.42, "lon": 2.10, "lugar": "Collserola, Barcelona" },
+  "equipo": ["Jordi Escalbrenç"],
+  "fotografia": "Mireia Sobrevila",
+  "imagenes": {
+    "portada": {
+      "archivo": "proyectos/casa-sorrallet/00-portada.webp",
+      "formato": "portada",
+      "alt": {
+        "es": "Casa Sorrallet vista desde el valle: tres niveles escalonados de madera y vidrio entre pinos y encinas.",
+        "en": "Casa Sorrallet seen from the valley: three stepped levels of timber and glass among pines and holm oaks."
+      }
+    },
+    "galeria": [
+      {
+        "archivo": "proyectos/casa-sorrallet/01-salon.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Salón con un ventanal de suelo a techo abierto al bosque.",
+          "en": "Living room with a floor-to-ceiling window looking onto the forest."
+        },
+        "pie": {
+          "es": "El salón, con un ventanal de suelo a techo que enmarca el bosque.",
+          "en": "The living room, with a floor-to-ceiling window that frames the forest."
+        }
+      },
+      {
+        "archivo": "proyectos/casa-sorrallet/02-detalle-encofrado.webp",
+        "formato": "vertical",
+        "alt": {
+          "es": "Detalle de hormigón visto con la textura de las tablas del encofrado junto a un revestimiento de alerce.",
+          "en": "Close-up of board-marked exposed concrete next to larch cladding."
+        },
+        "pie": {
+          "es": "Hormigón visto con la huella de las tablas, junto al alerce sin tratar.",
+          "en": "Exposed concrete bearing the imprint of the boards, beside untreated larch."
+        }
+      },
+      {
+        "archivo": "proyectos/casa-sorrallet/03-terraza.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Terraza de madera al atardecer sobre un valle boscoso.",
+          "en": "Timber terrace at sunset above a wooded valley."
+        },
+        "pie": {
+          "es": "La terraza al atardecer, sobre el valle de Collserola.",
+          "en": "The terrace at sunset, above the Collserola valley."
+        }
+      }
+    ],
+    "plano": {
+      "archivo": "proyectos/casa-sorrallet/04-seccion.webp",
+      "formato": "horizontal",
+      "alt": {
+        "es": "Sección de la casa dibujada en línea negra, bajando la pendiente en tres niveles.",
+        "en": "Section drawing in black line showing the house stepping down the slope in three levels."
+      }
+    }
+  },
+  "relacionados": ["casa-rodalmar", "refugi-cabrunell", "finca-camprovell"],
+  "es": {
+    "cliente": "Familia particular",
+    "intervencion": "Vivienda unifamiliar de obra nueva",
+    "estado": "Construido",
+    "presupuestoObra": "~780.000 €",
+    "duracion": "14 meses",
+    "colaboradores": [
+      { "nombre": "Cimbra Garrofer", "rol": "estructura" },
+      { "nombre": "Verd Llarg Paisatge", "rol": "paisajismo" }
+    ],
+    "introduccion": "Una parcela con un 35 % de pendiente, rodeada de pinos y encinas, a veinte minutos del centro. Una pareja con dos hijos que quería vivir en el bosque sin sentirse aislada.",
+    "reto": "La pendiente obligaba a grandes muros de contención y la normativa del parque limitaba la altura y la superficie ocupada. Además, los clientes no querían una casa que se viera desde el camino.",
+    "solucion": "Partimos la casa en tres niveles que siguen el terreno, como bancales. El hormigón queda enterrado en la parte de atrás y hacia el valle todo es madera y vidrio. Desde la calle solo se ve una cubierta verde y una puerta. Cada dormitorio tiene salida directa al jardín de su nivel.",
+    "materiales": ["Hormigón visto con encofrado de tablilla", "madera de alerce sin tratar", "vidrio de gran formato", "cubierta vegetal", "microcemento"],
+    "sostenibilidad": "Consumo casi nulo (nZEB). Geotermia, ventilación cruzada en todas las estancias y recogida de agua de lluvia para riego.",
+    "cita": {
+      "texto": "Los niños desayunan mirando ardillas. No sé qué más pedirle a una casa.",
+      "autor": "Propietaria"
+    },
+    "reconocimientos": ["Finalista Premi Voltavent d'Arquitectura 2024"]
+  },
+  "en": {
+    "cliente": "Private family",
+    "intervencion": "New-build detached house",
+    "estado": "Completed",
+    "presupuestoObra": "~€780,000",
+    "duracion": "14 months",
+    "colaboradores": [
+      { "nombre": "Cimbra Garrofer", "rol": "structure" },
+      { "nombre": "Verd Llarg Paisatge", "rol": "landscape" }
+    ],
+    "introduccion": "A plot on a 35% slope, surrounded by pines and holm oaks, twenty minutes from the city centre. A couple with two children who wanted to live in the forest without feeling cut off.",
+    "reto": "The slope called for large retaining walls, and the park regulations limited both height and footprint. On top of that, the clients did not want a house that could be seen from the road.",
+    "solucion": "We split the house into three levels that follow the ground, like terraced fields. The concrete is buried at the back, and on the valley side everything is timber and glass. From the street you only see a green roof and a door. Every bedroom opens straight onto the garden on its own level.",
+    "materiales": ["Board-marked exposed concrete", "untreated larch", "large-format glazing", "green roof", "microcement"],
+    "sostenibilidad": "Nearly zero-energy building (nZEB). Geothermal heating, cross-ventilation in every room and rainwater harvesting for the garden.",
+    "cita": {
+      "texto": "The kids have breakfast watching squirrels. I don't know what else you could ask of a house.",
+      "autor": "Owner"
+    },
+    "reconocimientos": ["Finalist, Premi Voltavent d'Arquitectura 2024"]
+  }
+}

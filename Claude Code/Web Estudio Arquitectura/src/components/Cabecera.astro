@@ -1,0 +1,450 @@
+---
+/**
+ * Cabecera de todas las páginas (CONTENIDO §3): logo VELLERÍ en texto, cinco
+ * enlaces, selector de idioma «ES ▾ / EN» y botón «Calcula tu presupuesto →».
+ * Por debajo de 1100 px, botón «Menú» con panel accesible por teclado
+ * (Escape cierra y devuelve el foco).
+ *
+ * La usa Base.astro; no hace falta incluirla en las páginas.
+ */
+import { idiomaDe, traducir, ruta, rutaEquivalente, identificarRuta, type Idioma, type ClaveRuta } from '@/i18n';
+import { estudio } from '@/lib/estudio';
+
+interface Props {
+  /** URL de esta misma página en cada idioma. Por defecto se calcula con rutaEquivalente(). */
+  alternativas?: Partial<Record<Idioma, string>>;
+}
+
+const idioma = idiomaDe(Astro);
+const t = traducir(idioma);
+const otro: Idioma = idioma === 'es' ? 'en' : 'es';
+const enlaceIdioma: Record<Idioma, string> = {
+  es: Astro.props.alternativas?.es ?? rutaEquivalente(Astro.url.pathname, 'es'),
+  en: Astro.props.alternativas?.en ?? rutaEquivalente(Astro.url.pathname, 'en'),
+};
+
+const actual = identificarRuta(Astro.url.pathname);
+const enlaces: { clave: ClaveRuta; texto: string }[] = [
+  { clave: 'sobre', texto: t('nav.sobre') },
+  { clave: 'equipo', texto: t('nav.equipo') },
+  { clave: 'proyectos', texto: t('nav.proyectos') },
+  { clave: 'premios', texto: t('nav.premios') },
+  { clave: 'contacto', texto: t('nav.contacto') },
+];
+// Una ficha de proyecto marca «Proyectos» como sección actual.
+const esActual = (clave: ClaveRuta) => actual?.clave === clave || (clave === 'proyectos' && actual?.clave === 'ficha');
+const ariaActual = (clave: ClaveRuta) =>
+  actual?.clave === clave ? ('page' as const) : esActual(clave) ? ('true' as const) : undefined;
+---
+
+<header class="cabecera">
+  <a class="saltar" href="#contenido">{t('nav.saltar')}</a>
+  <div class="contenedor cabecera__barra">
+    <a class="cabecera__logo" href={ruta('inicio', idioma)} aria-label={t('nav.logo')}>{estudio.logo}</a>
+
+    <button
+      type="button"
+      class="cabecera__menu-boton"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      data-menu-boton
+    >
+      <span data-menu-texto-abrir>{t('nav.menu')}</span>
+      <span data-menu-texto-cerrar hidden>{t('nav.cerrar')}</span>
+    </button>
+
+    <div class="cabecera__panel" id="menu-principal" data-menu-panel>
+      <nav class="cabecera__nav" aria-label={t('nav.etiqueta')}>
+        <ul role="list" class="cabecera__enlaces">
+          {
+            enlaces.map((e) => (
+              <li>
+                <a href={ruta(e.clave, idioma)} aria-current={ariaActual(e.clave)} class:list={[esActual(e.clave) && 'es-actual']}>
+                  {e.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="cabecera__acciones">
+        <div class="idioma" data-idioma>
+          <button
+            type="button"
+            class="idioma__boton"
+            aria-expanded="false"
+            aria-controls="idioma-lista"
+            data-idioma-boton
+          >
+            <span class="sr-only">{t('idioma.etiqueta')}: {t(`idioma.${idioma}`)}. {t('idioma.cambiar')}</span>
+            <span class="idioma__actual" aria-hidden="true">
+              {idioma.toUpperCase()}
+              <!-- «▾» dibujado en SVG: el carácter no está en IBM Plex Mono y la fuente de sustitución lo reducía a un punto -->
+              <svg class="idioma__flecha" viewBox="0 0 10 6" focusable="false"><path d="M0 0h10L5 6z" fill="currentColor" /></svg>
+            </span>
+          </button>
+          <ul role="list" class="idioma__lista" id="idioma-lista" data-idioma-lista hidden>
+            {
+              (['es', 'en'] as const).map((i) => (
+                <li>
+                  <a
+                    href={enlaceIdioma[i]}
+                    hreflang={i}
+                    lang={i}
+                    aria-current={i === idioma ? 'true' : undefined}
+                    data-enlace-idioma
+                  >
+                    <span class="idioma__codigo">{i.toUpperCase()}</span>
+                    <span class="idioma__nombre">{t(`idioma.${i}`)}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <!-- En el panel móvil: enlace directo al otro idioma -->
+          <a class="idioma__directo" href={enlaceIdioma[otro]} hreflang={otro} lang={otro} data-enlace-idioma>
+            <span aria-hidden="true">{`${idioma.toUpperCase()} /`}</span>{otro.toUpperCase()}
+            <span class="sr-only"> — {t(`idioma.${otro}`)}</span>
+          </a>
+        </div>
+
+        <a class="boton cabecera__cta" href={ruta('presupuesto', idioma)} aria-current={ariaActual('presupuesto')}>
+          {t('nav.cta')} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  function iniciarCabecera() {
+    const cabecera = document.querySelector<HTMLElement>('.cabecera');
+    if (!cabecera || cabecera.dataset.iniciada) return;
+    cabecera.dataset.iniciada = 'true';
+    // Los oyentes globales se retiran al cambiar de página (View Transitions).
+    const control = new AbortController();
+    const signal = control.signal;
+    document.addEventListener('astro:before-swap', () => control.abort(), { once: true });
+
+    // ---- Menú móvil ----
+    const boton = cabecera.querySelector<HTMLButtonElement>('[data-menu-boton]');
+    const panel = cabecera.querySelector<HTMLElement>('[data-menu-panel]');
+    const textoAbrir = cabecera.querySelector<HTMLElement>('[data-menu-texto-abrir]');
+    const textoCerrar = cabecera.querySelector<HTMLElement>('[data-menu-texto-cerrar]');
+
+    function abrirMenu(abrir: boolean, devolverFoco = false) {
+      if (!boton || !panel) return;
+      boton.setAttribute('aria-expanded', String(abrir));
+      panel.classList.toggle('esta-abierto', abrir);
+      document.documentElement.classList.toggle('menu-abierto', abrir);
+      // El panel tapa la página: mientras está abierto, el Tab no debe llegar al contenido oculto.
+      document.querySelectorAll('main, footer.pie').forEach((el) => el.toggleAttribute('inert', abrir));
+      if (textoAbrir) textoAbrir.hidden = abrir;
+      if (textoCerrar) textoCerrar.hidden = !abrir;
+      if (abrir) panel.querySelector<HTMLElement>('a, button')?.focus();
+      else if (devolverFoco) boton.focus();
+    }
+
+    boton?.addEventListener('click', () => abrirMenu(boton.getAttribute('aria-expanded') !== 'true'));
+
+    // Al pasar a escritorio, el menú se cierra.
+    const escritorio = window.matchMedia('(min-width: 1100px)');
+    escritorio.addEventListener('change', (e) => e.matches && abrirMenu(false), { signal });
+
+    // ---- Selector de idioma ----
+    const idiomaBoton = cabecera.querySelector<HTMLButtonElement>('[data-idioma-boton]');
+    const idiomaLista = cabecera.querySelector<HTMLElement>('[data-idioma-lista]');
+
+    function abrirIdioma(abrir: boolean, devolverFoco = false) {
+      if (!idiomaBoton || !idiomaLista) return;
+      idiomaBoton.setAttribute('aria-expanded', String(abrir));
+      idiomaLista.hidden = !abrir;
+      if (abrir) idiomaLista.querySelector<HTMLElement>('a:not([aria-current])')?.focus();
+      else if (devolverFoco) idiomaBoton.focus();
+    }
+
+    idiomaBoton?.addEventListener('click', () => abrirIdioma(idiomaBoton.getAttribute('aria-expanded') !== 'true'));
+
+    document.addEventListener('click', (e) => {
+      const objetivo = e.target as Node;
+      if (idiomaLista && !idiomaLista.hidden && !cabecera.querySelector('[data-idioma]')?.contains(objetivo)) abrirIdioma(false);
+    }, { signal });
+
+    cabecera.addEventListener('focusout', (e) => {
+      const destino = (e as FocusEvent).relatedTarget as Node | null;
+      if (idiomaLista && !idiomaLista.hidden && destino && !cabecera.querySelector('[data-idioma]')?.contains(destino)) abrirIdioma(false);
+    });
+
+    // Flechas dentro de la lista de idiomas
+    idiomaLista?.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const enlaces = Array.from(idiomaLista.querySelectorAll<HTMLElement>('a'));
+      const i = enlaces.indexOf(document.activeElement as HTMLElement);
+      const siguiente = e.key === 'ArrowDown' ? (i + 1) % enlaces.length : (i - 1 + enlaces.length) % enlaces.length;
+      enlaces[siguiente]?.focus();
+    });
+
+    // Escape cierra lo que esté abierto y devuelve el foco
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (idiomaLista && !idiomaLista.hidden) abrirIdioma(false, true);
+      else if (boton?.getAttribute('aria-expanded') === 'true') abrirMenu(false, true);
+    }, { signal });
+
+    // Al cambiar de idioma se conservan los parámetros (?vista=lista...) y el ancla.
+    cabecera.querySelectorAll<HTMLAnchorElement>('[data-enlace-idioma]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const destino = new URL(a.href, window.location.href);
+        destino.search = window.location.search;
+        destino.hash = window.location.hash;
+        a.href = destino.toString();
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', iniciarCabecera);
+  // Antes de cambiar de página con View Transitions, se libera el bloqueo de scroll.
+  document.addEventListener('astro:before-swap', () => {
+    document.documentElement.classList.remove('menu-abierto');
+    document.querySelectorAll('main, footer.pie').forEach((el) => el.removeAttribute('inert'));
+  });
+</script>
+
+<style>
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-cabecera);
+    background: var(--fondo);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .cabecera__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-5);
+    min-height: var(--altura-cabecera);
+  }
+
+  /* Logo en texto: Switzer seminegrita, mayúsculas, tracking ligeramente abierto, carbón */
+  .cabecera__logo {
+    flex: none;
+    color: var(--carbon);
+    font-family: var(--fuente-sans);
+    font-size: 1.25rem;
+    font-weight: var(--peso-semi);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .cabecera__menu-boton {
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    font-family: var(--fuente-mono);
+    font-size: var(--etiqueta-tamano);
+    letter-spacing: var(--etiqueta-tracking);
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  /* ---- Panel (móvil) ---- */
+  .cabecera__panel {
+    display: none;
+  }
+
+  .cabecera__panel.esta-abierto {
+    position: fixed;
+    inset: var(--altura-cabecera) 0 0 0;
+    z-index: var(--z-menu);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--esp-7);
+    padding: var(--esp-6) var(--margen) var(--esp-7);
+    overflow-y: auto;
+    background: var(--fondo);
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  :global(html.menu-abierto) {
+    overflow: hidden;
+  }
+
+  .cabecera__enlaces {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+    margin: 0;
+    padding: 0;
+  }
+
+  .cabecera__enlaces a {
+    display: inline-block;
+    padding-block: 0.15em;
+    font-size: var(--titular-m);
+    font-weight: var(--peso-medio);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+
+  .cabecera__enlaces a:hover,
+  .cabecera__enlaces a.es-actual {
+    text-decoration: underline;
+    text-decoration-thickness: var(--grosor-linea);
+    text-underline-offset: 0.18em;
+  }
+
+  .cabecera__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-5);
+  }
+
+  /* ---- Selector de idioma ---- */
+  .idioma {
+    position: relative;
+  }
+
+  .idioma__boton {
+    display: none;
+  }
+
+  .idioma__lista {
+    display: none;
+  }
+
+  .idioma__directo {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.6ch; /* el espacio de «ES / EN» se perdía entre elementos flex */
+    min-height: 2.75rem;
+    font-family: var(--fuente-mono);
+    font-size: var(--etiqueta-tamano);
+    letter-spacing: var(--etiqueta-tracking);
+    text-transform: uppercase;
+  }
+
+  /* ---- Escritorio ---- */
+  @media (min-width: 1100px) {
+    .cabecera__menu-boton {
+      display: none;
+    }
+
+    .cabecera__panel,
+    .cabecera__panel.esta-abierto {
+      position: static;
+      display: flex;
+      flex: 1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--esp-6);
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: none;
+    }
+
+    .cabecera__nav {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cabecera__enlaces {
+      flex-direction: row;
+      gap: clamp(1.25rem, 2vw, 2.25rem);
+    }
+
+    .cabecera__enlaces a {
+      font-size: 0.9375rem;
+      letter-spacing: 0;
+      padding-block: 0.5rem;
+    }
+
+    .cabecera__acciones {
+      flex-wrap: nowrap;
+      gap: var(--esp-5);
+    }
+
+    .idioma__directo {
+      display: none;
+    }
+
+    .idioma__boton {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0 0.25rem;
+      border: 0;
+      background: none;
+      font-family: var(--fuente-mono);
+      font-size: var(--etiqueta-tamano);
+      letter-spacing: var(--etiqueta-tracking);
+    }
+
+    .idioma__actual {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+    }
+
+    .idioma__flecha {
+      width: 0.7em;
+      height: auto;
+      transition: transform var(--duracion) var(--curva);
+    }
+
+    .idioma__boton[aria-expanded='true'] .idioma__flecha {
+      transform: rotate(180deg);
+    }
+
+    .idioma__lista:not([hidden]) {
+      position: absolute;
+      top: calc(100% + 0.25rem);
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      min-width: 10rem;
+      margin: 0;
+      padding: var(--esp-2) 0;
+      background: var(--fondo);
+      border: var(--grosor-linea) solid var(--carbon);
+    }
+
+    .idioma__lista a {
+      display: flex;
+      gap: var(--esp-3);
+      padding: var(--esp-2) var(--esp-4);
+      font-size: 0.9375rem;
+      text-decoration: none;
+    }
+
+    .idioma__lista a:hover,
+    .idioma__lista a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .idioma__lista a[aria-current] {
+      color: var(--gris);
+    }
+
+    .idioma__codigo {
+      font-family: var(--fuente-mono);
+      font-size: var(--etiqueta-tamano);
+      letter-spacing: var(--etiqueta-tracking);
+      line-height: 1.9;
+    }
+  }
+</style>

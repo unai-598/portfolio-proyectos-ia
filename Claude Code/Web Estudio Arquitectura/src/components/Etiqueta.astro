@@ -1,0 +1,35 @@
+---
+/**
+ * Etiqueta: texto pequeño en mayúsculas, en IBM Plex Mono.
+ *
+ *   <Etiqueta>Obras destacadas</Etiqueta>
+ *   <Etiqueta as="h2" tono="gris">Nuestros servicios</Etiqueta>
+ *
+ * Escribe el texto en minúsculas o como venga: las mayúsculas las pone el CSS
+ * (así los lectores de pantalla no lo deletrean).
+ */
+import type { HTMLTag } from 'astro/types';
+
+interface Props {
+  /** Elemento HTML. Por defecto <span>. Usa h2/h3 si hace de título de sección. */
+  as?: HTMLTag;
+  /** 'normal' usa el color de texto; 'gris' el gris accesible del contexto. */
+  tono?: 'normal' | 'gris';
+  class?: string;
+  id?: string;
+}
+
+const { as: Tag = 'span', tono = 'normal', class: clase, id } = Astro.props;
+---
+
+<Tag class:list={['etiqueta', 'etiqueta-componente', tono === 'gris' && 'texto-gris', clase]} id={id}><slot /></Tag>
+
+<style>
+  .etiqueta-componente {
+    display: block;
+    margin: 0;
+  }
+  span.etiqueta-componente {
+    display: inline-block;
+  }
+</style>

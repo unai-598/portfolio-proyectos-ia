@@ -1,0 +1,56 @@
+---
+/**
+ * BloqueOscuro: sección a sangre con fondo marrón oscuro (#1E1813) y texto
+ * blanco roto. Activa el contexto .tema-oscuro: dentro, las variables
+ * --texto, --gris, --linea y --foco ya están invertidas, así que Etiqueta,
+ * FiltroTexto, .boton y los enlaces se adaptan solos.
+ *
+ *   <BloqueOscuro etiquetadoPor="equipo-titulo">
+ *     <h2 id="equipo-titulo">Un equipo pequeño...</h2>
+ *   </BloqueOscuro>
+ */
+import type { HTMLTag } from 'astro/types';
+
+interface Props {
+  /** Elemento raíz. Por defecto <section>. */
+  as?: HTMLTag;
+  id?: string;
+  class?: string;
+  /** id del titular que da nombre a la sección (aria-labelledby). */
+  etiquetadoPor?: string;
+  /** Envuelve el contenido en .contenedor (márgenes laterales). Por defecto true. */
+  contenedor?: boolean;
+  /** Relleno vertical: 'seccion' (por defecto), 'compacto' o 'ninguno'. */
+  relleno?: 'seccion' | 'compacto' | 'ninguno';
+}
+
+const {
+  as: Tag = 'section',
+  id,
+  class: clase,
+  etiquetadoPor,
+  contenedor = true,
+  relleno = 'seccion',
+} = Astro.props;
+---
+
+<Tag
+  id={id}
+  class:list={['bloque-oscuro', 'tema-oscuro', `bloque-oscuro--${relleno}`, clase]}
+  aria-labelledby={etiquetadoPor}
+>
+  {contenedor ? <div class="contenedor"><slot /></div> : <slot />}
+</Tag>
+
+<style>
+  .bloque-oscuro {
+    position: relative;
+    width: 100%;
+  }
+  .bloque-oscuro--seccion {
+    padding-block: var(--seccion);
+  }
+  .bloque-oscuro--compacto {
+    padding-block: var(--esp-7);
+  }
+</style>

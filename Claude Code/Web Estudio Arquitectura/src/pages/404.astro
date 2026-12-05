@@ -1,0 +1,83 @@
+---
+/**
+ * 404 con estilo propio. Es una sola página estática para toda la web, así que
+ * va en español con una línea en inglés (los servidores estáticos sirven el
+ * mismo 404.html para /en/...).
+ */
+import Base from '@/layouts/Base.astro';
+import Etiqueta from '@/components/Etiqueta.astro';
+import { ruta, traducir } from '@/i18n';
+
+const t = traducir('es');
+const en = traducir('en');
+---
+
+<Base titulo={t('meta.404.titulo')} descripcion={t('meta.404.descripcion')}>
+  <section class="contenedor error" aria-labelledby="error-titulo">
+    <Etiqueta tono="gris">Error 404</Etiqueta>
+    <p class="error__numero" aria-hidden="true">4<span class="error__raya">—</span>04</p>
+    <h1 id="error-titulo" class="titular-m error__titulo">{t('404.titulo')}</h1>
+    <p class="entradilla">{t('404.texto')}</p>
+    <p class="error__acciones">
+      <a class="boton" href={ruta('proyectos', 'es')}>{t('404.proyectos')} <span aria-hidden="true">→</span></a>
+      <a class="enlace-flecha" href={ruta('inicio', 'es')}>{t('404.inicio')}</a>
+    </p>
+
+    <div class="error__en" lang="en">
+      <p class="etiqueta texto-gris">English</p>
+      <p>
+        {`${en('404.titulo')}. ${en('404.texto')} `}
+        <a href={ruta('proyectos', 'en')}>{en('404.proyectos')}</a>{' · '}
+        <a href={ruta('inicio', 'en')}>{en('404.inicio')}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .error {
+    display: grid;
+    gap: var(--esp-5);
+    justify-items: start;
+    padding-block: var(--seccion);
+  }
+
+  .error__numero {
+    display: flex;
+    align-items: baseline;
+    gap: 0.12em;
+    font-size: clamp(6rem, 30vw, 20rem);
+    font-weight: var(--peso-medio);
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+  }
+
+  .error__raya {
+    font-weight: 300;
+    color: var(--acento);
+  }
+
+  .error__titulo {
+    max-width: 18ch;
+  }
+
+  .error__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-5);
+    margin-top: var(--esp-3);
+  }
+
+  .error__en {
+    margin-top: var(--esp-7);
+    padding-top: var(--esp-5);
+    border-top: var(--grosor-linea) solid var(--linea);
+    max-width: var(--ancho-texto);
+    font-size: var(--texto-s);
+  }
+
+  .error__en .etiqueta {
+    margin-bottom: var(--esp-2);
+  }
+</style>

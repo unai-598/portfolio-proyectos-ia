@@ -1,0 +1,111 @@
+---
+/**
+ * Contenido de la página Presupuesto (/presupuesto y /en/estimate):
+ * titular, entradilla, asistente, resultado y preguntas frecuentes.
+ * Incluye la hoja de impresión: solo el presupuesto, sin cabecera ni pie.
+ * La página que lo usa debe pasar claseBody="pagina-presupuesto" a Base.
+ */
+import TitularPartido from '@/components/TitularPartido.astro';
+import type { Idioma } from '@/i18n/rutas';
+import { textosPresupuesto } from '@/i18n/textos/presupuesto';
+import Asistente from './Asistente.astro';
+import PreguntasFrecuentes from './PreguntasFrecuentes.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const tx = textosPresupuesto[idioma];
+---
+
+<TitularPartido inicio="PRESU" fin="PUESTO" textoAccesible={tx.titularAccesible} class="presupuesto-titular">
+  <p class="entradilla presupuesto-entradilla">{tx.entradilla}</p>
+</TitularPartido>
+<Asistente idioma={idioma} />
+<PreguntasFrecuentes idioma={idioma} />
+
+<style>
+  .presupuesto-entradilla {
+    margin-top: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  }
+
+  @media (min-width: 900px) {
+    .presupuesto-entradilla {
+      margin-left: 33.333%;
+    }
+  }
+</style>
+
+<style is:global>
+  /* ---------- Impresión: solo el presupuesto ---------- */
+  @media print {
+    @page {
+      margin: 16mm 14mm;
+    }
+
+    body.pagina-presupuesto .cabecera,
+    body.pagina-presupuesto .pie,
+    body.pagina-presupuesto .saltar,
+    body.pagina-presupuesto .presupuesto-titular,
+    body.pagina-presupuesto .faq,
+    body.pagina-presupuesto .resultado__acciones,
+    body.pagina-presupuesto .asistente.tiene-resultado [data-marco] {
+      display: none !important;
+    }
+
+    body.pagina-presupuesto {
+      background: none;
+      font-size: 11pt;
+    }
+
+    body.pagina-presupuesto .asistente {
+      padding: 0;
+      max-width: none;
+    }
+
+    body.pagina-presupuesto .solo-impresion {
+      display: block !important;
+      margin-bottom: 8mm;
+    }
+
+    /* El bloque oscuro pasa a tinta sobre papel */
+    body.pagina-presupuesto .resultado .tema-oscuro {
+      --fondo: var(--blanco);
+      --texto: var(--carbon);
+      --gris: color-mix(in srgb, var(--carbon) 64%, var(--blanco));
+      --linea: color-mix(in srgb, var(--carbon) 30%, var(--blanco));
+      background: none !important;
+      color: var(--carbon) !important;
+      padding: 0 !important;
+    }
+
+    body.pagina-presupuesto .resultado .contenedor {
+      padding: 0;
+    }
+
+    body.pagina-presupuesto .resultado__cifra {
+      font-size: 30pt;
+      margin-top: 4mm;
+    }
+
+    body.pagina-presupuesto .resultado__rejilla {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10mm;
+      margin-top: 8mm;
+    }
+
+    body.pagina-presupuesto .resultado__respuestas {
+      margin-top: 8mm;
+    }
+
+    body.pagina-presupuesto .resultado__respuestas .resultado__subtitulo {
+      break-after: avoid;
+    }
+
+    body.pagina-presupuesto .desglose__fila,
+    body.pagina-presupuesto .respuestas__fila {
+      break-inside: avoid;
+    }
+  }
+</style>

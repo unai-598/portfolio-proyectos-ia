@@ -1,0 +1,206 @@
+---
+/**
+ * Pie de todas las páginas (CONTENIDO §9): fondo marrón, contacto, enlaces,
+ * el nombre VELLERÍ gigante en blanco roto y el aviso de estudio ficticio
+ * con los enlaces legales. La usa Base.astro.
+ */
+import { idiomaDe, traducir, ruta, type ClaveRuta } from '@/i18n';
+import { estudio } from '@/lib/estudio';
+
+const idioma = idiomaDe(Astro);
+const t = traducir(idioma);
+
+const enlaces: { clave: ClaveRuta; texto: string }[] = [
+  { clave: 'sobre', texto: t('nav.sobre') },
+  { clave: 'equipo', texto: t('nav.equipo') },
+  { clave: 'proyectos', texto: t('nav.proyectos') },
+  { clave: 'premios', texto: t('nav.premios') },
+  { clave: 'contacto', texto: t('nav.contacto') },
+  { clave: 'presupuesto', texto: t('nav.presupuesto') },
+];
+
+const legales: { clave: ClaveRuta; texto: string }[] = [
+  { clave: 'avisoLegal', texto: t('pie.legal') },
+  { clave: 'privacidad', texto: t('pie.privacidad') },
+  { clave: 'cookies', texto: t('pie.cookies') },
+];
+---
+
+<footer class="pie tema-oscuro">
+  <div class="contenedor pie__contenido">
+    <div class="pie__arriba">
+      <p class="pie__pregunta">{t('pie.pregunta')}</p>
+
+      <div class="pie__contacto">
+        <p class="pie__lineas">
+          <a href={estudio.telefonoHref}>{estudio.telefono}</a>
+          <span class="pie__punto" aria-hidden="true">·</span>
+          <a href={`mailto:${estudio.emailGeneral}`}>{estudio.emailGeneral}</a>
+        </p>
+        <p class="pie__direccion">{t('pie.direccion')}</p>
+        <a class="boton pie__boton" href={ruta('presupuesto', idioma)}>
+          {t('pie.pide')} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <nav class="pie__nav" aria-label={t('pie.etiquetaNav')}>
+        <ul role="list">
+          {
+            enlaces.map((e) => (
+              <li>
+                <a href={ruta(e.clave, idioma)}>{e.texto}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <p class="pie__gigante" aria-hidden="true">{estudio.logo}</p>
+
+    <div class="pie__abajo">
+      <p class="pie__aviso">
+        <span>{t('pie.copyright')}</span>
+        <span class="pie__punto" aria-hidden="true">·</span>
+        <span>{t('pie.aviso')}</span>
+      </p>
+      <nav aria-label={t('pie.etiquetaLegal')}>
+        <ul role="list" class="pie__legal">
+          {
+            legales.map((e) => (
+              <li>
+                <a href={ruta(e.clave, idioma)}>{e.texto}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    padding-top: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+    padding-bottom: var(--esp-6);
+  }
+
+  .pie a:not(.boton) {
+    color: var(--texto);
+  }
+
+  .pie__arriba {
+    display: grid;
+    gap: var(--esp-7);
+  }
+
+  .pie__pregunta {
+    font-size: var(--titular-l);
+    font-weight: var(--peso-medio);
+    letter-spacing: var(--titular-tracking);
+    line-height: 1;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+
+  .pie__contacto {
+    display: grid;
+    gap: var(--esp-3);
+    align-content: start;
+    justify-items: start;
+  }
+
+  .pie__lineas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6em;
+    font-size: var(--texto-l);
+  }
+
+  .pie__direccion {
+    color: var(--gris);
+  }
+
+  .pie__boton {
+    margin-top: var(--esp-3);
+  }
+
+  .pie__nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-2) var(--esp-5);
+    margin: 0;
+    padding: 0;
+  }
+
+  .pie__nav a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    text-decoration: none;
+  }
+
+  .pie__nav a:hover {
+    text-decoration: underline;
+  }
+
+  .pie__punto {
+    color: var(--gris);
+  }
+
+  /* VELLERÍ gigante: ocupa el ancho del contenedor (medido con Switzer: ~3,6 em) */
+  .pie__gigante {
+    margin-top: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-top: 0.08em; /* espacio para la tilde de la Í */
+    color: var(--blanco);
+    font-size: calc((min(100vw, var(--ancho-max)) - 2 * var(--margen)) / 3.8);
+    font-weight: var(--peso-semi);
+    letter-spacing: -0.04em;
+    line-height: 0.8;
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .pie__abajo {
+    display: grid;
+    gap: var(--esp-4);
+    margin-top: var(--esp-6);
+    padding-top: var(--esp-5);
+    border-top: var(--grosor-linea) solid var(--linea);
+    font-size: var(--texto-s);
+    line-height: 1.5;
+  }
+
+  .pie__aviso {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+    color: var(--gris);
+  }
+
+  .pie__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2) var(--esp-5);
+    margin: 0;
+    padding: 0;
+  }
+
+  .pie__legal a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
+  @media (min-width: 900px) {
+    .pie__arriba {
+      grid-template-columns: 1.4fr 1fr 1fr;
+      align-items: start;
+    }
+
+    .pie__abajo {
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: var(--esp-6);
+    }
+  }
+</style>

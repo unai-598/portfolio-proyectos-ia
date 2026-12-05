@@ -1,0 +1,139 @@
+{
+  "slug": "finca-camprovell",
+  "orden": 1,
+  "nombre": "Finca Camprovell",
+  "destacado": true,
+  "ficha": "completa",
+  "categorias": ["rehabilitacion"],
+  "ubicacion": "Eixample, Barcelona",
+  "anio": 2022,
+  "superficie": 1180,
+  "coordenadas": { "lat": 41.39, "lon": 2.16, "lugar": "Eixample, Barcelona" },
+  "equipo": ["Marta Vellerí", "Pol Mirabrunet"],
+  "fotografia": "Nil Pasqualet",
+  "imagenes": {
+    "portada": {
+      "archivo": "proyectos/finca-camprovell/00-portada.webp",
+      "formato": "portada",
+      "alt": {
+        "es": "Fachada de piedra de Finca Camprovell en un chaflán del Eixample, con balcones de hierro forjado y persianas de librillo, al sol de la tarde.",
+        "en": "Stone facade of Finca Camprovell on an Eixample corner, with wrought-iron balconies and louvred wooden shutters in the late afternoon sun."
+      }
+    },
+    "galeria": [
+      {
+        "archivo": "proyectos/finca-camprovell/01-patio-luces.webp",
+        "formato": "vertical",
+        "alt": {
+          "es": "Vista hacia arriba del patio de luces revestido de cerámica blanca vidriada, con el cielo al fondo.",
+          "en": "Looking up the light well clad in white glazed ceramic tiles, with the sky at the top."
+        },
+        "pie": {
+          "es": "El patio de luces, ensanchado y revestido de cerámica blanca vidriada.",
+          "en": "The light well, widened and clad in white glazed ceramic tiles."
+        }
+      },
+      {
+        "archivo": "proyectos/finca-camprovell/02-vivienda.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Salón de una vivienda rehabilitada con voltas catalanas vistas, paredes de cal y suelo de roble.",
+          "en": "Living room of a renovated flat with exposed Catalan vaults, lime-plastered walls and an oak floor."
+        },
+        "pie": {
+          "es": "Una de las viviendas, con las voltas catalanas a la vista.",
+          "en": "One of the flats, with the Catalan vaults left exposed."
+        }
+      },
+      {
+        "archivo": "proyectos/finca-camprovell/03-detalle-voltas.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Detalle de una volta catalana de ladrillo apoyada en una viga de acero nueva.",
+          "en": "Close-up of a brick Catalan vault resting on a new steel beam."
+        },
+        "pie": {
+          "es": "Encuentro de una volta de ladrillo con la nueva viga de acero.",
+          "en": "Where a brick vault meets the new steel beam."
+        }
+      }
+    ],
+    "plano": {
+      "archivo": "proyectos/finca-camprovell/04-seccion.webp",
+      "formato": "horizontal",
+      "alt": {
+        "es": "Sección del edificio dibujada en línea negra, con el patio de luces destacado.",
+        "en": "Section drawing of the building in black line, with the light well highlighted."
+      }
+    },
+    "antes": {
+      "archivo": "proyectos/finca-camprovell/antes.webp",
+      "formato": "vertical",
+      "alt": {
+        "es": "El patio de luces antes de la obra: estrecho, oscuro, con instalaciones vistas y paredes desconchadas.",
+        "en": "The light well before the works: narrow and dark, with exposed pipes and peeling walls."
+      }
+    },
+    "despues": {
+      "archivo": "proyectos/finca-camprovell/despues.webp",
+      "formato": "vertical",
+      "alt": {
+        "es": "El mismo patio de luces después de la obra, ensanchado y revestido de cerámica blanca.",
+        "en": "The same light well after the works, widened and clad in white ceramic tiles."
+      }
+    }
+  },
+  "relacionados": ["mas-orcasso", "refugi-cabrunell", "casa-sorrallet"],
+  "es": {
+    "cliente": "Comunidad de propietarios",
+    "intervencion": "Rehabilitación integral de edificio plurifamiliar",
+    "estado": "Construido",
+    "presupuestoObra": "~1,9 M€",
+    "duracion": "16 meses",
+    "colaboradores": [
+      { "nombre": "Cimbra Garrofer", "rol": "estructura" },
+      { "nombre": "Enginyeria Xaldiró", "rol": "instalaciones" }
+    ],
+    "resumenDestacado": "Un edificio de 1908 con la fachada intacta y el interior agotado. Recuperamos las voltas catalanas, abrimos el patio de luces y bajamos el consumo energético un 60 %.",
+    "introduccion": "Una finca de 1908 con cinco plantas, doce viviendas y una fachada que nadie quería tocar. Los vecinos llevaban años parcheando goteras y humedades. Nos pidieron algo sencillo de decir y difícil de hacer: que el edificio aguantara otros cien años sin perder lo que lo hacía suyo.",
+    "reto": "Las vigas de madera de dos plantas estaban podridas en los apoyos, el patio de luces era un pozo oscuro de dos metros y medio y la comunidad tenía que seguir viviendo dentro durante buena parte de la obra.",
+    "solucion": "Trabajamos por fases, planta a planta, para que nadie tuviera que irse más de tres meses. Reforzamos las voltas catalanas con una capa de compresión ligera en lugar de demolerlas. Ensanchamos el patio uniendo dos patinillos y lo revestimos de cerámica blanca vidriada: ahora la luz baja hasta el entresuelo. La fachada se limpió y se consolidó piedra a piedra; las persianas de librillo se restauraron, no se cambiaron.",
+    "materiales": ["Piedra de Montjuïc consolidada", "cerámica vidriada blanca", "mortero de cal", "madera de pino melis recuperada", "hierro forjado original"],
+    "sostenibilidad": "Calificación energética de G a B. Un 60 % menos de consumo en calefacción gracias al aislamiento interior de fachada y la aerotermia comunitaria.",
+    "cita": {
+      "texto": "Pensábamos que rehabilitar era cambiarlo todo. Nos devolvieron el edificio que teníamos, pero sin humedades.",
+      "autor": "Presidenta de la comunidad"
+    },
+    "reconocimientos": ["Mención Obra Rehabilitada del Año 2023", "Publicado en Revista Tolzamar, nº 41"],
+    "antesDespues": {
+      "antes": "El patio de luces en 2020, oscuro, con instalaciones vistas y paredes desconchadas.",
+      "despues": "El mismo patio ensanchado y revestido de cerámica blanca."
+    }
+  },
+  "en": {
+    "cliente": "Residents' association",
+    "intervencion": "Full restoration of an apartment building",
+    "estado": "Completed",
+    "presupuestoObra": "~€1.9M",
+    "duracion": "16 months",
+    "colaboradores": [
+      { "nombre": "Cimbra Garrofer", "rol": "structure" },
+      { "nombre": "Enginyeria Xaldiró", "rol": "building services" }
+    ],
+    "resumenDestacado": "A 1908 building with an intact facade and a worn-out interior. We recovered the Catalan vaults, opened up the light well and cut energy use by 60%.",
+    "introduccion": "A five-storey building from 1908, with twelve flats and a facade nobody wanted to touch. For years the residents had been patching up leaks and damp. What they asked for was simple to say and hard to do: make the building last another hundred years without losing what made it theirs.",
+    "reto": "The timber beams on two floors had rotted where they met the walls, the light well was a dark shaft two and a half metres wide, and the residents had to keep living in the building for much of the work.",
+    "solucion": "We worked in phases, floor by floor, so that nobody had to move out for more than three months. Instead of demolishing the Catalan vaults, we strengthened them with a thin compression layer. We widened the light well by joining two small shafts and lined it with white glazed ceramic: daylight now reaches the mezzanine. The facade was cleaned and consolidated stone by stone, and the louvred shutters were restored rather than replaced.",
+    "materiales": ["Consolidated Montjuïc sandstone", "white glazed ceramic", "lime mortar", "reclaimed pitch pine", "original wrought iron"],
+    "sostenibilidad": "Energy rating up from G to B. Heating consumption is down 60% thanks to internal insulation of the facade and a shared air-source heat pump.",
+    "cita": {
+      "texto": "We thought restoring meant changing everything. They gave us back the building we already had, just without the damp.",
+      "autor": "Chair of the residents' association"
+    },
+    "reconocimientos": ["Restored Building of the Year mention, 2023", "Published in Revista Tolzamar, no. 41"],
+    "antesDespues": {
+      "antes": "The light well in 2020: dark, with exposed services and peeling walls.",
+      "despues": "The same light well, widened and clad in white ceramic."
+    }
+  }
+}

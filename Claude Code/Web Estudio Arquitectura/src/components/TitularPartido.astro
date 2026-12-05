@@ -1,0 +1,224 @@
+---
+/**
+ * TitularPartido: titular gigante partido con raya («ARQUI — TECTURA»),
+ * con hasta tres textos pequeños debajo (izquierda, centro, derecha).
+ * Los titulares partidos son iguales en ES y EN (PRD §3).
+ *
+ *   <TitularPartido inicio="ARQUI" fin="TECTURA"
+ *     izquierda="Vellerí · Estudio de arquitectura"
+ *     centro="Proyectamos viviendas, fincas y edificios pensados para durar."
+ *     derecha="Barcelona, desde 2004" />
+ *
+ *   <TitularPartido inicio="PRESU" fin="PUESTO" textoAccesible="Presupuesto" />
+ *
+ * Sobre una foto (hero de la home): pasa sobreImagen y la foto en el slot
+ * «fondo». El componente pone una capa oscura para garantizar contraste AA.
+ *
+ *   <TitularPartido inicio="ARQUI" fin="TECTURA" sobreImagen>
+ *     <Imagen slot="fondo" src="home/hero.webp" formato="portada" alt="" carga="eager" />
+ *   </TitularPartido>
+ *
+ * Tamaño: en < 700 px se apila en dos líneas («ARQUI —» / «TECTURA»);
+ * desde 700 px va en una línea. Medido con Switzer: los titulares de
+ * CONTENIDO (hasta 15 caracteres) caben a 375 px y a 1440 px.
+ */
+import type { HTMLTag } from 'astro/types';
+
+interface Props {
+  /** Primera parte, antes de la raya. */
+  inicio: string;
+  /** Segunda parte, después de la raya. */
+  fin: string;
+  /** Texto pequeño a la izquierda. */
+  izquierda?: string;
+  /** Texto pequeño central. */
+  centro?: string;
+  /** Texto pequeño a la derecha. */
+  derecha?: string;
+  /** Nivel del titular. Por defecto h1. */
+  nivel?: 'h1' | 'h2';
+  /** Lo que leen los lectores de pantalla. Por defecto la palabra unida («Arquitectura»). */
+  textoAccesible?: string;
+  /** Texto blanco roto con capa oscura sobre la imagen del slot «fondo». */
+  sobreImagen?: boolean;
+  /** Desde 700 px reparte el ancho (inicio a la izquierda, fin a la derecha). Con false, el titular queda junto, alineado a la izquierda. Por defecto true. */
+  repartir?: boolean;
+  /** Elemento raíz. Por defecto <header>. */
+  as?: HTMLTag;
+  id?: string;
+  class?: string;
+}
+
+const {
+  inicio,
+  fin,
+  izquierda,
+  centro,
+  derecha,
+  nivel = 'h1',
+  textoAccesible,
+  sobreImagen = false,
+  repartir = true,
+  as: Tag = 'header',
+  id,
+  class: clase,
+} = Astro.props;
+
+const Nivel = nivel;
+const unida = `${inicio}${fin}`.toLocaleLowerCase('es');
+const accesible = textoAccesible ?? unida.charAt(0).toLocaleUpperCase('es') + unida.slice(1);
+const hayTextos = Boolean(izquierda || centro || derecha);
+const tieneFondo = Astro.slots.has('fondo');
+---
+
+<Tag id={id} class:list={['titular-partido', sobreImagen && 'titular-partido--sobre-imagen', tieneFondo && 'titular-partido--con-fondo', !repartir && 'titular-partido--junto', clase]}>
+  {
+    tieneFondo && (
+      <div class="titular-partido__fondo">
+        <slot name="fondo" />
+      </div>
+    )
+  }
+  <div class="contenedor titular-partido__contenido">
+    <Nivel class="titular-partido__titular">
+      <span class="titular-partido__visual" aria-hidden="true">
+        <span class="titular-partido__inicio">{inicio}</span>
+        <span class="titular-partido__raya">—</span>
+        <span class="titular-partido__fin">{fin}</span>
+      </span>
+      <span class="sr-only">{accesible}</span>
+    </Nivel>
+    {
+      hayTextos && (
+        <div class="titular-partido__textos">
+          <p class="titular-partido__izquierda">{izquierda}</p>
+          <p class="titular-partido__centro">{centro}</p>
+          <p class="titular-partido__derecha">{derecha}</p>
+        </div>
+      )
+    }
+    <slot />
+  </div>
+</Tag>
+
+<style>
+  .titular-partido {
+    position: relative;
+    padding-block: clamp(3rem, 2rem + 5vw, 7rem) clamp(2rem, 1.5rem + 3vw, 4.5rem);
+    isolation: isolate;
+  }
+
+  .titular-partido__contenido {
+    position: relative;
+  }
+
+  .titular-partido__titular {
+    margin: 0;
+    font-weight: var(--peso-medio);
+    letter-spacing: var(--titular-tracking);
+    line-height: 0.88;
+    text-transform: uppercase;
+    text-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  /* Móvil: «ARQUI —» en la primera línea y «TECTURA» alineado a la derecha */
+  .titular-partido__visual {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.22em;
+    font-size: var(--gigante-apilado);
+  }
+
+  .titular-partido__fin {
+    flex-basis: 100%;
+    text-align: right;
+  }
+
+  .titular-partido__raya {
+    font-weight: 300;
+  }
+
+  /* Desde 700 px: una línea, con la raya repartiendo el espacio (inicio · raya · fin) */
+  @media (min-width: 700px) {
+    .titular-partido__visual {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      font-size: var(--gigante-linea);
+    }
+    .titular-partido__fin {
+      flex-basis: auto;
+    }
+    .titular-partido--junto .titular-partido__visual {
+      justify-content: flex-start;
+    }
+  }
+
+  /* Tres textos pequeños */
+  .titular-partido__textos {
+    display: grid;
+    gap: var(--esp-3);
+    margin-top: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+    font-size: var(--texto-s);
+    line-height: 1.45;
+  }
+
+  .titular-partido__textos p:empty {
+    display: none;
+  }
+
+  .titular-partido__centro {
+    max-width: 34ch;
+  }
+
+  @media (min-width: 700px) {
+    .titular-partido__textos {
+      grid-template-columns: 1fr 1.4fr 1fr;
+      align-items: start;
+      gap: var(--esp-5);
+    }
+    .titular-partido__textos p:empty {
+      display: block;
+    }
+    .titular-partido__centro {
+      justify-self: center;
+      text-align: left;
+    }
+    .titular-partido__derecha {
+      text-align: right;
+    }
+  }
+
+  /* Sobre imagen: foto a sangre detrás y capa oscura uniforme (sin degradados) */
+  .titular-partido--con-fondo {
+    min-height: clamp(26rem, 70vh, 52rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .titular-partido__fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .titular-partido .titular-partido__fondo > :global(*) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .titular-partido--sobre-imagen {
+    color: var(--blanco);
+  }
+
+  .titular-partido--sobre-imagen .titular-partido__fondo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* 65 %: medido con la foto real, el texto pequeño queda >= 5:1 y el titular >= 4,5:1 de 375 a 1920 px */
+    background: color-mix(in srgb, var(--marron) 65%, transparent);
+  }
+</style>

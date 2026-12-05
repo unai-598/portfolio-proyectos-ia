@@ -1,0 +1,128 @@
+---
+/**
+ * Preguntas frecuentes del presupuesto (CONTENIDO.md §8.1).
+ * Acordeón nativo con <details>/<summary>: se abre con clic, Intro o Espacio.
+ */
+import Etiqueta from '@/components/Etiqueta.astro';
+import type { Idioma } from '@/i18n/rutas';
+import { textosPresupuesto } from '@/i18n/textos/presupuesto';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const { faq } = textosPresupuesto[idioma];
+---
+
+<section class="faq contenedor seccion" aria-labelledby="faq-titulo">
+  <div class="faq__cabeza">
+    <Etiqueta tono="gris">FAQ</Etiqueta>
+    <h2 id="faq-titulo" class="titular-l faq__titulo">{faq.titulo}</h2>
+  </div>
+  <div class="faq__lista">
+    {
+      faq.preguntas.map((p, i) => (
+        <details class="faq__item" data-aparece>
+          <summary class="faq__pregunta">
+            <span class="faq__num mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="faq__texto">{p.pregunta}</span>
+            <span class="faq__signo" aria-hidden="true" />
+          </summary>
+          <p class="faq__respuesta">{p.respuesta}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-6);
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  @media (min-width: 900px) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--esp-8);
+    }
+  }
+
+  .faq__titulo {
+    margin-top: var(--esp-3);
+  }
+
+  .faq__lista {
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .faq__item {
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .faq__pregunta {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--esp-3);
+    padding-block: var(--esp-5);
+    list-style: none;
+    cursor: pointer;
+    font-size: var(--titular-s);
+    font-weight: var(--peso-medio);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .faq__pregunta::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__pregunta:hover .faq__texto {
+    text-decoration: underline;
+    text-decoration-thickness: var(--grosor-linea);
+    text-underline-offset: 0.2em;
+  }
+
+  .faq__num {
+    color: var(--gris);
+    font-size: var(--texto-s);
+    font-weight: var(--peso-normal);
+  }
+
+  /* Signo + que gira a × al abrir */
+  .faq__signo {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    align-self: center;
+    transition: transform var(--duracion) var(--curva);
+  }
+
+  .faq__signo::before,
+  .faq__signo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .faq__signo::after {
+    transform: rotate(90deg);
+  }
+
+  .faq__item[open] .faq__signo {
+    transform: rotate(45deg);
+  }
+
+  .faq__respuesta {
+    max-width: 60ch;
+    padding: 0 0 var(--esp-6) calc(2.25rem + var(--esp-3));
+  }
+</style>

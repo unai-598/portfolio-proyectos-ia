@@ -1,0 +1,55 @@
+{
+  "slug": "atic-lleuger",
+  "orden": 5,
+  "nombre": "Àtic Lleuger",
+  "destacado": false,
+  "ficha": "corta",
+  "categorias": ["interiorismo"],
+  "ubicacion": "Vila de Gràcia, Barcelona",
+  "anio": 2021,
+  "superficie": 135,
+  "coordenadas": { "lat": 41.40, "lon": 2.15, "lugar": "Gràcia, Barcelona" },
+  "equipo": ["Laia Valldorca"],
+  "fotografia": "Nil Pasqualet",
+  "imagenes": {
+    "portada": {
+      "archivo": "proyectos/atic-lleuger/00-portada.webp",
+      "formato": "portada",
+      "alt": {
+        "es": "Espacio diáfano del ático con suelo de terracota que continúa hacia la terraza y los tejados de Gràcia al fondo.",
+        "en": "The open-plan penthouse with a terracotta floor running out onto the terrace and the rooftops of Gràcia beyond."
+      }
+    },
+    "galeria": [
+      {
+        "archivo": "proyectos/atic-lleuger/01-mueble.webp",
+        "formato": "vertical",
+        "alt": {
+          "es": "Mueble de roble que reúne la cocina y la librería en una sola pared.",
+          "en": "Oak cabinetry combining the kitchen and bookshelves along a single wall."
+        }
+      }
+    ]
+  },
+  "relacionados": ["taverna-ollaro", "refugi-cabrunell", "casa-sorrallet"],
+  "es": {
+    "cliente": "Pareja particular",
+    "intervencion": "Reforma integral e interiorismo",
+    "estado": "Construido",
+    "presupuestoObra": "~210.000 €",
+    "duracion": "6 meses",
+    "colaboradores": [],
+    "texto": "Un ático de los años setenta partido en seis habitaciones pequeñas y oscuras, con una terraza que nadie usaba. Tiramos todos los tabiques que no eran estructurales y dejamos una sola pieza de luz, ordenada por un mueble de roble que hace de cocina, librería y armario. La terraza se pavimentó con la misma cerámica del interior para que la casa continúe hacia fuera.",
+    "materiales": ["Roble natural", "cerámica de terracota", "yeso a la cal", "latón"]
+  },
+  "en": {
+    "cliente": "Private couple",
+    "intervencion": "Full renovation and interior design",
+    "estado": "Completed",
+    "presupuestoObra": "~€210,000",
+    "duracion": "6 months",
+    "colaboradores": [],
+    "texto": "A 1970s penthouse carved up into six small, dark rooms, with a terrace nobody used. We took down every partition that wasn't structural and left a single space full of light, organised by an oak unit that serves as kitchen, bookcase and wardrobe. The terrace was paved with the same ceramic as the interior, so the home carries on outside.",
+    "materiales": ["Natural oak", "terracotta tiles", "lime plaster", "brass"]
+  }
+}
