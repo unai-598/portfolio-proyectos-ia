@@ -1,6 +1,6 @@
 # Portfolio de proyectos de IA
 
-Soy Unai. Aquí reúno proyectos en los que uso IA para diseñar webs y convertir datos en recomendaciones. Los casos son ejercicios con marcas, situaciones o datos ficticios.
+Soy Unai y en este repositorio en están recogidos todos mis proyectos de IA hasta el momento. Aunque voy actualizando periódicamente su contenido. Los casos son ejercicios con marcas, situaciones o datos ficticios.
 
 ## Índice de proyectos
 
