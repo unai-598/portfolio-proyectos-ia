@@ -1,0 +1,113 @@
+{
+  "slug": "casa-rodalmar",
+  "orden": 3,
+  "nombre": "Casa Rodalmar",
+  "destacado": false,
+  "ficha": "completa",
+  "categorias": ["vivienda"],
+  "ubicacion": "Begur, Costa Brava",
+  "anio": 2019,
+  "superficie": 310,
+  "coordenadas": { "lat": 41.95, "lon": 3.21, "lugar": "Begur" },
+  "equipo": ["Marta Vellerí", "Laia Valldorca"],
+  "fotografia": "Nil Pasqualet",
+  "imagenes": {
+    "portada": {
+      "archivo": "proyectos/casa-rodalmar/00-portada.webp",
+      "formato": "portada",
+      "alt": {
+        "es": "Casa Rodalmar desde el mar: cuatro volúmenes bajos de piedra y cal escalonados sobre la roca.",
+        "en": "Casa Rodalmar from the sea: four low volumes of stone and lime render stepping down the rock."
+      }
+    },
+    "galeria": [
+      {
+        "archivo": "proyectos/casa-rodalmar/01-piscina.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Piscina en el nivel inferior, entre muros de piedra, con el mar al fondo.",
+          "en": "Pool on the lowest level between stone walls, with the sea beyond."
+        },
+        "pie": {
+          "es": "La piscina, en el nivel más bajo, protegida del viento por muros de piedra.",
+          "en": "The pool, on the lowest level, sheltered from the wind by stone walls."
+        }
+      },
+      {
+        "archivo": "proyectos/casa-rodalmar/02-patio.webp",
+        "formato": "vertical",
+        "alt": {
+          "es": "Patio interior de paredes blancas con un olivo en el centro.",
+          "en": "Inner courtyard with white walls and an olive tree at its centre."
+        },
+        "pie": {
+          "es": "Uno de los patios que ventilan la casa, con un olivo.",
+          "en": "One of the courtyards that ventilate the house, with an olive tree."
+        }
+      },
+      {
+        "archivo": "proyectos/casa-rodalmar/03-salon.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Salón en penumbra con muros gruesos de piedra y ventanas pequeñas y profundas.",
+          "en": "Shaded living room with thick stone walls and small, deep windows."
+        },
+        "pie": {
+          "es": "El salón: muros gruesos y ventanas pequeñas que guardan el fresco.",
+          "en": "The living room: thick walls and small windows that keep the cool in."
+        }
+      }
+    ],
+    "plano": {
+      "archivo": "proyectos/casa-rodalmar/04-planta.webp",
+      "formato": "horizontal",
+      "alt": {
+        "es": "Plano de situación de los cuatro volúmenes sobre la ladera, en línea negra.",
+        "en": "Site plan in black line showing the four volumes on the hillside."
+      }
+    }
+  },
+  "relacionados": ["casa-sorrallet", "refugi-cabrunell", "finca-camprovell"],
+  "es": {
+    "cliente": "Particular",
+    "intervencion": "Vivienda unifamiliar de obra nueva",
+    "estado": "Construido",
+    "presupuestoObra": "~1,1 M€",
+    "duracion": "18 meses",
+    "colaboradores": [
+      { "nombre": "Cimbra Garrofer", "rol": "estructura" },
+      { "nombre": "Verd Llarg Paisatge", "rol": "paisajismo" }
+    ],
+    "introduccion": "Una ladera de roca con vistas al mar y una casa de vacaciones que debía poder usarse todo el año. El cliente nos dio una única condición: «que en agosto no haga falta aire acondicionado».",
+    "reto": "Mucho sol, tramontana en invierno y un terreno de roca granítica que encarecía cualquier excavación.",
+    "solucion": "Escalonamos la casa en cuatro volúmenes bajos que se apoyan en la roca sin apenas excavar. Muros gruesos con piedra del propio solar, aleros profundos y patios que funcionan como chimeneas de ventilación. La piscina está en el nivel inferior, protegida del viento.",
+    "materiales": ["Piedra granítica del solar", "cal blanca", "teja árabe reutilizada", "carpinterías de iroko", "cerámica de la Bisbal"],
+    "sostenibilidad": "Sin aire acondicionado: la temperatura interior no pasa de 26 °C en verano gracias a la inercia de los muros y la ventilación cruzada. Placas solares para el agua caliente.",
+    "cita": {
+      "texto": "Es la casa más fresca del pueblo y la única sin aparatos en la fachada.",
+      "autor": "Propietario"
+    },
+    "reconocimientos": ["Publicado en Revista Tolzamar, nº 33"]
+  },
+  "en": {
+    "cliente": "Private client",
+    "intervencion": "New-build detached house",
+    "estado": "Completed",
+    "presupuestoObra": "~€1.1M",
+    "duracion": "18 months",
+    "colaboradores": [
+      { "nombre": "Cimbra Garrofer", "rol": "structure" },
+      { "nombre": "Verd Llarg Paisatge", "rol": "landscape" }
+    ],
+    "introduccion": "A rocky hillside overlooking the sea, and a holiday home that had to work all year round. The client set us a single condition: \"no air conditioning needed in August\".",
+    "reto": "Strong sun, the tramontana wind in winter and granite bedrock that made any excavation expensive.",
+    "solucion": "We stepped the house into four low volumes that sit on the rock with hardly any digging. Thick walls built with stone from the site itself, deep eaves and courtyards that work as ventilation chimneys. The pool is on the lowest level, sheltered from the wind.",
+    "materiales": ["Granite from the site", "white lime", "reused Arabic roof tiles", "iroko window frames", "ceramics from La Bisbal"],
+    "sostenibilidad": "No air conditioning: indoors the temperature stays below 26 °C in summer thanks to the thermal mass of the walls and cross-ventilation. Solar panels for hot water.",
+    "cita": {
+      "texto": "It's the coolest house in the village and the only one without units on the facade.",
+      "autor": "Owner"
+    },
+    "reconocimientos": ["Published in Revista Tolzamar, no. 33"]
+  }
+}

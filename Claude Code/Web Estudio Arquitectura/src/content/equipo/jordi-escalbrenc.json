@@ -1,0 +1,25 @@
+{
+  "slug": "jordi-escalbrenc",
+  "orden": 2,
+  "nombre": "Jordi Escalbrenç",
+  "departamento": "direccion",
+  "retrato": {
+    "archivo": "equipo/jordi-escalbrenc.webp",
+    "formato": "retrato",
+    "alt": {
+      "es": "Retrato de Jordi Escalbrenç: barba entrecana, cejas oscuras y jersey de lana azul marino.",
+      "en": "Portrait of Jordi Escalbrenç: salt-and-pepper beard, dark eyebrows and a navy wool jumper."
+    }
+  },
+  "proyectos": ["casa-sorrallet", "refugi-cabrunell", "mas-orcasso"],
+  "es": {
+    "cargo": "Socio fundador · Director técnico",
+    "cargoCorto": "Socio fundador",
+    "descripcion": "Responsable de la estructura, las instalaciones y la coordinación técnica. Ha dirigido Casa Sorrallet, Refugi Cabrunell y Mas Orcassó."
+  },
+  "en": {
+    "cargo": "Founding partner · Technical director",
+    "cargoCorto": "Founding partner",
+    "descripcion": "Responsible for structure, building services and technical coordination. He directed Casa Sorrallet, Refugi Cabrunell and Mas Orcassó."
+  }
+}

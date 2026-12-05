@@ -1,0 +1,158 @@
+---
+/**
+ * Layout base de todas las páginas.
+ *
+ *   ---
+ *   import Base from '@/layouts/Base.astro';
+ *   import { idiomaDe, traducir } from '@/i18n';
+ *   const t = traducir(idiomaDe(Astro));
+ *   ---
+ *   <Base titulo={t('meta.equipo.titulo')} descripcion={t('meta.equipo.descripcion')}>
+ *     ...contenido de la página (va dentro de <main id="contenido">)...
+ *   </Base>
+ *
+ * Incluye: <head> completo (título, descripción, canonical, hreflang es/en/x-default,
+ * Open Graph y Twitter, robots noindex/nofollow), fuentes precargadas,
+ * View Transitions (ClientRouter, desactivadas con prefers-reduced-motion),
+ * cabecera, pie y el script de microanimaciones [data-aparece].
+ *
+ * Scripts de página: con View Transitions, los <script> de módulo se ejecutan
+ * una sola vez. Inicializa siempre dentro de
+ *   document.addEventListener('astro:page-load', () => { ... });
+ */
+import { ClientRouter } from 'astro:transitions';
+import '@/styles/global.css';
+import Cabecera from '@/components/Cabecera.astro';
+import Pie from '@/components/Pie.astro';
+import { idiomaDe, locales, rutaEquivalente, traducir, type Idioma } from '@/i18n';
+
+interface Props {
+  /** Título de la página. Se le añade « · Vellerí Arquitectura» salvo que ya lo contenga. */
+  titulo: string;
+  /** Meta descripción (en el idioma de la página). */
+  descripcion: string;
+  /**
+   * Imagen Open Graph, relativa a public/media. Por defecto og/og-image.jpg:
+   * copia en JPG de og/og-image.webp (ASSETS.md), porque LinkedIn no siempre
+   * muestra WebP en la vista previa. Si se regenera el webp, rehacer el jpg.
+   */
+  imagenOg?: string;
+  /** URL de esta página en cada idioma, si no se puede deducir de la ruta. */
+  alternativas?: Partial<Record<Idioma, string>>;
+  /** Tipo Open Graph. Por defecto 'website'. */
+  tipoOg?: 'website' | 'article';
+  /** Clase extra para <body>. */
+  claseBody?: string;
+}
+
+const { titulo, descripcion, imagenOg = 'og/og-image.jpg', alternativas, tipoOg = 'website', claseBody } = Astro.props;
+
+const idioma = idiomaDe(Astro);
+const t = traducir(idioma);
+const nombre = t('estudio.nombre');
+const tituloCompleto = titulo.includes(nombre) ? titulo : `${titulo} · ${nombre}`;
+
+const sitio = Astro.site ?? new URL(Astro.url.origin);
+const absoluta = (p: string) => new URL(p, sitio).toString();
+
+const urlIdioma: Record<Idioma, string> = {
+  es: alternativas?.es ?? rutaEquivalente(Astro.url.pathname, 'es'),
+  en: alternativas?.en ?? rutaEquivalente(Astro.url.pathname, 'en'),
+};
+const canonica = absoluta(urlIdioma[idioma]);
+const otro: Idioma = idioma === 'es' ? 'en' : 'es';
+const urlOg = absoluta(`/media/${imagenOg.replace(/^\/?(media\/)?/, '')}`);
+---
+
+<!doctype html>
+<html lang={locales[idioma].html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+
+    <!-- Estudio ficticio: que no lo indexe ningún buscador (PRD §6) -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="canonical" href={canonica} />
+    <link rel="alternate" hreflang="es" href={absoluta(urlIdioma.es)} />
+    <link rel="alternate" hreflang="en" href={absoluta(urlIdioma.en)} />
+    <link rel="alternate" hreflang="x-default" href={absoluta(urlIdioma.es)} />
+
+    <!-- Open Graph (tarjeta de LinkedIn) -->
+    <meta property="og:type" content={tipoOg} />
+    <meta property="og:site_name" content={nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={urlOg} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locales[idioma].og} />
+    <meta property="og:locale:alternate" content={locales[otro].og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloCompleto} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={urlOg} />
+
+    <meta name="theme-color" content="#F4F1EC" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preload" href="/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      document.addEventListener('astro:after-swap', function () {
+        document.documentElement.classList.add('js');
+      });
+    </script>
+
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body class={claseBody}>
+    <Cabecera alternativas={alternativas} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie />
+
+    <script>
+      // Microanimaciones: [data-aparece] entra suavemente al hacer scroll.
+      // Con prefers-reduced-motion el CSS no oculta nada y esto no tiene efecto visible.
+      let observador: IntersectionObserver | undefined;
+
+      function iniciarApariciones() {
+        observador?.disconnect();
+        const elementos = document.querySelectorAll<HTMLElement>('[data-aparece]:not(.es-visible)');
+        if (!('IntersectionObserver' in window)) {
+          elementos.forEach((el) => el.classList.add('es-visible'));
+          return;
+        }
+        observador = new IntersectionObserver(
+          (entradas) => {
+            for (const entrada of entradas) {
+              if (entrada.isIntersecting) {
+                entrada.target.classList.add('es-visible');
+                observador?.unobserve(entrada.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        elementos.forEach((el) => observador?.observe(el));
+      }
+
+      document.addEventListener('astro:page-load', iniciarApariciones);
+    </script>
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

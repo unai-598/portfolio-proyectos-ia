@@ -1,0 +1,55 @@
+{
+  "slug": "taverna-ollaro",
+  "orden": 7,
+  "nombre": "Taverna Ollaró",
+  "destacado": false,
+  "ficha": "corta",
+  "categorias": ["hosteleria", "interiorismo"],
+  "ubicacion": "Sant Antoni, Barcelona",
+  "anio": 2022,
+  "superficie": 220,
+  "coordenadas": { "lat": 41.38, "lon": 2.16, "lugar": "Sant Antoni, Barcelona" },
+  "equipo": ["Laia Valldorca", "Pol Mirabrunet"],
+  "fotografia": "Nil Pasqualet",
+  "imagenes": {
+    "portada": {
+      "archivo": "proyectos/taverna-ollaro/00-portada.webp",
+      "formato": "portada",
+      "alt": {
+        "es": "Comedor de Taverna Ollaró con la cocina abierta y el fuego en el centro, bajo techos altos.",
+        "en": "The dining room of Taverna Ollaró, with the open kitchen and its fire at the centre, under high ceilings."
+      }
+    },
+    "galeria": [
+      {
+        "archivo": "proyectos/taverna-ollaro/01-barra.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Barra larga de mármol gris con taburetes de nogal.",
+          "en": "Long grey marble bar with walnut stools."
+        }
+      }
+    ]
+  },
+  "relacionados": ["refugi-cabrunell", "atic-lleuger", "casa-sorrallet"],
+  "es": {
+    "cliente": "Grupo de restauración",
+    "intervencion": "Interiorismo de local comercial",
+    "estado": "Construido",
+    "presupuestoObra": "~340.000 €",
+    "duracion": "4 meses",
+    "colaboradores": [],
+    "texto": "Una antigua carbonería en planta baja, con techos altos y un muro de ladrillo escondido bajo tres capas de pintura. Lo recuperamos todo y pusimos la cocina en el centro, abierta, para que el fuego sea lo primero que se ve al entrar. La barra es una única pieza de mármol de nueve metros.",
+    "materiales": ["Ladrillo macizo recuperado", "mármol gris", "hierro negro", "nogal"]
+  },
+  "en": {
+    "cliente": "Restaurant group",
+    "intervencion": "Interior design for commercial premises",
+    "estado": "Completed",
+    "presupuestoObra": "~€340,000",
+    "duracion": "4 months",
+    "colaboradores": [],
+    "texto": "A former coal shop on the ground floor, with high ceilings and a brick wall hidden under three coats of paint. We recovered all of it and put the kitchen in the middle, open, so the fire is the first thing you see as you walk in. The bar is a single nine-metre piece of marble.",
+    "materiales": ["Reclaimed solid brick", "grey marble", "black iron", "walnut"]
+  }
+}

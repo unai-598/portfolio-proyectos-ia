@@ -1,0 +1,25 @@
+---
+/**
+ * Project page. One page per entry in the «proyectos» collection.
+ * Unknown slugs are not generated and fall through to the 404.
+ */
+import Base from '@/layouts/Base.astro';
+import FichaProyecto from '@/components/proyectos/FichaProyecto.astro';
+import { descripcionProyecto } from '@/components/proyectos/descripcion';
+import { getProyectos, type Proyecto } from '@/lib/datos';
+
+export async function getStaticPaths() {
+  const proyectos = await getProyectos('en');
+  return proyectos.map((proyecto) => ({ params: { slug: proyecto.slug }, props: { proyecto } }));
+}
+
+interface Props {
+  proyecto: Proyecto;
+}
+
+const { proyecto } = Astro.props;
+---
+
+<Base titulo={proyecto.nombre} descripcion={descripcionProyecto(proyecto)} tipoOg="article">
+  <FichaProyecto proyecto={proyecto} />
+</Base>

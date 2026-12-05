@@ -1,0 +1,131 @@
+---
+/**
+ * Rejilla irregular de miniaturas de proyecto (home). Cada miniatura enlaza
+ * a su ficha y comparte transition:name con la portada de la ficha
+ * (`proyecto-${slug}`), así que se transforma en ella al navegar.
+ *
+ * Cada <li> lleva data-filtro con sus categorías para que FiltroTexto la filtre.
+ * La irregularidad (proporción y desfase) va ligada a cada proyecto, no a su
+ * posición, para que al filtrar no cambie de forma.
+ */
+import Imagen from '@/components/Imagen.astro';
+import { rutaProyecto, traducir, type Idioma } from '@/i18n';
+import type { Proyecto } from '@/lib/datos';
+
+interface Props {
+  idioma: Idioma;
+  proyectos: Proyecto[];
+  /** Atributo que identifica la lista para el filtro. */
+  id: string;
+}
+
+const { idioma, proyectos, id } = Astro.props;
+const t = traducir(idioma);
+
+// Proporciones y desfases que se repiten cada 8 miniaturas.
+const formas = [
+  { proporcion: '4/5', desfase: 0 },
+  { proporcion: '1/1', desfase: 2 },
+  { proporcion: '3/4', desfase: 0 },
+  { proporcion: '4/5', desfase: 1 },
+  { proporcion: '1/1', desfase: 1 },
+  { proporcion: '3/4', desfase: 0 },
+  { proporcion: '4/5', desfase: 2 },
+  { proporcion: '1/1', desfase: 0 },
+];
+---
+
+<ul class="rejilla" role="list" id={id} data-rejilla-proyectos>
+  {
+    proyectos.map((p, i) => {
+      const forma = formas[i % formas.length];
+      const categorias = p.categorias.map((c) => t(`categoria.${c}`)).join(', ');
+      return (
+        <li class:list={['rejilla__item', `rejilla__item--desfase-${forma.desfase}`]} data-filtro={p.categorias.join(' ')}>
+          <a class="rejilla__enlace" href={rutaProyecto(p.slug, idioma)}>
+            <Imagen
+              src={p.imagenes.portada.archivo}
+              formato={p.imagenes.portada.formato}
+              proporcion={forma.proporcion}
+              alt=""
+              sizes="(min-width: 900px) 24vw, 48vw"
+              transitionName={`proyecto-${p.slug}`}
+              class="rejilla__imagen"
+            />
+            <span class="rejilla__nombre">{p.nombre}</span>
+            <span class="rejilla__datos etiqueta">
+              {categorias} · {p.anio}
+            </span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-6) var(--esp-4);
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .rejilla {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--esp-7) var(--esp-5);
+    }
+    .rejilla__item--desfase-1 {
+      margin-top: var(--esp-8);
+    }
+    .rejilla__item--desfase-2 {
+      margin-top: var(--esp-9);
+    }
+  }
+
+  @media (min-width: 600px) and (max-width: 899px) {
+    .rejilla {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .rejilla__enlace {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+    text-decoration: none;
+  }
+
+  .rejilla__enlace :global(.rejilla__imagen) {
+    margin-bottom: var(--esp-1);
+  }
+
+  .rejilla__enlace :global(.rejilla__imagen img) {
+    transition: transform 600ms var(--curva);
+  }
+
+  .rejilla__enlace:hover :global(.rejilla__imagen img),
+  .rejilla__enlace:focus-visible :global(.rejilla__imagen img) {
+    transform: scale(1.03);
+  }
+
+  .rejilla__nombre {
+    font-weight: var(--peso-medio);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .rejilla__enlace:hover .rejilla__nombre,
+  .rejilla__enlace:focus-visible .rejilla__nombre {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .rejilla__datos {
+    color: var(--gris);
+  }
+</style>

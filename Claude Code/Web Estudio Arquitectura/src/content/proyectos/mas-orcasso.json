@@ -1,0 +1,81 @@
+{
+  "slug": "mas-orcasso",
+  "orden": 8,
+  "nombre": "Mas Orcassó",
+  "destacado": false,
+  "ficha": "corta",
+  "categorias": ["rehabilitacion"],
+  "ubicacion": "Empordà, Girona",
+  "anio": 2018,
+  "superficie": 520,
+  "coordenadas": { "lat": 42.10, "lon": 3.00, "lugar": "Empordà" },
+  "equipo": ["Jordi Escalbrenç", "Pol Mirabrunet"],
+  "fotografia": "Mireia Sobrevila",
+  "imagenes": {
+    "portada": {
+      "archivo": "proyectos/mas-orcasso/00-portada.webp",
+      "formato": "portada",
+      "alt": {
+        "es": "Fachada principal de Mas Orcassó entre campos y cipreses, a última hora de la tarde.",
+        "en": "The main facade of Mas Orcassó among fields and cypress trees in the late afternoon."
+      }
+    },
+    "galeria": [
+      {
+        "archivo": "proyectos/mas-orcasso/01-salon.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Salón de doble altura en el antiguo pajar, con vigas de madera y un hastial de vidrio.",
+          "en": "Double-height living room in the former hayloft, with timber beams and a glazed gable."
+        }
+      }
+    ],
+    "antes": {
+      "archivo": "proyectos/mas-orcasso/antes.webp",
+      "formato": "horizontal",
+      "alt": {
+        "es": "La fachada principal antes de la obra: masía abandonada con la cubierta hundida y vegetación entre las piedras.",
+        "en": "The main facade before the works: an abandoned farmhouse with a collapsed roof and weeds between the stones."
+      }
+    },
+    "despues": {
+      "archivo": "proyectos/mas-orcasso/despues.webp",
+      "formato": "horizontal",
+      "alt": {
+        "es": "La misma fachada después de la obra, con la piedra consolidada, la cubierta rehecha y ventanas de acero.",
+        "en": "The same facade after the works, with consolidated stone, a rebuilt roof and steel windows."
+      }
+    }
+  },
+  "relacionados": ["finca-camprovell", "refugi-cabrunell", "casa-sorrallet"],
+  "es": {
+    "cliente": "Particular",
+    "intervencion": "Rehabilitación de masía como vivienda",
+    "estado": "Construido",
+    "presupuestoObra": "~950.000 €",
+    "duracion": "20 meses",
+    "colaboradores": [{ "nombre": "Cimbra Garrofer", "rol": "estructura" }],
+    "texto": "Una masía del siglo XVIII abandonada desde los años sesenta, con la cubierta hundida y los muros en pie. Consolidamos los muros de piedra, rehicimos la cubierta con la teja original que pudimos salvar y convertimos el antiguo pajar en un salón de doble altura. Lo nuevo es de acero y vidrio, fácil de distinguir de lo antiguo.",
+    "materiales": ["Piedra original", "teja árabe recuperada", "bóvedas de ladrillo", "acero corten", "vidrio"],
+    "reconocimientos": ["Mención Obra Rehabilitada del Año 2019"],
+    "antesDespues": {
+      "antes": "La fachada principal en 2016, con la cubierta hundida y vegetación entre las piedras.",
+      "despues": "La misma fachada consolidada, con la cubierta rehecha y las ventanas de acero."
+    }
+  },
+  "en": {
+    "cliente": "Private client",
+    "intervencion": "Restoration of a farmhouse as a home",
+    "estado": "Completed",
+    "presupuestoObra": "~€950,000",
+    "duracion": "20 months",
+    "colaboradores": [{ "nombre": "Cimbra Garrofer", "rol": "structure" }],
+    "texto": "An 18th-century farmhouse, empty since the sixties, with a collapsed roof and its walls still standing. We consolidated the stone walls, rebuilt the roof with as many of the original tiles as we could save and turned the old hayloft into a double-height living room. Everything new is steel and glass, easy to tell apart from the old.",
+    "materiales": ["Original stone", "reclaimed Arabic roof tiles", "brick vaults", "Corten steel", "glass"],
+    "reconocimientos": ["Restored Building of the Year mention, 2019"],
+    "antesDespues": {
+      "antes": "The main facade in 2016, with the roof caved in and plants growing between the stones.",
+      "despues": "The same facade consolidated, with a rebuilt roof and steel windows."
+    }
+  }
+}

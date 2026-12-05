@@ -1,0 +1,866 @@
+---
+/**
+ * Asistente del presupuesto orientativo (CONTENIDO.md §8): una pregunta por
+ * pantalla, resumen con «Editar» y resultado en bloque oscuro.
+ *
+ * El formulario es el estado: el script (./asistente.ts) lee los controles,
+ * calcula con src/lib/presupuesto.ts y guarda las respuestas en la URL
+ * (sin comentarios), de modo que el enlace reproduce el mismo resultado.
+ * Sin red ni almacenamiento.
+ */
+import BloqueOscuro from '@/components/BloqueOscuro.astro';
+import Etiqueta from '@/components/Etiqueta.astro';
+import type { Idioma } from '@/i18n/rutas';
+import {
+  PASOS,
+  PASOS_CON_COMENTARIO,
+  COMENTARIO_MAX,
+  rellenar,
+  textosPresupuesto,
+  type Paso,
+} from '@/i18n/textos/presupuesto';
+import { ACABADOS, BANOS_MAX, ESTADOS, EXTRAS, INICIOS, INMUEBLES, M2_MAX, M2_MIN, TIPOS, UBICACIONES } from '@/lib/presupuesto';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const tx = textosPresupuesto[idioma];
+
+type PasoRadio = 'tipo' | 'inmueble' | 'ubicacion' | 'estado' | 'acabados' | 'inicio';
+const opcionesRadio: Record<PasoRadio, readonly string[]> = {
+  tipo: TIPOS,
+  inmueble: INMUEBLES,
+  ubicacion: UBICACIONES,
+  estado: ESTADOS,
+  acabados: ACABADOS,
+  inicio: INICIOS,
+};
+const etiquetaOpcion = (paso: PasoRadio, valor: string) => (tx.opciones[paso] as Record<string, string>)[valor];
+const esPasoRadio = (p: Paso): p is PasoRadio => p in opcionesRadio;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+const banos = Array.from({ length: BANOS_MAX + 1 }, (_, i) => i);
+const extras = [...EXTRAS, 'ninguno'] as const;
+const totalPasos = PASOS.length;
+---
+
+<section class="asistente contenedor" aria-label={tx.asistente} data-asistente data-idioma={idioma}>
+  <div class="asistente__marco" data-marco>
+    <div class="asistente__lateral">
+      <p class="etiqueta asistente__progreso-texto" data-progreso-texto>
+        {rellenar(tx.progreso, { n: 1, total: totalPasos })}
+      </p>
+      <p class="asistente__numero" aria-hidden="true">
+        <span data-progreso-numero>01</span><span class="asistente__total">/<span data-progreso-total>{String(totalPasos).padStart(2, '0')}</span></span>
+      </p>
+      <div class="asistente__barra" aria-hidden="true"><span data-progreso-barra style={`width: ${100 / (totalPasos + 1)}%`}></span></div>
+    </div>
+
+    <form class="asistente__form" data-form novalidate>
+      {
+        PASOS.map((paso, indice) => (
+          <fieldset class="paso" data-paso={paso} hidden={indice !== 0}>
+            <legend class="paso__leyenda">
+              <h2 class="paso__titulo" id={`paso-${paso}-titulo`} tabindex="-1">
+                <span class="sr-only" data-sr-progreso />
+                {paso === 'm2' ? <label for="presupuesto-m2">{tx.preguntas.m2}</label> : tx.preguntas[paso]}
+              </h2>
+            </legend>
+
+            {esPasoRadio(paso) && (
+              <div class="opciones">
+                {opcionesRadio[paso].map((valor, i) => (
+                  <label class="opcion">
+                    <input class="opcion__input" type="radio" name={paso} value={valor} />
+                    <span class="opcion__num mono" aria-hidden="true">{num(i)}</span>
+                    <span class="opcion__texto">
+                      <span class="opcion__etiqueta">{etiquetaOpcion(paso, valor)}</span>
+                      {paso === 'acabados' && (
+                        <span class="opcion__ejemplo">{tx.ejemplosAcabados[valor as keyof typeof tx.ejemplosAcabados]}</span>
+                      )}
+                    </span>
+                    <span class="opcion__marca opcion__marca--radio" aria-hidden="true" />
+                  </label>
+                ))}
+              </div>
+            )}
+
+            {paso === 'm2' && (
+              <div class="superficie">
+                <div class="superficie__campo">
+                  <input
+                    id="presupuesto-m2"
+                    class="superficie__input"
+                    type="number"
+                    name="m2"
+                    inputmode="decimal"
+                    min={M2_MIN}
+                    max={M2_MAX}
+                    step="any"
+                    autocomplete="off"
+                    aria-describedby="presupuesto-m2-ayuda presupuesto-m2-error"
+                    data-m2
+                  />
+                  <span class="superficie__unidad" aria-hidden="true">{tx.m2Unidad}</span>
+                </div>
+                <p id="presupuesto-m2-ayuda" class="etiqueta texto-gris superficie__ayuda">{tx.m2Ayuda}</p>
+                <p id="presupuesto-m2-error" class="campo-error" data-m2-error hidden />
+              </div>
+            )}
+
+            {paso === 'estancias' && (
+              <div class="estancias">
+                <fieldset class="subgrupo">
+                  <legend class="subgrupo__leyenda">{tx.estancias.cocina}</legend>
+                  <div class="casillas">
+                    {(['si', 'no'] as const).map((v) => (
+                      <label class="casilla casilla--ancha">
+                        <input class="opcion__input" type="radio" name="cocina" value={v} />
+                        <span>{tx.estancias[v]}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset class="subgrupo">
+                  <legend class="subgrupo__leyenda">{tx.estancias.banos}</legend>
+                  <div class="casillas">
+                    {banos.map((n) => (
+                      <label class="casilla">
+                        <input class="opcion__input" type="radio" name="banos" value={String(n)} />
+                        <span>{n}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset class="subgrupo">
+                  <legend class="subgrupo__leyenda">{tx.estancias.distribucion}</legend>
+                  <div class="casillas">
+                    {(['si', 'no'] as const).map((v) => (
+                      <label class="casilla casilla--ancha">
+                        <input class="opcion__input" type="radio" name="distribucion" value={v} />
+                        <span>{tx.estancias[v]}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
+            )}
+
+            {paso === 'extras' && (
+              <>
+                <p class="paso__nota texto-gris" id="paso-extras-nota">{tx.extrasAyuda}</p>
+                <div class="opciones" role="group" aria-labelledby="paso-extras-titulo" aria-describedby="paso-extras-nota">
+                  {extras.map((valor, i) => (
+                    <label class:list={['opcion', valor === 'ninguno' && 'opcion--ninguno']}>
+                      <input class="opcion__input" type="checkbox" name="extras" value={valor} />
+                      <span class="opcion__num mono" aria-hidden="true">{num(i)}</span>
+                      <span class="opcion__texto">
+                        <span class="opcion__etiqueta">{tx.opciones.extras[valor]}</span>
+                      </span>
+                      <span class="opcion__marca" aria-hidden="true" />
+                    </label>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {PASOS_CON_COMENTARIO.includes(paso) && (
+              <div class="comentario">
+                <label class="comentario__etiqueta" for={`comentario-${paso}`}>{tx.comentario.etiqueta}</label>
+                <textarea
+                  class="comentario__campo"
+                  id={`comentario-${paso}`}
+                  rows="2"
+                  maxlength={COMENTARIO_MAX}
+                  placeholder={tx.comentario.ayuda}
+                  aria-describedby={`comentario-${paso}-contador`}
+                  data-comentario={paso}
+                />
+                <p class="comentario__contador mono texto-gris" id={`comentario-${paso}-contador`} data-contador>
+                  {rellenar(tx.comentario.contador, { n: 0, max: COMENTARIO_MAX })}
+                </p>
+              </div>
+            )}
+          </fieldset>
+        ))
+      }
+
+      <div class="paso" data-paso="resumen" hidden>
+        <h2 class="paso__titulo" id="paso-resumen-titulo" tabindex="-1">{tx.resumen.titulo}</h2>
+        <p class="paso__nota texto-gris">{tx.resumen.entradilla}</p>
+        <dl class="resumen" data-resumen></dl>
+      </div>
+
+      <div class="asistente__nav">
+        <button type="button" class="boton boton--linea asistente__atras" data-atras>
+          <span aria-hidden="true">←</span>
+          {tx.atras}
+        </button>
+        <button type="submit" class="boton asistente__siguiente" data-siguiente aria-describedby="asistente-aviso">
+          <span data-siguiente-texto>{tx.siguiente}</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p class="asistente__aviso etiqueta" id="asistente-aviso" data-aviso></p>
+      <p class="sr-only" role="alert" data-anuncio></p>
+    </form>
+  </div>
+
+  <div class="resultado" data-resultado hidden>
+    <div class="solo-impresion impresion-cabecera">
+      <p class="impresion-cabecera__logo">VELLERÍ</p>
+      <p class="impresion-cabecera__linea">
+        <span>{tx.resultado.encabezadoImpresion}</span>
+        <span data-fecha></span>
+      </p>
+    </div>
+
+    <BloqueOscuro etiquetadoPor="resultado-titulo" class="resultado__bloque">
+      <Etiqueta tono="gris">{tx.resultado.etiqueta}</Etiqueta>
+      <h2 class="resultado__titulo titular-m" id="resultado-titulo" tabindex="-1">{tx.resultado.titulo}</h2>
+      <p class="resultado__cifra">
+        <span class="resultado__importe" data-total-min></span>
+        <span class="resultado__guion">-</span>
+        <span class="resultado__importe" data-total-max></span>
+      </p>
+      <p class="resultado__iva mono texto-gris">{tx.resultado.ivaIncluido}</p>
+
+      <div class="resultado__rejilla">
+        <div>
+          <h3 class="etiqueta resultado__subtitulo">{tx.resultado.desglose}</h3>
+          <dl class="desglose">
+            {
+              (['obra', 'partidas', 'licencias', 'honorarios', 'iva'] as const).map((c) => (
+                <div class="desglose__fila">
+                  <dt>{tx.resultado.conceptos[c]}</dt>
+                  <dd class="mono" data-desglose={c} />
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <div class="resultado__lateral">
+          <h3 class="etiqueta resultado__subtitulo">{tx.resultado.plazo}</h3>
+          <p class="resultado__plazo" data-plazo></p>
+          <p class="resultado__aviso">{tx.resultado.aviso}</p>
+        </div>
+      </div>
+
+      <div class="resultado__acciones">
+        <div class="resultado__principales">
+          <a class="boton" href="#" data-hablar>{tx.resultado.hablar} <span aria-hidden="true">→</span></a>
+          <button type="button" class="boton boton--linea" data-recalcular>{tx.resultado.recalcular}</button>
+        </div>
+        <div class="resultado__compartir">
+          <button type="button" class="enlace-boton" data-copiar>{tx.resultado.copiar}</button>
+          <button type="button" class="enlace-boton" data-imprimir>{tx.resultado.imprimir}</button>
+          <p class="resultado__estado etiqueta" role="status" data-copiar-estado></p>
+        </div>
+      </div>
+
+      <div class="resultado__respuestas">
+        <h3 class="etiqueta resultado__subtitulo">{tx.resultado.tusRespuestas}</h3>
+        <dl class="respuestas" data-respuestas></dl>
+      </div>
+    </BloqueOscuro>
+  </div>
+</section>
+
+<script>
+  import { iniciarAsistente } from './asistente';
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-asistente]').forEach(iniciarAsistente);
+  });
+</script>
+
+<style>
+  .asistente {
+    padding-block: var(--esp-6) var(--seccion);
+  }
+
+  /* ---------- Marco: progreso a un lado, pregunta al otro ---------- */
+  .asistente__marco {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-6);
+    padding-top: var(--esp-5);
+    border-top: var(--grosor-linea) solid var(--linea-fuerte);
+  }
+
+  @media (min-width: 900px) {
+    .asistente__marco {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--esp-8);
+    }
+    .asistente__lateral {
+      position: sticky;
+      top: calc(var(--altura-cabecera) + var(--esp-5));
+      align-self: start;
+    }
+  }
+
+  .asistente__numero {
+    margin-top: var(--esp-3);
+    font-size: var(--titular-xl);
+    font-weight: var(--peso-medio);
+    letter-spacing: var(--titular-tracking);
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .asistente__total {
+    color: var(--gris);
+  }
+
+  .asistente__barra {
+    position: relative;
+    height: 2px;
+    margin-top: var(--esp-5);
+    background: var(--linea);
+    max-width: 22rem;
+  }
+
+  .asistente__barra span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--texto);
+    transition: width var(--duracion) var(--curva);
+  }
+
+  /* ---------- Paso ---------- */
+  .paso {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .paso__leyenda {
+    padding: 0;
+    width: 100%;
+  }
+
+  .paso__titulo {
+    font-size: var(--titular-m);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: var(--esp-6);
+    scroll-margin-top: calc(var(--altura-cabecera) + var(--esp-6));
+  }
+
+  .paso__titulo label {
+    cursor: text;
+  }
+
+  .paso__nota {
+    margin-top: calc(var(--esp-4) * -1);
+    margin-bottom: var(--esp-5);
+  }
+
+  /* ---------- Opciones en filas ---------- */
+  .opciones {
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .opcion {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--esp-3);
+    padding: var(--esp-4) var(--esp-2);
+    border-top: var(--grosor-linea) solid var(--linea);
+    cursor: pointer;
+    transition: background-color var(--duracion) var(--curva);
+  }
+
+  .opcion:hover {
+    background: color-mix(in srgb, var(--piedra) 35%, transparent);
+  }
+
+  .opcion:has(.opcion__input:checked) {
+    background: color-mix(in srgb, var(--piedra) 70%, transparent);
+  }
+
+  .opcion:has(.opcion__input:focus-visible),
+  .casilla:has(.opcion__input:focus-visible) {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+
+  .opcion--ninguno {
+    border-top-color: var(--linea-fuerte);
+  }
+
+  /* Input nativo, invisible pero accesible (teclado y lector de pantalla) */
+  .opcion__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .opcion__num {
+    color: var(--gris);
+    font-size: var(--texto-s);
+  }
+
+  .opcion__texto {
+    display: grid;
+    gap: var(--esp-1);
+  }
+
+  .opcion__etiqueta {
+    font-size: var(--titular-s);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .opcion__ejemplo {
+    color: var(--gris);
+    font-size: var(--texto-s);
+    line-height: 1.45;
+  }
+
+  .opcion__marca {
+    width: 1.125rem;
+    height: 1.125rem;
+    border: var(--grosor-linea) solid var(--texto);
+    display: grid;
+    place-items: center;
+  }
+
+  .opcion__marca--radio {
+    border-radius: 50%;
+  }
+
+  .opcion__marca::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--texto);
+    border-radius: inherit;
+    transform: scale(0);
+    transition: transform var(--duracion) var(--curva);
+  }
+
+  .opcion:has(.opcion__input:checked) .opcion__marca::after {
+    transform: scale(1);
+  }
+
+  /* ---------- Superficie ---------- */
+  .superficie__campo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--esp-3);
+    max-width: 100%;
+    border-bottom: var(--grosor-linea) solid var(--texto);
+    width: min(100%, 22rem);
+  }
+
+  .superficie__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    padding: 0 0 var(--esp-2);
+    border: 0;
+    background: transparent;
+    font-size: var(--titular-l);
+    font-weight: var(--peso-medio);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .superficie__input::-webkit-outer-spin-button,
+  .superficie__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .superficie__input:focus-visible {
+    outline-offset: 6px;
+  }
+
+  .superficie__unidad {
+    font-size: var(--titular-m);
+    color: var(--gris);
+  }
+
+  .superficie__ayuda {
+    margin-top: var(--esp-3);
+  }
+
+  .campo-error,
+  .asistente__aviso.es-error {
+    color: var(--texto);
+    font-weight: var(--peso-medio);
+  }
+
+  .campo-error {
+    margin-top: var(--esp-3);
+    padding-left: var(--esp-3);
+    border-left: 2px solid var(--terracota);
+  }
+
+  /* ---------- Estancias ---------- */
+  .estancias {
+    display: grid;
+    gap: var(--esp-6);
+  }
+
+  .subgrupo {
+    min-width: 0;
+    margin: 0;
+    padding: var(--esp-4) 0 0;
+    border: 0;
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .subgrupo__leyenda {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: var(--esp-4);
+    font-size: var(--titular-s);
+    letter-spacing: -0.02em;
+  }
+
+  .casillas {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+  }
+
+  .casilla {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding-inline: var(--esp-3);
+    border: var(--grosor-linea) solid var(--texto);
+    font-family: var(--fuente-mono);
+    cursor: pointer;
+    transition: background-color var(--duracion) var(--curva), color var(--duracion) var(--curva);
+  }
+
+  .casilla--ancha {
+    min-width: 6rem;
+    font-family: var(--fuente-sans);
+  }
+
+  .casilla:hover {
+    background: color-mix(in srgb, var(--piedra) 50%, transparent);
+  }
+
+  .casilla:has(.opcion__input:checked) {
+    background: var(--texto);
+    color: var(--fondo);
+  }
+
+  /* ---------- Comentario libre ---------- */
+  .comentario {
+    margin-top: var(--esp-6);
+    display: grid;
+    gap: var(--esp-2);
+  }
+
+  .comentario__etiqueta {
+    font-size: var(--texto-s);
+    color: var(--gris);
+  }
+
+  .comentario__campo {
+    width: 100%;
+    min-height: 4.5rem;
+    padding: var(--esp-3);
+    border: var(--grosor-linea) solid var(--linea);
+    border-radius: var(--radio);
+    background: transparent;
+    font-size: var(--texto-base);
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .comentario__campo:focus-visible {
+    outline-offset: 0;
+    border-color: var(--texto);
+  }
+
+  .comentario__campo::placeholder {
+    color: var(--gris);
+    opacity: 1;
+  }
+
+  .comentario__contador {
+    justify-self: end;
+    font-size: var(--texto-s);
+  }
+
+  /* ---------- Resumen ---------- */
+  .resumen {
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .resumen :global(.resumen__fila) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--esp-1) var(--esp-4);
+    padding-block: var(--esp-4);
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .resumen :global(dt) {
+    grid-column: 1;
+    color: var(--gris);
+    font-size: var(--texto-s);
+  }
+
+  .resumen :global(dd) {
+    grid-column: 1;
+    margin: 0;
+    font-size: var(--texto-l);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .resumen :global(.resumen__fila--comentario dd) {
+    font-size: var(--texto-base);
+  }
+
+  .resumen :global(.resumen__editar) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  @media (min-width: 600px) {
+    .resumen :global(.resumen__fila) {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) auto;
+      align-items: baseline;
+    }
+    .resumen :global(dd) {
+      grid-column: 2;
+    }
+    .resumen :global(.resumen__editar) {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  /* Botón con aspecto de enlace (Editar, Copiar enlace, Imprimir) */
+  .asistente :global(.enlace-boton) {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: var(--peso-medio);
+    text-decoration: underline;
+    text-decoration-thickness: var(--grosor-linea);
+    text-underline-offset: 0.3em;
+  }
+
+  .asistente :global(.enlace-boton:hover) {
+    text-decoration-thickness: 2px;
+  }
+
+  /* ---------- Navegación ---------- */
+  .asistente__nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    margin-top: var(--esp-7);
+  }
+
+  .asistente__siguiente {
+    margin-left: auto;
+  }
+
+  .asistente__atras[hidden] {
+    display: none !important;
+  }
+
+  .asistente__aviso {
+    min-height: 1.4em;
+    margin-top: var(--esp-4);
+    text-align: right;
+    color: var(--gris);
+  }
+
+  .asistente__aviso.es-error {
+    color: var(--texto);
+  }
+
+  /* ---------- Resultado ---------- */
+  .resultado__titulo {
+    margin-top: var(--esp-4);
+  }
+
+  .resultado__cifra {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.3em;
+    margin-top: var(--esp-6);
+    font-size: clamp(2.25rem, 1.3rem + 4.6vw, 6rem);
+    font-weight: var(--peso-medio);
+    letter-spacing: var(--titular-tracking);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .resultado__importe {
+    white-space: nowrap;
+  }
+
+  .resultado__guion {
+    font-weight: 300;
+  }
+
+  .resultado__iva {
+    margin-top: var(--esp-3);
+  }
+
+  .resultado__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-7);
+    margin-top: var(--esp-8);
+  }
+
+  @media (min-width: 900px) {
+    .resultado__rejilla {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--esp-8);
+    }
+  }
+
+  .resultado__subtitulo {
+    color: var(--gris);
+    margin-bottom: var(--esp-4);
+  }
+
+  .desglose {
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .desglose__fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--esp-1) var(--esp-4);
+    padding-block: var(--esp-3);
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .desglose__fila dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .resultado__plazo {
+    font-size: var(--titular-m);
+    font-weight: var(--peso-medio);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .resultado__aviso {
+    margin-top: var(--esp-6);
+    padding-top: var(--esp-4);
+    border-top: var(--grosor-linea) solid var(--linea);
+    font-size: var(--texto-s);
+    font-style: italic;
+    color: var(--gris);
+    max-width: 46ch;
+  }
+
+  .resultado__acciones {
+    display: grid;
+    gap: var(--esp-5);
+    margin-top: var(--esp-8);
+  }
+
+  .resultado__principales,
+  .resultado__compartir {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-3) var(--esp-5);
+  }
+
+  .resultado__principales .boton {
+    white-space: normal;
+  }
+
+  .resultado__estado {
+    min-height: 1.4em;
+  }
+
+  .resultado__respuestas {
+    margin-top: var(--esp-8);
+  }
+
+  .respuestas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: var(--grosor-linea) solid var(--linea);
+    font-size: var(--texto-s);
+  }
+
+  .respuestas :global(.respuestas__fila) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: var(--esp-4);
+    padding-block: var(--esp-2);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .respuestas :global(dt) {
+    color: var(--gris);
+  }
+
+  .respuestas :global(dd) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 900px) {
+    .respuestas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--esp-7);
+    }
+  }
+
+  /* ---------- Cabecera de impresión (solo en papel) ---------- */
+  .solo-impresion {
+    display: none;
+  }
+
+  .impresion-cabecera__logo {
+    font-size: 2.5rem;
+    font-weight: var(--peso-medio);
+    letter-spacing: var(--titular-tracking);
+    line-height: 1;
+  }
+
+  .impresion-cabecera__linea {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    margin-top: var(--esp-3);
+    padding-bottom: var(--esp-3);
+    border-bottom: var(--grosor-linea) solid var(--carbon);
+    font-family: var(--fuente-mono);
+    font-size: 0.75rem;
+    letter-spacing: var(--etiqueta-tracking);
+    text-transform: uppercase;
+  }
+</style>

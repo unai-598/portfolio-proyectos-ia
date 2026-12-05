@@ -1,0 +1,113 @@
+{
+  "slug": "refugi-cabrunell",
+  "orden": 4,
+  "nombre": "Refugi Cabrunell",
+  "destacado": false,
+  "ficha": "completa",
+  "categorias": ["hosteleria"],
+  "ubicacion": "Alp, Cerdanya",
+  "anio": 2024,
+  "superficie": 2100,
+  "coordenadas": { "lat": 42.37, "lon": 1.89, "lugar": "Alp" },
+  "equipo": ["Jordi Escalbrenç", "Pol Mirabrunet", "Laia Valldorca"],
+  "fotografia": "Mireia Sobrevila",
+  "imagenes": {
+    "portada": {
+      "archivo": "proyectos/refugi-cabrunell/00-portada.webp",
+      "formato": "portada",
+      "alt": {
+        "es": "Refugi Cabrunell en un prado nevado: la borda de piedra en el centro y dos alas con cubierta de pizarra, con montañas detrás.",
+        "en": "Refugi Cabrunell in a snowy meadow: the stone barn at the centre and two slate-roofed wings, with mountains behind."
+      }
+    },
+    "galeria": [
+      {
+        "archivo": "proyectos/refugi-cabrunell/01-comedor.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Comedor dentro de la borda, con chimenea de piedra y vigas de madera.",
+          "en": "Dining room inside the barn, with a stone fireplace and timber beams."
+        },
+        "pie": {
+          "es": "El comedor, dentro de la borda restaurada, con la chimenea de piedra.",
+          "en": "The dining room, inside the restored barn, with its stone fireplace."
+        }
+      },
+      {
+        "archivo": "proyectos/refugi-cabrunell/02-habitacion.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Habitación forrada de madera de abeto con un gran ventanal al valle.",
+          "en": "Guest room lined with spruce, with a large window onto the valley."
+        },
+        "pie": {
+          "es": "Una habitación de las alas nuevas, forrada de abeto y abierta al valle.",
+          "en": "A room in one of the new wings, lined with spruce and open to the valley."
+        }
+      },
+      {
+        "archivo": "proyectos/refugi-cabrunell/03-detalle.webp",
+        "formato": "vertical",
+        "alt": {
+          "es": "Detalle del encuentro entre la cubierta de pizarra y el revestimiento de abeto.",
+          "en": "Detail of the slate roof meeting the spruce cladding."
+        },
+        "pie": {
+          "es": "Encuentro de la cubierta de pizarra con el revestimiento de abeto.",
+          "en": "Where the slate roof meets the spruce cladding."
+        }
+      }
+    ],
+    "plano": {
+      "archivo": "proyectos/refugi-cabrunell/04-conjunto.webp",
+      "formato": "horizontal",
+      "alt": {
+        "es": "Plano de conjunto de la borda y las dos alas nuevas, en línea negra.",
+        "en": "Site plan in black line of the barn and the two new wings."
+      }
+    }
+  },
+  "relacionados": ["taverna-ollaro", "casa-sorrallet", "finca-camprovell"],
+  "es": {
+    "cliente": "Grupo hotelero familiar",
+    "intervencion": "Rehabilitación y ampliación para hotel",
+    "estado": "Construido",
+    "presupuestoObra": "~4,2 M€",
+    "duracion": "22 meses",
+    "colaboradores": [
+      { "nombre": "Cimbra Garrofer", "rol": "estructura" },
+      { "nombre": "Enginyeria Xaldiró", "rol": "instalaciones" }
+    ],
+    "introduccion": "Una antigua borda de piedra, medio en ruinas, en un prado a 1.200 metros. La familia propietaria quería un hotel pequeño, de 24 habitaciones, que no pareciera un hotel.",
+    "reto": "Ampliar el edificio casi cuatro veces sin que la borda original quedara empequeñecida, con inviernos de -15 °C y una normativa de montaña muy estricta en volúmenes y cubiertas.",
+    "solucion": "La borda se restauró como corazón del hotel: recepción, comedor y chimenea. Las habitaciones van en dos alas nuevas semienterradas en el prado, con cubiertas de pizarra a dos aguas que repiten la escala de los pajares del valle. Desde lejos se ven tres edificios pequeños, no uno grande.",
+    "materiales": ["Piedra local", "pizarra de la zona", "madera de abeto", "lana de oveja como aislamiento", "hierro negro"],
+    "sostenibilidad": "Caldera de biomasa con astilla de los bosques del valle y aislamiento de lana natural. Un 70 % menos de emisiones que un hotel convencional del mismo tamaño.",
+    "cita": {
+      "texto": "Los clientes preguntan si la borda siempre fue así. Eso es exactamente lo que queríamos.",
+      "autor": "Directora del hotel"
+    },
+    "reconocimientos": ["Premi Voltavent d'Arquitectura 2025, categoría Turismo"]
+  },
+  "en": {
+    "cliente": "Family-run hotel group",
+    "intervencion": "Restoration and extension into a hotel",
+    "estado": "Completed",
+    "presupuestoObra": "~€4.2M",
+    "duracion": "22 months",
+    "colaboradores": [
+      { "nombre": "Cimbra Garrofer", "rol": "structure" },
+      { "nombre": "Enginyeria Xaldiró", "rol": "building services" }
+    ],
+    "introduccion": "An old stone barn, half in ruins, in a meadow at 1,200 metres. The family who owned it wanted a small hotel with 24 rooms that did not look like a hotel.",
+    "reto": "Making the building almost four times bigger without dwarfing the original barn, with winters of -15 °C and very strict mountain planning rules on volumes and roofs.",
+    "solucion": "The barn was restored as the heart of the hotel: reception, dining room and fireplace. The rooms sit in two new wings half-buried in the meadow, with pitched slate roofs that echo the scale of the haylofts in the valley. From a distance you see three small buildings, not one big one.",
+    "materiales": ["Local stone", "local slate", "spruce", "sheep's wool insulation", "black iron"],
+    "sostenibilidad": "A biomass boiler fed with woodchip from the valley's forests and natural wool insulation. 70% lower emissions than a conventional hotel of the same size.",
+    "cita": {
+      "texto": "Guests ask whether the barn was always like this. That's exactly what we wanted.",
+      "autor": "Hotel manager"
+    },
+    "reconocimientos": ["Premi Voltavent d'Arquitectura 2025, Tourism category"]
+  }
+}

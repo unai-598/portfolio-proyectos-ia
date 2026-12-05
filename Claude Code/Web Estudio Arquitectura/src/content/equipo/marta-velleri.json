@@ -1,0 +1,25 @@
+{
+  "slug": "marta-velleri",
+  "orden": 1,
+  "nombre": "Marta Vellerí",
+  "departamento": "direccion",
+  "retrato": {
+    "archivo": "equipo/marta-velleri.webp",
+    "formato": "retrato",
+    "alt": {
+      "es": "Retrato de Marta Vellerí: pelo canoso muy corto, gafas redondas negras y camisa blanca de lino.",
+      "en": "Portrait of Marta Vellerí: very short silver-grey hair, round black glasses and a white linen shirt."
+    }
+  },
+  "proyectos": ["finca-camprovell", "casa-rodalmar", "escola-bressol-el-moixaret"],
+  "es": {
+    "cargo": "Socia fundadora · Directora de proyectos",
+    "cargoCorto": "Socia fundadora",
+    "descripcion": "Dirige el desarrollo de los proyectos, desde el anteproyecto hasta la licencia. Ha liderado Finca Camprovell, Casa Rodalmar y la Escola Bressol El Moixaret."
+  },
+  "en": {
+    "cargo": "Founding partner · Head of projects",
+    "cargoCorto": "Founding partner",
+    "descripcion": "Leads the development of every project, from the outline design to the building permit. She led Finca Camprovell, Casa Rodalmar and the Escola Bressol El Moixaret."
+  }
+}

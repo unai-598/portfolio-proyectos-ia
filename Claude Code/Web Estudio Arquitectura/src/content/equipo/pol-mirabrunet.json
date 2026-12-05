@@ -1,0 +1,25 @@
+{
+  "slug": "pol-mirabrunet",
+  "orden": 4,
+  "nombre": "Pol Mirabrunet",
+  "departamento": "direccion-obra",
+  "retrato": {
+    "archivo": "equipo/pol-mirabrunet.webp",
+    "formato": "retrato",
+    "alt": {
+      "es": "Retrato de Pol Mirabrunet: cabeza rapada, barba corta oscura, ojos claros y chaqueta de trabajo verde oliva.",
+      "en": "Portrait of Pol Mirabrunet: shaved head, short dark stubble, light eyes and an olive work jacket."
+    }
+  },
+  "proyectos": ["finca-camprovell", "refugi-cabrunell", "taverna-ollaro", "mas-orcasso"],
+  "es": {
+    "cargo": "Jefe de obra",
+    "cargoCorto": "Jefe de obra",
+    "descripcion": "Coordina la obra semana a semana: plazos, costes y relación con constructoras y oficios. Presente en cuatro de los ocho proyectos."
+  },
+  "en": {
+    "cargo": "Site manager",
+    "cargoCorto": "Site manager",
+    "descripcion": "Runs the building site week by week: schedules, costs and dealings with contractors and trades. On site for four of the eight projects."
+  }
+}

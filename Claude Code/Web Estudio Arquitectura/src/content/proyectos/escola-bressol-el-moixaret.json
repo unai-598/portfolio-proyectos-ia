@@ -1,0 +1,57 @@
+{
+  "slug": "escola-bressol-el-moixaret",
+  "orden": 6,
+  "nombre": "Escola Bressol El Moixaret",
+  "destacado": false,
+  "ficha": "corta",
+  "categorias": ["equipamiento"],
+  "ubicacion": "Poblenou, Barcelona",
+  "anio": 2020,
+  "superficie": 860,
+  "coordenadas": { "lat": 41.40, "lon": 2.20, "lugar": "Poblenou, Barcelona" },
+  "equipo": ["Marta Vellerí"],
+  "fotografia": "Mireia Sobrevila",
+  "imagenes": {
+    "portada": {
+      "archivo": "proyectos/escola-bressol-el-moixaret/00-portada.webp",
+      "formato": "portada",
+      "alt": {
+        "es": "Patio de la escuela con tres árboles, rodeado por las aulas de madera.",
+        "en": "The school courtyard with three trees, surrounded by timber classrooms."
+      }
+    },
+    "galeria": [
+      {
+        "archivo": "proyectos/escola-bressol-el-moixaret/01-aula.webp",
+        "formato": "horizontal",
+        "alt": {
+          "es": "Aula vacía con paredes de madera y ventanas bajas abiertas al patio.",
+          "en": "Empty classroom with timber walls and low windows facing the courtyard."
+        }
+      }
+    ]
+  },
+  "relacionados": ["refugi-cabrunell", "casa-sorrallet", "finca-camprovell"],
+  "es": {
+    "cliente": "Administración pública",
+    "intervencion": "Equipamiento educativo de obra nueva",
+    "estado": "Construido",
+    "presupuestoObra": "~1,6 M€",
+    "duracion": "12 meses",
+    "colaboradores": [{ "nombre": "Verd Llarg Paisatge", "rol": "paisajismo" }],
+    "texto": "Una guardería para 120 niños en un solar estrecho entre medianeras. Organizamos las aulas alrededor de un patio con tres árboles que ya estaban allí, de modo que todas miran al verde. La estructura es de madera contralaminada y se montó en seis semanas. Cumple el estándar Passivhaus: las aulas no necesitan radiadores.",
+    "materiales": ["Madera contralaminada", "linóleo natural", "celosía de madera", "vidrio"],
+    "reconocimientos": ["Mención Obra Pública Sostenible 2021"]
+  },
+  "en": {
+    "cliente": "Public authority",
+    "intervencion": "New-build educational facility",
+    "estado": "Completed",
+    "presupuestoObra": "~€1.6M",
+    "duracion": "12 months",
+    "colaboradores": [{ "nombre": "Verd Llarg Paisatge", "rol": "landscape" }],
+    "texto": "A nursery school for 120 children on a narrow plot between party walls. We arranged the classrooms around a courtyard with three trees that were already there, so every room looks onto green. The structure is cross-laminated timber and went up in six weeks. It meets the Passivhaus standard: the classrooms need no radiators.",
+    "materiales": ["Cross-laminated timber", "natural linoleum", "timber lattice", "glass"],
+    "reconocimientos": ["Sustainable Public Building mention, 2021"]
+  }
+}

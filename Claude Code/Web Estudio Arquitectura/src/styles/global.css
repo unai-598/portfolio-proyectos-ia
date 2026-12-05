@@ -1,0 +1,329 @@
+@import './fuentes.css';
+@import './variables.css';
+
+/* ================= Reset mínimo ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--altura-cabecera) + var(--esp-4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-sans);
+  font-size: var(--texto-base);
+  line-height: var(--altura-texto);
+  font-weight: var(--peso-normal);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip; /* red de seguridad: nunca scroll horizontal */
+}
+
+main {
+  flex: 1 0 auto;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol {
+  margin: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+img, svg, video, picture {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* hidden siempre gana (lo usan los filtros y los menús) */
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3, h4 {
+  font-weight: var(--peso-medio);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ================= Enlaces y foco ================= */
+a {
+  color: inherit;
+  text-decoration-thickness: var(--grosor-linea);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--carbon);
+  color: var(--blanco);
+}
+
+/* ================= Utilidades ================= */
+
+/* Contenedor con márgenes laterales fluidos */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+/* Espaciado vertical estándar de sección */
+.seccion {
+  padding-block: var(--seccion);
+}
+
+/* Solo para lectores de pantalla */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Enlace para saltar al contenido */
+.saltar {
+  position: absolute;
+  left: var(--esp-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--carbon);
+  color: var(--blanco);
+  font-family: var(--fuente-mono);
+  font-size: var(--etiqueta-tamano);
+  text-transform: uppercase;
+  letter-spacing: var(--etiqueta-tracking);
+  text-decoration: none;
+}
+
+.saltar:focus {
+  top: var(--esp-4);
+}
+
+/* Etiqueta en mono (equivalente a <Etiqueta>, para usar en markup suelto) */
+.etiqueta {
+  font-family: var(--fuente-mono);
+  font-size: var(--etiqueta-tamano);
+  font-weight: var(--peso-normal);
+  line-height: 1.4;
+  letter-spacing: var(--etiqueta-tracking);
+  text-transform: uppercase;
+}
+
+/* Dato técnico en mono, sin mayúsculas forzadas (fichas técnicas, cifras) */
+.mono {
+  font-family: var(--fuente-mono);
+  font-size: 0.9375em;
+  letter-spacing: 0;
+}
+
+/* Titulares */
+.titular-xl,
+.titular-l,
+.titular-m,
+.titular-s {
+  font-weight: var(--peso-medio);
+  letter-spacing: var(--titular-tracking);
+  line-height: var(--titular-altura);
+}
+.titular-xl { font-size: var(--titular-xl); }
+.titular-l  { font-size: var(--titular-l); }
+.titular-m  { font-size: var(--titular-m); letter-spacing: -0.03em; line-height: 1.05; }
+.titular-s  { font-size: var(--titular-s); letter-spacing: -0.02em; line-height: 1.15; }
+
+.entradilla {
+  font-size: var(--texto-l);
+  line-height: 1.45;
+  max-width: 40ch;
+}
+
+.texto-gris {
+  color: var(--gris);
+}
+
+/* Texto corrido largo */
+.prosa {
+  max-width: var(--ancho-texto);
+}
+.prosa > * + * {
+  margin-top: 1em;
+}
+
+/* Enlace de texto con flecha («Ver proyecto →») */
+.enlace-flecha {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  font-weight: var(--peso-medio);
+  text-decoration: underline;
+  text-decoration-thickness: var(--grosor-linea);
+  text-underline-offset: 0.3em;
+}
+.enlace-flecha .flecha {
+  display: inline-block;
+  transition: transform var(--duracion) var(--curva);
+}
+.enlace-flecha:hover .flecha,
+.enlace-flecha:focus-visible .flecha {
+  transform: translateX(0.25em);
+}
+
+/* Botón principal (fondo carbón; en .tema-oscuro se invierte) */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2.75rem; /* 44 px de área táctil */
+  padding: 0.65em 1.25em;
+  border: var(--grosor-linea) solid var(--texto);
+  border-radius: var(--radio);
+  background: var(--texto);
+  color: var(--fondo);
+  font-family: var(--fuente-sans);
+  font-size: 0.9375rem;
+  font-weight: var(--peso-medio);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duracion) var(--curva), color var(--duracion) var(--curva);
+}
+.boton:hover {
+  background: transparent;
+  color: var(--texto);
+}
+.boton[disabled],
+.boton[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Botón secundario: solo contorno */
+.boton--linea {
+  background: transparent;
+  color: var(--texto);
+}
+.boton--linea:hover {
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+/* Línea horizontal fina */
+.regla {
+  border: 0;
+  border-top: var(--grosor-linea) solid var(--linea);
+  margin: 0;
+}
+
+/* ================= Microanimaciones al hacer scroll =================
+   Añade el atributo data-aparece a cualquier elemento. El script del layout
+   le pone .es-visible al entrar en pantalla. Sin JS o con reduced-motion,
+   el elemento se ve siempre. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-aparece] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 700ms var(--curva), transform 700ms var(--curva);
+  }
+  html.js [data-aparece].es-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ================= View Transitions =================
+   Desactivadas por completo con prefers-reduced-motion. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================= Impresión (base) ================= */
+@media print {
+  .no-imprimir,
+  .cabecera,
+  .pie,
+  .saltar {
+    display: none !important;
+  }
+
+  body {
+    background: none;
+    color: var(--carbon);
+  }
+}

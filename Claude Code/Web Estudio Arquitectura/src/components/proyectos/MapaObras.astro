@@ -1,0 +1,302 @@
+---
+/**
+ * MapaObras: Catalunya dibujada en SVG de línea fina (contorno esquemático,
+ * sin servicios externos) con un punto por proyecto según las coordenadas
+ * aproximadas de CONTENIDO §5. Los proyectos de Barcelona van en un recuadro
+ * ampliado para que no se solapen.
+ *
+ * Cada punto es un enlace a la ficha con data-filtro: el FiltroTexto de la
+ * página lo oculta o lo muestra si el selector de su `objetivo` incluye
+ * [data-mapa].
+ */
+import type { Proyecto } from '@/lib/datos';
+import { idiomaDe, rutaProyecto } from '@/i18n';
+import { textosProyectos } from '@/i18n/textos/proyectos';
+
+interface Props {
+  proyectos: Proyecto[];
+}
+
+const { proyectos } = Astro.props;
+const idioma = idiomaDe(Astro);
+const tp = textosProyectos(idioma);
+
+/* ---- Proyección equirectangular con corrección de latitud media (~41,7°) ---- */
+const COS = Math.cos((41.7 * Math.PI) / 180);
+
+interface Marco {
+  lonMin: number;
+  lonMax: number;
+  latMin: number;
+  latMax: number;
+  escala: number;
+}
+
+const marcoCat: Marco = { lonMin: 0.1, lonMax: 3.4, latMin: 40.45, latMax: 42.92, escala: 100 };
+const marcoBcn: Marco = { lonMin: 2.06, lonMax: 2.26, latMin: 41.355, latMax: 41.445, escala: 1000 };
+
+const ancho = (m: Marco) => (m.lonMax - m.lonMin) * COS * m.escala;
+const alto = (m: Marco) => (m.latMax - m.latMin) * m.escala;
+const proyectar = (m: Marco, lon: number, lat: number): [number, number] => [
+  (lon - m.lonMin) * COS * m.escala,
+  (m.latMax - lat) * m.escala,
+];
+const trazo = (m: Marco, puntos: [number, number][]) =>
+  puntos
+    .map(([lon, lat], i) => {
+      const [x, y] = proyectar(m, lon, lat);
+      return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join(' ');
+
+/* Contorno esquemático de Catalunya (lon, lat). Costa en línea continua; fronteras en discontinua. */
+const costa: [number, number][] = [
+  [3.17, 42.43], [3.24, 42.39], [3.32, 42.32], [3.27, 42.27], [3.18, 42.25], [3.12, 42.2], [3.12, 42.13],
+  [3.18, 42.05], [3.22, 42.0], [3.24, 41.95], [3.18, 41.88], [3.1, 41.84], [3.02, 41.78], [2.93, 41.72],
+  [2.8, 41.66], [2.6, 41.58], [2.45, 41.53], [2.3, 41.47], [2.22, 41.41], [2.18, 41.37], [2.12, 41.32],
+  [2.0, 41.27], [1.85, 41.23], [1.68, 41.21], [1.45, 41.15], [1.25, 41.11], [1.15, 41.07], [1.02, 41.05],
+  [0.9, 40.97], [0.8, 40.87], [0.88, 40.75], [0.86, 40.7], [0.73, 40.65], [0.65, 40.58], [0.56, 40.62],
+  [0.5, 40.55], [0.43, 40.52],
+];
+const fronteras: [number, number][] = [
+  [0.43, 40.52], [0.29, 40.63], [0.17, 40.72], [0.26, 40.85], [0.27, 41.0], [0.3, 41.2], [0.37, 41.4],
+  [0.34, 41.6], [0.4, 41.8], [0.6, 42.0], [0.7, 42.2], [0.75, 42.45], [0.66, 42.69], [0.71, 42.86],
+  [0.86, 42.83], [0.98, 42.79], [1.08, 42.78], [1.17, 42.71], [1.35, 42.72], [1.44, 42.64], [1.43, 42.45],
+  [1.52, 42.43], [1.66, 42.47], [1.73, 42.5], [1.8, 42.49], [1.96, 42.45], [2.06, 42.37], [2.2, 42.42],
+  [2.32, 42.43], [2.5, 42.35], [2.68, 42.38], [2.86, 42.46], [3.06, 42.47], [3.17, 42.43],
+];
+/* Línea de costa de Barcelona para el recuadro */
+const costaBcn: [number, number][] = [
+  [2.262, 41.445], [2.235, 41.425], [2.215, 41.405], [2.2, 41.39], [2.19, 41.378], [2.18, 41.37], [2.17, 41.36], [2.163, 41.355],
+];
+
+const enBarcelona = (p: Proyecto) => p.coordenadas.lugar.includes('Barcelona');
+
+function punto(p: Proyecto, m: Marco) {
+  const [x, y] = proyectar(m, p.coordenadas.lon, p.coordenadas.lat);
+  const izq = (x / ancho(m)) * 100;
+  const arriba = (y / alto(m)) * 100;
+  return {
+    slug: p.slug,
+    href: rutaProyecto(p.slug, idioma),
+    filtro: p.categorias.join(' '),
+    rotulo: tp('mapa.punto', { nombre: p.nombre, anio: p.anio }),
+    lugar: p.coordenadas.lugar,
+    estilo: `left: ${izq.toFixed(2)}%; top: ${arriba.toFixed(2)}%`,
+    haciaIzquierda: izq > 50,
+  };
+}
+
+const puntosCat = proyectos.filter((p) => !enBarcelona(p)).map((p) => punto(p, marcoCat));
+const puntosBcn = proyectos.filter(enBarcelona).map((p) => punto(p, marcoBcn));
+
+const [rx1, ry1] = proyectar(marcoCat, marcoBcn.lonMin, marcoBcn.latMax);
+const [rx2, ry2] = proyectar(marcoCat, marcoBcn.lonMax, marcoBcn.latMin);
+const wCat = ancho(marcoCat);
+const hCat = alto(marcoCat);
+const wBcn = ancho(marcoBcn);
+const hBcn = alto(marcoBcn);
+---
+
+<div class="mapa" data-mapa role="group" aria-label={tp('mapa.etiqueta')}>
+  <figure class="mapa__panel mapa__panel--cat">
+    <div class="mapa__lienzo" style={`aspect-ratio: ${wCat.toFixed(1)} / ${hCat.toFixed(1)}`}>
+      <svg viewBox={`0 0 ${wCat.toFixed(1)} ${hCat.toFixed(1)}`} aria-hidden="true" focusable="false">
+        <path class="mapa__costa" d={trazo(marcoCat, costa)} />
+        <path class="mapa__frontera" d={trazo(marcoCat, fronteras)} />
+        <rect class="mapa__marco-bcn" x={rx1} y={ry1} width={rx2 - rx1} height={ry2 - ry1} />
+        <line class="mapa__guia" x1={rx2} y1={ry2} x2={rx2 + 16} y2={ry2 + 16} />
+        <text class="mapa__texto" x={rx2 + 17} y={ry2 + 21}>{tp('mapa.barcelona')}</text>
+      </svg>
+      {
+        puntosCat.map((pt) => (
+          <a class:list={['mapa__punto', pt.haciaIzquierda && 'mapa__punto--izq']} href={pt.href} style={pt.estilo} data-filtro={pt.filtro}>
+            <span class="mapa__marca" aria-hidden="true" />
+            <span class="mapa__rotulo">{pt.rotulo}<span class="sr-only">, </span><span class="mapa__lugar">{pt.lugar}</span></span>
+          </a>
+        ))
+      }
+    </div>
+  </figure>
+
+  <figure class="mapa__panel mapa__panel--bcn">
+    <figcaption class="etiqueta texto-gris">{tp('mapa.recuadro')}</figcaption>
+    <div class="mapa__lienzo mapa__lienzo--bcn" style={`aspect-ratio: ${wBcn.toFixed(1)} / ${hBcn.toFixed(1)}`}>
+      <svg viewBox={`0 0 ${wBcn.toFixed(1)} ${hBcn.toFixed(1)}`} aria-hidden="true" focusable="false" preserveAspectRatio="none">
+        <path class="mapa__costa" d={trazo(marcoBcn, costaBcn)} />
+      </svg>
+      {
+        puntosBcn.map((pt) => (
+          <a class:list={['mapa__punto', pt.haciaIzquierda && 'mapa__punto--izq']} href={pt.href} style={pt.estilo} data-filtro={pt.filtro}>
+            <span class="mapa__marca" aria-hidden="true" />
+            <span class="mapa__rotulo">{pt.rotulo}<span class="sr-only">, </span><span class="mapa__lugar">{pt.lugar}</span></span>
+          </a>
+        ))
+      }
+    </div>
+    <p class="mapa__nota texto-gris">{tp('mapa.nota')}</p>
+  </figure>
+</div>
+
+<style>
+  .mapa {
+    display: grid;
+    gap: var(--esp-7);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .mapa {
+      grid-template-columns: 1.35fr 1fr;
+      gap: var(--esp-8);
+      align-items: end;
+    }
+  }
+
+  .mapa__panel {
+    display: grid;
+    gap: var(--esp-3);
+  }
+
+  .mapa__panel--cat {
+    max-width: 38rem;
+  }
+
+  .mapa__lienzo--bcn svg {
+    overflow: hidden;
+  }
+
+  .mapa__lienzo {
+    position: relative;
+    width: 100%;
+    container-type: inline-size; /* el área táctil de los puntos se mide con el ancho del mapa */
+  }
+
+  /* Móvil: el recuadro de Barcelona se alarga en vertical para separar
+     Eixample, Gràcia y Sant Antoni (sus áreas táctiles no se solapan). */
+  @media (max-width: 899px) {
+    .mapa__lienzo--bcn {
+      aspect-ratio: 1 / 1 !important;
+    }
+  }
+
+  .mapa__lienzo--bcn {
+    border: var(--grosor-linea) solid var(--texto);
+  }
+
+  .mapa__lienzo svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .mapa__costa,
+  .mapa__frontera {
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+  }
+
+  .mapa__frontera {
+    stroke: var(--gris);
+    stroke-dasharray: 3 3;
+  }
+
+  .mapa__marco-bcn,
+  .mapa__guia {
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .mapa__texto {
+    font-family: var(--fuente-mono);
+    font-size: 5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    fill: var(--texto);
+  }
+
+  /* Punto: área táctil de hasta 44 px centrada en la coordenada. En mapas
+     estrechos se reduce (6 % del ancho) para que Begur y Empordà no se solapen;
+     sus centros quedan a más de 24 px (WCAG 2.5.8). */
+  .mapa__punto {
+    position: absolute;
+    width: min(2.75rem, 6cqi);
+    height: min(2.75rem, 6cqi);
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    color: var(--texto);
+    text-decoration: none;
+    z-index: 1;
+  }
+
+  .mapa__punto:hover,
+  .mapa__punto:focus-visible {
+    z-index: 2;
+  }
+
+  .mapa__punto:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .mapa__marca {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    border: var(--grosor-linea) solid var(--texto);
+    background: var(--fondo);
+    transition: background-color var(--duracion) var(--curva), transform var(--duracion) var(--curva);
+  }
+
+  .mapa__punto:hover .mapa__marca,
+  .mapa__punto:focus-visible .mapa__marca {
+    background: var(--acento);
+    border-color: var(--acento);
+    transform: scale(1.25);
+  }
+
+  /* Rótulo: siempre en el árbol de accesibilidad (da nombre al enlace), visible al pasar o enfocar */
+  .mapa__rotulo {
+    position: absolute;
+    left: calc(50% + 0.9rem);
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    gap: 0.1rem;
+    width: max-content;
+    max-width: min(14rem, 40vw);
+    padding: 0.4rem 0.6rem;
+    background: var(--texto);
+    color: var(--fondo);
+    font-family: var(--fuente-mono);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duracion) var(--curva);
+  }
+
+  .mapa__punto--izq .mapa__rotulo {
+    left: auto;
+    right: calc(50% + 0.9rem);
+  }
+
+  .mapa__lugar {
+    opacity: 0.75;
+  }
+
+  .mapa__punto:hover .mapa__rotulo,
+  .mapa__punto:focus-visible .mapa__rotulo {
+    opacity: 1;
+  }
+
+  .mapa__nota {
+    font-size: var(--texto-s);
+  }
+</style>

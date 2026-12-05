@@ -1,0 +1,11 @@
+---
+import Base from '@/layouts/Base.astro';
+import PaginaLegal from '@/components/legal/PaginaLegal.astro';
+import { traducir } from '@/i18n';
+
+const t = traducir('es');
+---
+
+<Base titulo={t('meta.avisoLegal.titulo')} descripcion={t('meta.avisoLegal.descripcion')}>
+  <PaginaLegal pagina="avisoLegal" />
+</Base>

@@ -1,0 +1,269 @@
+---
+/**
+ * FiltroTexto: filtro escrito como texto («Todos (8), Vivienda, Rehabilitación...»).
+ * La opción activa va en negro (color de texto) y el resto en gris. Muestra el
+ * contador de la opción activa y anuncia el número de resultados a lectores
+ * de pantalla. Botones nativos con aria-pressed: funciona con teclado.
+ *
+ * Filtra cualquier lista sin recargar: cada elemento filtrable lleva
+ * data-filtro="valor1 valor2" (valores separados por espacios) dentro del
+ * contenedor (o contenedores) que indica `objetivo`.
+ *
+ *   <FiltroTexto
+ *     etiqueta={t('filtro.proyectos.etiqueta')}
+ *     etiquetaTodos={t('categoria.todos')}
+ *     total={proyectos.length}
+ *     opciones={categorias.map((c) => ({ valor: c, etiqueta: t(`categoria.${c}`), cantidad: cuenta[c] ?? 0 }))}
+ *     objetivo="[data-lista-proyectos]"
+ *     textoUno={t('filtro.proyectos.uno')}
+ *     textoVarios={t('filtro.proyectos.varios')}
+ *     textoVacio={t('filtro.proyectos.vacio')}
+ *     parametroUrl="categoria"
+ *   />
+ *   <ul data-lista-proyectos>
+ *     <li data-filtro="hosteleria interiorismo">...</li>
+ *   </ul>
+ *
+ * Además emite en el elemento raíz (y burbujea hasta document) el evento
+ * «filtro-cambio» con detail { valor, visibles, id }, para que otras vistas
+ * (mapa, lista) se sincronicen:
+ *   document.addEventListener('filtro-cambio', (e) => console.log(e.detail.valor));
+ *
+ * El valor «todos» muestra todos los elementos.
+ */
+
+interface Opcion {
+  valor: string;
+  etiqueta: string;
+  /** Número de elementos de esta opción (se muestra entre paréntesis cuando está activa). */
+  cantidad: number;
+}
+
+interface Props {
+  /** Nombre accesible del grupo, p. ej. «Filtrar proyectos por categoría». */
+  etiqueta: string;
+  /** Texto de la opción que lo muestra todo («Todos» / «All»). */
+  etiquetaTodos: string;
+  /** Número total de elementos («Todos (8)»). */
+  total: number;
+  /** Opciones, sin la de «Todos». */
+  opciones: Opcion[];
+  /** Selector CSS del contenedor o contenedores con los elementos [data-filtro]. Si se omite, solo emite el evento. */
+  objetivo?: string;
+  /** Valor activo al cargar. Por defecto «todos». */
+  activo?: string;
+  /** Plantilla del anuncio en singular, con {n}: «{n} proyecto». */
+  textoUno: string;
+  /** Plantilla del anuncio en plural, con {n}: «{n} proyectos». */
+  textoVarios: string;
+  /** Mensaje visible cuando no hay resultados. */
+  textoVacio: string;
+  /** Si se indica, el valor activo se guarda en la URL (?categoria=vivienda) y se lee al cargar. */
+  parametroUrl?: string;
+  /** Tamaño del texto: 'grande' (por defecto) o 'medio'. */
+  tamano?: 'grande' | 'medio';
+  id?: string;
+  class?: string;
+}
+
+const {
+  etiqueta,
+  etiquetaTodos,
+  total,
+  opciones,
+  objetivo,
+  activo = 'todos',
+  textoUno,
+  textoVarios,
+  textoVacio,
+  parametroUrl,
+  tamano = 'grande',
+  id,
+  class: clase,
+} = Astro.props;
+
+const todas: Opcion[] = [{ valor: 'todos', etiqueta: etiquetaTodos, cantidad: total }, ...opciones];
+const inicial = todas.find((o) => o.valor === activo) ?? todas[0];
+const anuncioInicial = (inicial.cantidad === 1 ? textoUno : textoVarios).replace('{n}', String(inicial.cantidad));
+---
+
+<div
+  class:list={['filtro', `filtro--${tamano}`, clase]}
+  id={id}
+  data-filtro-texto
+  data-objetivo={objetivo}
+  data-parametro={parametroUrl}
+  data-texto-uno={textoUno}
+  data-texto-varios={textoVarios}
+>
+  <div class="filtro__opciones" role="group" aria-label={etiqueta}>
+    {
+      todas.map((o, i) => (
+        <><span class="filtro__item">
+          <button
+            type="button"
+            class="filtro__opcion"
+            data-valor={o.valor}
+            data-cantidad={o.cantidad}
+            aria-pressed={o.valor === inicial.valor ? 'true' : 'false'}
+          >
+            {o.etiqueta}
+            <span class="filtro__contador">
+              {'('}
+              {o.cantidad}
+              {')'}
+            </span>
+          </button>
+          {i < todas.length - 1 && (
+            <span class="filtro__coma" aria-hidden="true">,</span>
+          )}
+        </span>{' '}</>
+      ))
+    }
+  </div>
+  <p class="sr-only" aria-live="polite" data-filtro-anuncio>{anuncioInicial}</p>
+  <p class="filtro__vacio" data-filtro-vacio hidden={inicial.cantidad > 0}>{textoVacio}</p>
+</div>
+
+<script>
+  type Detalle = { valor: string; visibles: number; id: string | null };
+
+  function iniciarFiltro(raiz: HTMLElement) {
+    if (raiz.dataset.iniciado) return;
+    raiz.dataset.iniciado = 'true';
+
+    const botones = Array.from(raiz.querySelectorAll<HTMLButtonElement>('.filtro__opcion'));
+    const anuncio = raiz.querySelector<HTMLElement>('[data-filtro-anuncio]');
+    const vacio = raiz.querySelector<HTMLElement>('[data-filtro-vacio]');
+    const { objetivo, parametro, textoUno = '', textoVarios = '' } = raiz.dataset;
+
+    function aplicar(valor: string, actualizarUrl: boolean) {
+      const boton = botones.find((b) => b.dataset.valor === valor) ?? botones[0];
+      const elegido = boton.dataset.valor ?? 'todos';
+      for (const b of botones) b.setAttribute('aria-pressed', String(b === boton));
+
+      let visibles = Number(boton.dataset.cantidad ?? 0);
+      if (objetivo) {
+        const contenedores = Array.from(document.querySelectorAll<HTMLElement>(objetivo));
+        contenedores.forEach((contenedor, indice) => {
+          let cuenta = 0;
+          for (const el of contenedor.querySelectorAll<HTMLElement>('[data-filtro]')) {
+            const valores = (el.dataset.filtro ?? '').split(/\s+/);
+            const mostrar = elegido === 'todos' || valores.includes(elegido);
+            el.hidden = !mostrar;
+            if (mostrar) cuenta++;
+          }
+          if (indice === 0) visibles = cuenta;
+        });
+      }
+
+      if (anuncio) anuncio.textContent = (visibles === 1 ? textoUno : textoVarios).replace('{n}', String(visibles));
+      if (vacio) vacio.hidden = visibles > 0;
+
+      if (parametro && actualizarUrl) {
+        const url = new URL(window.location.href);
+        if (elegido === 'todos') url.searchParams.delete(parametro);
+        else url.searchParams.set(parametro, elegido);
+        history.replaceState(history.state, '', url);
+      }
+
+      raiz.dispatchEvent(
+        new CustomEvent<Detalle>('filtro-cambio', {
+          bubbles: true,
+          detail: { valor: elegido, visibles, id: raiz.id || null },
+        }),
+      );
+    }
+
+    for (const b of botones) {
+      b.addEventListener('click', () => aplicar(b.dataset.valor ?? 'todos', true));
+    }
+
+    // Estado inicial: el de la URL si existe; si no, el marcado como activo.
+    const desdeUrl = parametro ? new URL(window.location.href).searchParams.get(parametro) : null;
+    const inicial = botones.find((b) => b.dataset.valor === desdeUrl) ?? botones.find((b) => b.getAttribute('aria-pressed') === 'true');
+    if (inicial) aplicar(inicial.dataset.valor ?? 'todos', false);
+  }
+
+  function iniciarTodos() {
+    document.querySelectorAll<HTMLElement>('[data-filtro-texto]').forEach(iniciarFiltro);
+  }
+
+  // Con View Transitions los scripts se ejecutan una vez: se reinicia en cada navegación.
+  document.addEventListener('astro:page-load', iniciarTodos);
+</script>
+
+<style>
+  .filtro {
+    font-weight: var(--peso-medio);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .filtro--grande {
+    font-size: var(--titular-m);
+  }
+
+  .filtro--medio {
+    font-size: var(--titular-s);
+  }
+
+  .filtro__opciones {
+    display: block;
+    text-wrap: balance;
+  }
+
+  /* Cada opción va unida a su coma para que la coma nunca empiece una línea */
+  .filtro__item {
+    white-space: nowrap;
+  }
+
+  .filtro__opcion {
+    display: inline;
+    padding: 0.05em 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: var(--gris);
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    transition: color var(--duracion) var(--curva);
+  }
+
+  .filtro__opcion:hover {
+    color: var(--texto);
+  }
+
+  .filtro__opcion[aria-pressed='true'] {
+    color: var(--texto);
+  }
+
+  .filtro__opcion:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .filtro__contador {
+    margin-left: 0.15em;
+  }
+
+  .filtro__opcion[aria-pressed='false'] .filtro__contador {
+    display: none;
+  }
+
+  .filtro__coma {
+    color: var(--gris);
+  }
+
+  .filtro__vacio {
+    margin-top: var(--esp-5);
+    font-family: var(--fuente-mono);
+    font-size: var(--etiqueta-tamano);
+    font-weight: var(--peso-normal);
+    letter-spacing: var(--etiqueta-tracking);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+</style>

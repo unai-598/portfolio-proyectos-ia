@@ -1,0 +1,459 @@
+---
+/**
+ * Formulario de contacto (CONTENIDO §7) en líneas finas, sin cajas.
+ * - Validación al salir de cada campo y al enviar; error junto al campo,
+ *   asociado con aria-describedby; foco en el primer error.
+ * - Precarga desde el presupuesto con los query params tipo, rango, mensaje
+ *   (y min/max opcionales). Ver src/lib/contacto.ts.
+ * - Envío simulado: ninguna petición de red, nada guardado.
+ */
+import { idiomaDe, ruta } from '@/i18n';
+import { textosContacto } from '@/i18n/textos/contacto';
+
+const idioma = idiomaDe(Astro);
+const tx = textosContacto[idioma];
+const c = tx.campos;
+
+type Campo =
+  | { tipo: 'texto'; nombre: string; etiqueta: string; input: 'text' | 'email' | 'tel'; regla?: string; obligatorio?: boolean; autocomplete?: string; ancho?: 'medio' | 'completo'; inputmode?: 'email' | 'tel' }
+  | { tipo: 'selector'; nombre: string; etiqueta: string; opciones: Array<{ valor: string; etiqueta: string }>; regla?: string; obligatorio?: boolean; ancho?: 'medio' | 'completo' };
+
+const campos: Campo[] = [
+  { tipo: 'texto', nombre: 'nombre', etiqueta: c.nombre, input: 'text', regla: 'nombre', obligatorio: true, autocomplete: 'given-name', ancho: 'medio' },
+  { tipo: 'texto', nombre: 'apellidos', etiqueta: c.apellidos, input: 'text', regla: 'apellidos', obligatorio: true, autocomplete: 'family-name', ancho: 'medio' },
+  { tipo: 'texto', nombre: 'email', etiqueta: c.email, input: 'email', regla: 'email', obligatorio: true, autocomplete: 'email', ancho: 'medio' },
+  { tipo: 'texto', nombre: 'telefono', etiqueta: c.telefono, input: 'tel', regla: 'telefono', autocomplete: 'tel', ancho: 'medio' },
+  { tipo: 'selector', nombre: 'tipo-cliente', etiqueta: c.tipoCliente, opciones: tx.opciones.tipoCliente, ancho: 'medio' },
+  { tipo: 'selector', nombre: 'tipo-proyecto', etiqueta: c.tipoProyecto, opciones: tx.opciones.tipoProyecto, regla: 'tipoProyecto', obligatorio: true, ancho: 'medio' },
+  { tipo: 'texto', nombre: 'ubicacion', etiqueta: c.ubicacion, input: 'text', autocomplete: 'off', ancho: 'completo' },
+  { tipo: 'selector', nombre: 'presupuesto', etiqueta: c.presupuesto, opciones: tx.opciones.presupuesto, ancho: 'medio' },
+  { tipo: 'selector', nombre: 'plazo', etiqueta: c.plazo, opciones: tx.opciones.plazo, ancho: 'medio' },
+  { tipo: 'selector', nombre: 'origen', etiqueta: c.origen, opciones: tx.opciones.origen, ancho: 'completo' },
+];
+
+const datosCliente = JSON.stringify({
+  errores: tx.errores,
+  gracias: tx.gracias,
+  mensajeConTipo: tx.mensajeConTipo,
+  mensajeSinTipo: tx.mensajeSinTipo,
+  idioma,
+});
+---
+
+<div class="formulario-contacto" data-formulario-contacto data-textos={datosCliente}>
+  <form class="formulario" novalidate data-astro-reload aria-label={tx.formularioEtiqueta}>
+    <p class="formulario__nota etiqueta texto-gris" aria-hidden="true">{tx.obligatorios}</p>
+
+    <div class="formulario__rejilla">
+      {
+        campos.map((campo) => {
+          const id = `contacto-${campo.nombre}`;
+          const idError = `${id}-error`;
+          return (
+            <div class:list={['campo', `campo--${campo.ancho ?? 'completo'}`]} data-campo={campo.nombre}>
+              <label class="campo__etiqueta" for={id}>
+                {campo.etiqueta}
+                {campo.obligatorio && (
+                  <>
+                    <span aria-hidden="true"> *</span>
+                    <span class="sr-only"> {tx.obligatorioSr}</span>
+                  </>
+                )}
+              </label>
+              {campo.tipo === 'texto' ? (
+                <input
+                  class="campo__control"
+                  id={id}
+                  name={campo.nombre}
+                  type={campo.input}
+                  autocomplete={campo.autocomplete}
+                  data-regla={campo.regla}
+                  aria-describedby={campo.regla ? idError : undefined}
+                  spellcheck={campo.input === 'text' ? undefined : 'false'}
+                />
+              ) : (
+                <span class="campo__selector">
+                  <select
+                    class="campo__control"
+                    id={id}
+                    name={campo.nombre}
+                    data-regla={campo.regla}
+                    aria-describedby={campo.regla ? idError : undefined}
+                  >
+                    <option value="">{tx.elige}</option>
+                    {campo.opciones.map((o) => (
+                      <option value={o.valor}>{o.etiqueta}</option>
+                    ))}
+                  </select>
+                  <svg class="campo__flecha" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M0 0h10L5 6z" fill="currentColor" /></svg>
+                </span>
+              )}
+              {campo.regla && <p class="campo__error" id={idError} data-error hidden />}
+            </div>
+          );
+        })
+      }
+
+      <div class="campo campo--completo" data-campo="mensaje">
+        <label class="campo__etiqueta" for="contacto-mensaje">
+          {c.mensaje}<span aria-hidden="true"> *</span><span class="sr-only"> {tx.obligatorioSr}</span>
+        </label>
+        <textarea
+          class="campo__control campo__control--area"
+          id="contacto-mensaje"
+          name="mensaje"
+          rows="6"
+          data-regla="mensaje"
+          aria-describedby="contacto-mensaje-error"></textarea>
+        <p class="campo__error" id="contacto-mensaje-error" data-error hidden></p>
+      </div>
+
+      <div class="campo campo--completo campo--casilla" data-campo="privacidad">
+        <div class="casilla">
+          <input
+            class="casilla__control"
+            type="checkbox"
+            id="contacto-privacidad"
+            name="privacidad"
+            value="si"
+            data-regla="privacidad"
+            aria-describedby="contacto-privacidad-error contacto-privacidad-aviso"
+          />
+          <label class="casilla__etiqueta" for="contacto-privacidad">
+            {c.privacidadAntes}<a href={ruta('privacidad', idioma)}>{c.privacidadEnlace}</a><span aria-hidden="true"> *</span><span class="sr-only"> {tx.obligatorioSr}</span>
+          </label>
+        </div>
+        <p class="campo__ayuda texto-gris" id="contacto-privacidad-aviso">{tx.avisoPrivacidad}</p>
+        <p class="campo__error" id="contacto-privacidad-error" data-error hidden></p>
+      </div>
+    </div>
+
+    <div class="formulario__acciones">
+      <button class="boton" type="submit">{tx.enviar} <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+
+  <div class="confirmacion" data-confirmacion hidden>
+    <h2 class="titular-m confirmacion__titulo" tabindex="-1" data-confirmacion-titulo></h2>
+    <p class="confirmacion__aviso">{tx.avisoDemo}</p>
+    <button type="button" class="boton boton--linea" data-otro-mensaje>{tx.otroMensaje}</button>
+  </div>
+</div>
+
+<script>
+  import {
+    componerMensaje,
+    leerPrecarga,
+    validarCampo,
+    type CodigoError,
+    type ReglaCampo,
+  } from '@/lib/contacto';
+  import { etiquetasTipoTodas } from '@/i18n/textos/contacto';
+  import { formatoMoneda } from '@/lib/formato';
+
+  type Textos = {
+    errores: Record<CodigoError, string>;
+    gracias: string;
+    mensajeConTipo: string;
+    mensajeSinTipo: string;
+    idioma: 'es' | 'en';
+  };
+
+  type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  function valorDe(control: Control): string {
+    if (control instanceof HTMLInputElement && control.type === 'checkbox') return control.checked ? 'true' : '';
+    return control.value;
+  }
+
+  function iniciar(raiz: HTMLElement) {
+    if (raiz.dataset.iniciado) return;
+    raiz.dataset.iniciado = 'true';
+
+    const textos = JSON.parse(raiz.dataset.textos ?? '{}') as Textos;
+    const form = raiz.querySelector<HTMLFormElement>('form');
+    const confirmacion = raiz.querySelector<HTMLElement>('[data-confirmacion]');
+    const tituloConfirmacion = raiz.querySelector<HTMLElement>('[data-confirmacion-titulo]');
+    const otro = raiz.querySelector<HTMLButtonElement>('[data-otro-mensaje]');
+    if (!form || !confirmacion || !tituloConfirmacion) return;
+
+    const controles = Array.from(form.querySelectorAll<Control>('[data-regla]'));
+    /** Campos que ya se han validado una vez: a partir de ahí se revalidan mientras se escribe. */
+    const tocados = new WeakSet<Control>();
+
+    function validar(control: Control): boolean {
+      const regla = control.dataset.regla as ReglaCampo;
+      const codigo = validarCampo(regla, valorDe(control));
+      const error = form!.querySelector<HTMLElement>(`#${control.id}-error`);
+      tocados.add(control);
+      if (codigo) {
+        control.setAttribute('aria-invalid', 'true');
+        if (error) {
+          error.textContent = textos.errores[codigo];
+          error.hidden = false;
+        }
+        return false;
+      }
+      control.removeAttribute('aria-invalid');
+      if (error) {
+        error.textContent = '';
+        error.hidden = true;
+      }
+      return true;
+    }
+
+    // Si el campo pierde el foco porque se está pulsando «Enviar», no se valida en el blur:
+    // el error aparecería encima del botón, lo desplazaría y el clic se perdería.
+    // El envío ya valida todos los campos y lleva el foco al primer error.
+    let pulsandoEnviar = false;
+    form.querySelector('[type="submit"]')?.addEventListener('pointerdown', () => {
+      pulsandoEnviar = true;
+      window.setTimeout(() => (pulsandoEnviar = false), 800);
+    });
+
+    for (const control of controles) {
+      control.addEventListener('blur', () => {
+        if (pulsandoEnviar) return;
+        // Al salir de un campo vacío que no se ha tocado no se marca error (salvo si ya se intentó enviar)
+        if (!tocados.has(control) && !valorDe(control).trim() && !form.dataset.intentado) return;
+        validar(control);
+      });
+      const revalidar = () => {
+        if (tocados.has(control)) validar(control);
+      };
+      control.addEventListener('input', revalidar);
+      control.addEventListener('change', revalidar);
+    }
+
+    form.addEventListener('submit', (evento) => {
+      // Envío simulado: nunca sale nada del navegador
+      evento.preventDefault();
+      form.dataset.intentado = 'true';
+      const invalidos = controles.filter((c) => !validar(c));
+      if (invalidos.length) {
+        invalidos[0].focus();
+        return;
+      }
+      const nombre = (form.elements.namedItem('nombre') as HTMLInputElement).value.trim();
+      tituloConfirmacion.textContent = textos.gracias.replace('{nombre}', nombre);
+      form.reset();
+      delete form.dataset.intentado;
+      form.hidden = true;
+      confirmacion.hidden = false;
+      tituloConfirmacion.focus();
+    });
+
+    otro?.addEventListener('click', () => {
+      for (const control of controles) {
+        control.removeAttribute('aria-invalid');
+        const error = form.querySelector<HTMLElement>(`#${control.id}-error`);
+        if (error) {
+          error.textContent = '';
+          error.hidden = true;
+        }
+      }
+      confirmacion.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>('#contacto-nombre')?.focus();
+    });
+
+    // Precarga desde el presupuesto (?tipo=...&rango=...&mensaje=...)
+    const params = new URLSearchParams(window.location.search);
+    if (!['tipo', 'rango', 'mensaje', 'min', 'max'].some((p) => params.has(p))) return;
+    const precarga = leerPrecarga(params, {
+      etiquetasTipo: etiquetasTipoTodas,
+      formatoImporte: (n) => formatoMoneda(n, textos.idioma),
+    });
+    const tipo = form.querySelector<HTMLSelectElement>('#contacto-tipo-proyecto');
+    const presupuesto = form.querySelector<HTMLSelectElement>('#contacto-presupuesto');
+    const mensaje = form.querySelector<HTMLTextAreaElement>('#contacto-mensaje');
+    if (tipo && precarga.tipo) tipo.value = precarga.tipo;
+    if (presupuesto && precarga.presupuesto) presupuesto.value = precarga.presupuesto;
+    if (mensaje && !mensaje.value) {
+      if (precarga.mensaje) {
+        mensaje.value = precarga.mensaje;
+      } else if (precarga.rango) {
+        const etiquetaTipo = tipo && precarga.tipo ? tipo.selectedOptions[0]?.textContent?.trim() ?? '' : '';
+        mensaje.value = etiquetaTipo
+          ? componerMensaje(textos.mensajeConTipo, precarga.rango, etiquetaTipo.toLocaleLowerCase(textos.idioma))
+          : componerMensaje(textos.mensajeSinTipo, precarga.rango, '');
+      }
+    }
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-formulario-contacto]').forEach(iniciar);
+  });
+</script>
+
+<style>
+  .formulario__nota {
+    margin-bottom: var(--esp-5);
+  }
+
+  .formulario__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-6) var(--esp-6);
+  }
+
+  @media (min-width: 600px) {
+    .formulario__rejilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .campo--completo {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+    min-width: 0;
+  }
+
+  .campo__etiqueta {
+    font-family: var(--fuente-mono);
+    font-size: var(--etiqueta-tamano);
+    letter-spacing: var(--etiqueta-tracking);
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /* Líneas finas, sin cajas */
+  .campo__control {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--esp-2) 0;
+    border: 0;
+    border-bottom: var(--grosor-linea) solid var(--gris);
+    border-radius: 0;
+    background: transparent;
+    font-size: max(1rem, var(--texto-base)); /* >= 16 px: sin zoom en iOS */
+    line-height: 1.4;
+    appearance: none;
+    transition: border-color var(--duracion) var(--curva);
+  }
+
+  .campo__control:hover {
+    border-bottom-color: var(--texto);
+  }
+
+  .campo__control:focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 4px;
+    border-bottom-color: var(--texto);
+  }
+
+  .campo__control[aria-invalid='true'] {
+    border-bottom: 2px solid var(--terracota);
+  }
+
+  .campo__control--area {
+    resize: vertical;
+    min-height: 9rem;
+    border: 0;
+    border-bottom: var(--grosor-linea) solid var(--gris);
+    padding-top: var(--esp-3);
+  }
+
+  .campo__selector {
+    position: relative;
+    display: block;
+  }
+
+  .campo__selector select {
+    padding-right: 1.75rem;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+
+  .campo__flecha {
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gris);
+    pointer-events: none;
+    width: 0.625rem;
+    height: auto;
+  }
+
+  /* Error junto al campo: texto en carbón con marca terracota (AA sobre blanco roto) */
+  .campo__error {
+    display: flex;
+    gap: 0.5em;
+    align-items: baseline;
+    font-size: var(--texto-s);
+    line-height: 1.4;
+    color: var(--texto);
+  }
+
+  .campo__error::before {
+    content: '';
+    flex: none;
+    width: 0.75em;
+    height: 2px;
+    background: var(--terracota);
+    transform: translateY(-0.25em);
+  }
+
+  .campo__ayuda {
+    font-size: var(--texto-s);
+    line-height: 1.45;
+  }
+
+  .casilla {
+    display: flex;
+    gap: var(--esp-3);
+    align-items: flex-start;
+  }
+
+  .casilla__control {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--carbon);
+    cursor: pointer;
+  }
+
+  .casilla__control[aria-invalid='true'] {
+    outline: 2px solid var(--terracota);
+    outline-offset: 2px;
+  }
+
+  .casilla__control:focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 3px;
+  }
+
+  .casilla__etiqueta {
+    cursor: pointer;
+  }
+
+  .formulario__acciones {
+    margin-top: var(--esp-7);
+  }
+
+  .confirmacion {
+    display: grid;
+    gap: var(--esp-5);
+    justify-items: start;
+    padding-block: var(--esp-6);
+    border-top: var(--grosor-linea) solid var(--linea-fuerte);
+  }
+
+  .confirmacion__titulo {
+    max-width: 18ch;
+  }
+
+  .confirmacion__titulo:focus {
+    outline: none;
+  }
+
+  .confirmacion__aviso {
+    max-width: 44ch;
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+import Base from '@/layouts/Base.astro';
+import PaginaProyectos from '@/components/proyectos/PaginaProyectos.astro';
+import { traducir } from '@/i18n';
+
+const t = traducir('en');
+---
+
+<Base titulo={t('meta.proyectos.titulo')} descripcion={t('meta.proyectos.descripcion')}>
+  <PaginaProyectos />
+</Base>

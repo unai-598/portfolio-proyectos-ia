@@ -1,0 +1,38 @@
+/*
+ * Fuentes auto-alojadas (public/fonts). Ninguna petición externa.
+ * - Switzer (Fontshare, licencia FFL): versión variable, pesos 100-900.
+ * - IBM Plex Mono (SIL OFL, vía @fontsource): 400 y 500, subconjunto latino
+ *   (cubre á é í ó ú à è ò ï ü ç · € º).
+ */
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-VariableItalic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

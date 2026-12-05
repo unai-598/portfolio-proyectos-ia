@@ -1,0 +1,324 @@
+---
+/**
+ * Premios (CONTENIDO §10), común a /premios y /en/awards.
+ * Tabla de premios por año (proyecto enlazado a su ficha y frase del jurado),
+ * lista de publicaciones y CTA a Proyectos.
+ *
+ * La tabla lleva roles ARIA explícitos porque en móvil se maqueta como
+ * bloques (display: grid) y algunos navegadores pierden la semántica de
+ * tabla al cambiar el display.
+ */
+import Base from '@/layouts/Base.astro';
+import TitularPartido from '@/components/TitularPartido.astro';
+import Etiqueta from '@/components/Etiqueta.astro';
+import { ruta, rutaProyecto, traducir, type Idioma } from '@/i18n';
+import { textosPremios } from '@/i18n/textos/premios';
+import { getProyectos } from '@/lib/datos';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = traducir(idioma);
+const tx = textosPremios[idioma];
+
+const proyectos = await getProyectos(idioma);
+const nombreProyecto = (slug: string) => proyectos.find((p) => p.slug === slug)?.nombre ?? slug;
+const premios = [...tx.premios].sort((a, b) => b.anio - a.anio);
+const publicaciones = [...tx.publicaciones].sort((a, b) => b.anio - a.anio);
+const comillas = idioma === 'es' ? ['«', '»'] : ['“', '”'];
+---
+
+<Base titulo={t('meta.premios.titulo')} descripcion={t('meta.premios.descripcion')}>
+  <TitularPartido inicio="PRE" fin="MIOS" textoAccesible={tx.premiosTitulo}>
+    <p class="entradilla premios__entradilla">{tx.entradilla}</p>
+  </TitularPartido>
+
+  <!-- Premios por año -->
+  <section class="contenedor seccion premios__bloque" aria-labelledby="lista-premios-titulo">
+    <Etiqueta as="h2" id="lista-premios-titulo">{tx.premiosTitulo}</Etiqueta>
+    <table class="tabla-premios" role="table" aria-labelledby="lista-premios-titulo">
+      <thead class="tabla-premios__cabecera" role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader" class="etiqueta">{tx.columnas.anio}</th>
+          <th scope="col" role="columnheader" class="etiqueta">{tx.columnas.premio}</th>
+          <th scope="col" role="columnheader" class="etiqueta">{tx.columnas.proyecto}</th>
+          <th scope="col" role="columnheader" class="etiqueta">{tx.columnas.jurado}</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {
+          premios.map((p) => (
+            <tr class="premio" role="row" data-aparece>
+              <th scope="row" role="rowheader" class="premio__anio">
+                {p.anio}
+              </th>
+              <td role="cell" class="premio__nombre">
+                {p.premio}
+                {p.categoria && <span class="premio__categoria"> · {p.categoria}</span>}
+              </td>
+              <td role="cell" class="premio__proyecto">
+                <a href={rutaProyecto(p.proyecto, idioma)}>{nombreProyecto(p.proyecto)}</a>
+              </td>
+              <td role="cell" class="premio__jurado">
+                <span class="premio__jurado-etiqueta etiqueta texto-gris" aria-hidden="true">{tx.columnas.jurado}</span>
+                <span class="premio__cita">{comillas[0]}{p.jurado}{comillas[1]}</span>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Publicaciones -->
+  <section class="contenedor premios__bloque premios__bloque--publicaciones" aria-labelledby="publicaciones-titulo">
+    <Etiqueta as="h2" id="publicaciones-titulo">{tx.publicacionesTitulo}</Etiqueta>
+    <ul class="publicaciones" role="list">
+      {
+        publicaciones.map((p) => (
+          <li class="publicacion">
+            <span class="publicacion__anio mono">{p.anio}</span>
+            <span class="publicacion__medio">
+              <cite>{p.medio}</cite>, {p.detalle}
+            </span>
+            <a class="publicacion__proyecto" href={rutaProyecto(p.proyecto, idioma)}>
+              {nombreProyecto(p.proyecto)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- CTA a Proyectos -->
+  <section class="contenedor premios__cta" aria-label={t('nav.proyectos')}>
+    <a class="premios__cta-enlace" href={ruta('proyectos', idioma)}>
+      <span class="premios__cta-texto">{tx.verProyectos}</span>
+      <span class="premios__cta-flecha" aria-hidden="true">→</span>
+    </a>
+  </section>
+</Base>
+
+<style>
+  .premios__entradilla {
+    margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+    max-width: 36ch;
+  }
+
+  @media (min-width: 900px) {
+    .premios__entradilla {
+      margin-left: 33.333%;
+    }
+  }
+
+  .premios__bloque {
+    display: grid;
+    gap: var(--esp-5);
+  }
+
+  .premios__bloque--publicaciones {
+    padding-bottom: var(--seccion);
+  }
+
+  @media (min-width: 1200px) {
+    .premios__bloque {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+      gap: var(--esp-7);
+    }
+  }
+
+  /* ---------- Tabla de premios ---------- */
+  .tabla-premios {
+    width: 100%;
+    border-top: var(--grosor-linea) solid var(--texto);
+  }
+
+  .tabla-premios th,
+  .tabla-premios td {
+    padding: 0;
+    text-align: left;
+    font-weight: inherit;
+    vertical-align: baseline;
+  }
+
+  /* Móvil: cada premio es un bloque; la cabecera queda solo para lectores */
+  .tabla-premios__cabecera {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .premio {
+    display: grid;
+    gap: var(--esp-2);
+    padding-block: var(--esp-5) var(--esp-6);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .premio__anio {
+    font-family: var(--fuente-mono);
+    font-size: var(--texto-base);
+  }
+
+  .premio__nombre {
+    font-size: var(--titular-s);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-weight: var(--peso-medio);
+  }
+
+  .premio__categoria {
+    color: var(--gris);
+    font-weight: var(--peso-normal);
+  }
+
+  .premio__proyecto a {
+    font-weight: var(--peso-medio);
+  }
+
+  .premio__jurado {
+    display: grid;
+    gap: var(--esp-1);
+    margin-top: var(--esp-2);
+  }
+
+  .premio__cita {
+    max-width: 48ch;
+    color: var(--gris);
+  }
+
+  /* Escritorio: tabla de verdad, en 4 columnas */
+  @media (min-width: 900px) {
+    .tabla-premios {
+      display: table;
+      table-layout: fixed;
+    }
+    .tabla-premios__cabecera {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      display: table-header-group;
+    }
+    .tabla-premios__cabecera th {
+      padding: var(--esp-3) var(--esp-4) var(--esp-3) 0;
+      color: var(--gris);
+      border-bottom: var(--grosor-linea) solid var(--linea);
+    }
+    .tabla-premios__cabecera th:nth-child(1) { width: 10%; }
+    .tabla-premios__cabecera th:nth-child(2) { width: 32%; }
+    .tabla-premios__cabecera th:nth-child(3) { width: 22%; }
+    .tabla-premios__cabecera th:nth-child(4) { width: 36%; }
+
+    .premio {
+      display: table-row;
+    }
+    .tabla-premios .premio > * {
+      padding: var(--esp-5) var(--esp-5) var(--esp-6) 0;
+      border-bottom: var(--grosor-linea) solid var(--linea);
+    }
+    .premio__jurado {
+      display: table-cell;
+      margin-top: 0;
+    }
+    .premio__jurado-etiqueta {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .premio__cita {
+      display: block;
+      font-size: var(--texto-base);
+    }
+    .premio__nombre {
+      font-size: var(--texto-l);
+      line-height: 1.3;
+    }
+    /* La fila entera no se desplaza (las filas de tabla no admiten transform) */
+    :global(html.js) .premio[data-aparece] {
+      transform: none;
+    }
+  }
+
+  /* ---------- Publicaciones ---------- */
+  .publicaciones {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--grosor-linea) solid var(--texto);
+  }
+
+  .publicacion {
+    display: grid;
+    gap: var(--esp-1) var(--esp-5);
+    padding-block: var(--esp-4);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  @media (min-width: 600px) {
+    .publicacion {
+      grid-template-columns: 5rem minmax(0, 2fr) minmax(0, 1fr);
+      align-items: baseline;
+    }
+    .publicacion__proyecto {
+      justify-self: end;
+      text-align: right;
+    }
+  }
+
+  .publicacion__medio {
+    font-size: var(--texto-l);
+    line-height: 1.3;
+  }
+
+  .publicacion__medio cite {
+    font-style: italic;
+  }
+
+  /* ---------- CTA ---------- */
+  .premios__cta {
+    padding-bottom: var(--seccion);
+  }
+
+  .premios__cta-enlace {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--esp-5);
+    padding-block: var(--esp-6);
+    border-block: var(--grosor-linea) solid var(--texto);
+    font-size: var(--titular-l);
+    font-weight: var(--peso-medio);
+    letter-spacing: var(--titular-tracking);
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .premios__cta-flecha {
+    flex: none;
+    transition: transform var(--duracion) var(--curva);
+  }
+
+  .premios__cta-enlace:hover .premios__cta-texto,
+  .premios__cta-enlace:focus-visible .premios__cta-texto {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+
+  .premios__cta-enlace:hover .premios__cta-flecha,
+  .premios__cta-enlace:focus-visible .premios__cta-flecha {
+    transform: translateX(0.15em);
+    color: var(--acento);
+  }
+</style>

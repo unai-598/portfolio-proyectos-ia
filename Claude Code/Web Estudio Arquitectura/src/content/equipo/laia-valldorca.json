@@ -1,0 +1,25 @@
+{
+  "slug": "laia-valldorca",
+  "orden": 3,
+  "nombre": "Laia Valldorca",
+  "departamento": "interiorismo",
+  "retrato": {
+    "archivo": "equipo/laia-valldorca.webp",
+    "formato": "retrato",
+    "alt": {
+      "es": "Retrato de Laia Valldorca: media melena rubia platino con flequillo y jersey negro de cuello alto.",
+      "en": "Portrait of Laia Valldorca: chin-length platinum-blonde bob with a fringe and a black turtleneck."
+    }
+  },
+  "proyectos": ["atic-lleuger", "taverna-ollaro", "casa-rodalmar", "refugi-cabrunell"],
+  "es": {
+    "cargo": "Directora de interiorismo",
+    "cargoCorto": "Directora de interiorismo",
+    "descripcion": "Dirige el área de interiorismo desde 2016: materiales, iluminación y mobiliario a medida. Responsable de Àtic Lleuger y Taverna Ollaró."
+  },
+  "en": {
+    "cargo": "Head of interiors",
+    "cargoCorto": "Head of interiors",
+    "descripcion": "Has run the interiors team since 2016: materials, lighting and bespoke furniture. Responsible for Àtic Lleuger and Taverna Ollaró."
+  }
+}

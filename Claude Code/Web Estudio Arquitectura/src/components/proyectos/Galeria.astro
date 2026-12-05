@@ -1,0 +1,316 @@
+---
+/**
+ * Galeria: imágenes con pie de foto que se amplían a pantalla completa en un
+ * <dialog> modal (Esc cierra, el foco queda dentro). Se navega con las flechas
+ * del teclado, con los botones o deslizando el dedo.
+ */
+import Imagen from '@/components/Imagen.astro';
+import type { ImagenLocalizada } from '@/lib/datos';
+import { idiomaDe } from '@/i18n';
+import { textosProyectos } from '@/i18n/textos/proyectos';
+
+interface Props {
+  imagenes: ImagenLocalizada[];
+  /** Nombre del proyecto, para la etiqueta del visor. */
+  nombre: string;
+  /** Galería corta (fichas cortas): composición más contenida. */
+  corta?: boolean;
+}
+
+const { imagenes, nombre, corta = false } = Astro.props;
+const tp = textosProyectos(idiomaDe(Astro));
+const total = imagenes.length;
+---
+
+<div class:list={['galeria', corta && 'galeria--corta', `galeria--${total}`]} data-galeria>
+  <ul class="galeria__lista" role="list">
+    {
+      imagenes.map((img, i) => (
+        <li class:list={['galeria__item', `galeria__item--${img.formato}`]}>
+          <figure>
+            <button type="button" class="galeria__ampliar" data-galeria-abrir={i} aria-haspopup="dialog">
+              <Imagen src={img.archivo} formato={img.formato} alt={img.alt} sizes="(min-width: 900px) 50vw, 100vw" />
+              <span class="sr-only">{tp('galeria.ampliar', { n: i + 1, total })}</span>
+              <span class="galeria__icono" aria-hidden="true">
+                <svg viewBox="0 0 16 16" focusable="false"><path d="M10 2h4v4M6 14H2v-4M14 2 9 7M2 14l5-5" /></svg>
+              </span>
+            </button>
+            {img.pie && <figcaption class="galeria__pie">{img.pie}</figcaption>}
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+
+  <dialog class="visor tema-oscuro" aria-label={tp('galeria.dialogo', { nombre })} data-galeria-visor>
+    <div class="visor__barra">
+      <p class="visor__contador etiqueta" aria-live="polite" data-galeria-contador>
+        {tp('galeria.contador', { n: 1, total })}
+      </p>
+      <button type="button" class="visor__boton visor__cerrar etiqueta" data-galeria-cerrar>
+        {tp('galeria.cerrar')} <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div class="visor__escena" data-galeria-escena>
+      {
+        imagenes.map((img, i) => (
+          <figure class="visor__figura" data-galeria-figura={i} hidden={i !== 0}>
+            <Imagen src={img.archivo} formato={img.formato} alt={img.alt} sizes="100vw" class="visor__imagen" />
+            {img.pie && <figcaption class="visor__pie">{img.pie}</figcaption>}
+          </figure>
+        ))
+      }
+    </div>
+    {
+      total > 1 && (
+        <div class="visor__nav">
+          <button type="button" class="visor__boton etiqueta" data-galeria-anterior>
+            <span aria-hidden="true">←</span> {tp('galeria.anterior')}
+          </button>
+          <button type="button" class="visor__boton etiqueta" data-galeria-siguiente>
+            {tp('galeria.siguiente')} <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      )
+    }
+  </dialog>
+</div>
+
+<script>
+  function iniciarGaleria(raiz: HTMLElement) {
+    if (raiz.dataset.iniciado) return;
+    raiz.dataset.iniciado = 'true';
+
+    const visor = raiz.querySelector<HTMLDialogElement>('[data-galeria-visor]');
+    const figuras = Array.from(raiz.querySelectorAll<HTMLElement>('[data-galeria-figura]'));
+    const contador = raiz.querySelector<HTMLElement>('[data-galeria-contador]');
+    const escena = raiz.querySelector<HTMLElement>('[data-galeria-escena]');
+    if (!visor || !figuras.length) return;
+    const plantilla = contador?.textContent?.trim().replace(/^\d+/, '{n}') ?? '{n}';
+    let actual = 0;
+    let origen: HTMLElement | null = null;
+
+    function mostrar(i: number) {
+      actual = (i + figuras.length) % figuras.length;
+      figuras.forEach((f, j) => (f.hidden = j !== actual));
+      if (contador) contador.textContent = plantilla.replace('{n}', String(actual + 1));
+    }
+
+    raiz.querySelectorAll<HTMLButtonElement>('[data-galeria-abrir]').forEach((b) => {
+      b.addEventListener('click', () => {
+        origen = b;
+        mostrar(Number(b.dataset.galeriaAbrir ?? 0));
+        visor.showModal();
+        document.documentElement.style.overflow = 'hidden';
+      });
+    });
+
+    raiz.querySelector('[data-galeria-cerrar]')?.addEventListener('click', () => visor.close());
+    raiz.querySelector('[data-galeria-anterior]')?.addEventListener('click', () => mostrar(actual - 1));
+    raiz.querySelector('[data-galeria-siguiente]')?.addEventListener('click', () => mostrar(actual + 1));
+
+    visor.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      origen?.focus();
+    });
+
+    visor.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        mostrar(actual - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        mostrar(actual + 1);
+      }
+    });
+
+    // Clic en el fondo (fuera de la imagen) cierra
+    escena?.addEventListener('click', (e) => {
+      if (e.target === escena) visor.close();
+    });
+
+    // Deslizar el dedo
+    let inicioX: number | null = null;
+    let inicioY = 0;
+    visor.addEventListener(
+      'touchstart',
+      (e) => {
+        inicioX = e.touches[0].clientX;
+        inicioY = e.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    visor.addEventListener('touchend', (e) => {
+      if (inicioX === null) return;
+      const dx = e.changedTouches[0].clientX - inicioX;
+      const dy = e.changedTouches[0].clientY - inicioY;
+      inicioX = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) mostrar(actual + (dx < 0 ? 1 : -1));
+    });
+
+    // Al salir de la página con el visor abierto, devolver el scroll
+    document.addEventListener('astro:before-swap', () => (document.documentElement.style.overflow = ''), { once: true });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-galeria]').forEach(iniciarGaleria);
+  });
+</script>
+
+<style>
+  .galeria__lista {
+    display: grid;
+    gap: var(--esp-7) var(--esp-5);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .galeria__lista {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--esp-6);
+    }
+    /* Composición irregular: vertical estrecha, horizontales anchas y desplazadas */
+    .galeria__item--vertical {
+      grid-column: span 5;
+    }
+    .galeria__item--horizontal,
+    .galeria__item--portada {
+      grid-column: span 7;
+    }
+    .galeria--3 .galeria__item:nth-child(3) {
+      grid-column: 4 / span 9;
+    }
+    .galeria--3 .galeria__item:nth-child(2) {
+      margin-top: var(--esp-9);
+    }
+    .galeria--corta .galeria__item {
+      grid-column: 3 / span 10;
+    }
+  }
+
+  .galeria__ampliar {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .galeria__ampliar :global(img) {
+    transition: transform 600ms var(--curva);
+  }
+
+  .galeria__ampliar:hover :global(img) {
+    transform: scale(1.02);
+  }
+
+  .galeria__icono {
+    position: absolute;
+    right: var(--esp-3);
+    bottom: var(--esp-3);
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--blanco);
+    color: var(--carbon);
+    opacity: 0;
+    transition: opacity var(--duracion) var(--curva);
+  }
+
+  .galeria__ampliar:hover .galeria__icono,
+  .galeria__ampliar:focus-visible .galeria__icono {
+    opacity: 1;
+  }
+
+  .galeria__icono svg {
+    width: 0.9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+
+  .galeria__pie {
+    margin-top: var(--esp-3);
+    max-width: 52ch;
+    font-size: var(--texto-s);
+    line-height: 1.5;
+    color: var(--gris);
+  }
+
+  /* ---- Visor a pantalla completa ---- */
+  .visor {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: var(--esp-4) var(--margen);
+    border: 0;
+    display: none;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--esp-4);
+  }
+
+  .visor[open] {
+    display: grid;
+  }
+
+  .visor::backdrop {
+    background: var(--marron);
+  }
+
+  .visor__barra,
+  .visor__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--esp-4);
+  }
+
+  .visor__boton {
+    min-height: 2.75rem;
+    padding: 0 var(--esp-3);
+    border: var(--grosor-linea) solid var(--linea);
+    background: none;
+    color: var(--texto);
+    letter-spacing: var(--etiqueta-tracking);
+  }
+
+  .visor__boton:hover {
+    border-color: var(--texto);
+  }
+
+  .visor__escena {
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    touch-action: pan-y;
+  }
+
+  .visor__figura {
+    display: grid;
+    gap: var(--esp-3);
+    justify-items: center;
+    width: 100%;
+  }
+
+  /* Cabe entera: el ancho se limita por la altura disponible y la proporción de la imagen */
+  .visor__figura :global(.visor__imagen) {
+    width: min(100%, calc(68dvh * (var(--proporcion))));
+  }
+
+  .visor__figura :global(.visor__imagen img) {
+    object-fit: contain;
+    background: var(--marron);
+  }
+
+  .visor__pie {
+    max-width: 60ch;
+    font-size: var(--texto-s);
+    text-align: center;
+    color: var(--gris);
+  }
+</style>

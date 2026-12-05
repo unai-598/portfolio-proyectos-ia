@@ -1,0 +1,110 @@
+---
+/**
+ * Contenido de la página Contacto (CONTENIDO §7), común a /contacto y /en/contact:
+ * titular partido, entradilla, formulario y bloque oscuro con los datos del estudio
+ * (al lado del formulario; en móvil, debajo).
+ */
+import TitularPartido from '@/components/TitularPartido.astro';
+import BloqueOscuro from '@/components/BloqueOscuro.astro';
+import FormularioContacto from '@/components/contacto/FormularioContacto.astro';
+import { idiomaDe, traducir } from '@/i18n';
+import { textosContacto } from '@/i18n/textos/contacto';
+import { estudio } from '@/lib/estudio';
+
+const idioma = idiomaDe(Astro);
+const t = traducir(idioma);
+const tx = textosContacto[idioma];
+
+const datos = [
+  { etiqueta: t('contacto.direccion.etiqueta'), texto: t('contacto.direccion') },
+  { etiqueta: t('contacto.horario.etiqueta'), lineas: t('contacto.horario').split(' · ') },
+  { etiqueta: t('contacto.telefono.etiqueta'), texto: estudio.telefono, href: estudio.telefonoHref },
+  { etiqueta: t('contacto.emailGeneral.etiqueta'), texto: estudio.emailGeneral, href: `mailto:${estudio.emailGeneral}` },
+  { etiqueta: t('contacto.emailPresupuestos.etiqueta'), texto: estudio.emailPresupuestos, href: `mailto:${estudio.emailPresupuestos}` },
+  { etiqueta: t('contacto.emailPrensa.etiqueta'), texto: estudio.emailPrensa, href: `mailto:${estudio.emailPrensa}` },
+];
+---
+
+<TitularPartido inicio="HABLE" fin="MOS" textoAccesible={tx.titularAccesible} centro={tx.entradilla} />
+
+<div class="contenedor contacto">
+  <div class="contacto__formulario">
+    <FormularioContacto />
+  </div>
+
+  <BloqueOscuro as="aside" class="contacto__datos" etiquetadoPor="contacto-datos-titulo" contenedor={false} relleno="ninguno">
+    <h2 id="contacto-datos-titulo" class="etiqueta contacto__datos-titulo">{t('estudio.nombre')}</h2>
+    <dl class="datos">
+      {
+        datos.map((d) => (
+          <div class="datos__fila">
+            <dt class="etiqueta texto-gris">{d.etiqueta}</dt>
+            <dd>
+              {d.href ? (
+                <a href={d.href}>{d.texto}</a>
+              ) : d.lineas ? (
+                d.lineas.map((l) => <span class="datos__linea">{l}</span>)
+              ) : (
+                d.texto
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </BloqueOscuro>
+</div>
+
+<style>
+  .contacto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-8);
+    padding-bottom: var(--seccion);
+  }
+
+  @media (min-width: 1000px) {
+    .contacto {
+      grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
+      gap: clamp(3rem, 5vw, 7rem);
+      align-items: start;
+    }
+  }
+
+  .contacto :global(.contacto__datos) {
+    padding: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  }
+
+  @media (min-width: 1000px) {
+    .contacto :global(.contacto__datos) {
+      position: sticky;
+      top: calc(var(--altura-cabecera) + var(--esp-5));
+    }
+  }
+
+  .contacto__datos-titulo {
+    margin-bottom: var(--esp-6);
+  }
+
+  .datos {
+    display: grid;
+    gap: var(--esp-5);
+    margin: 0;
+  }
+
+  .datos__fila {
+    display: grid;
+    gap: var(--esp-1);
+    padding-top: var(--esp-3);
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .datos dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .datos__linea {
+    display: block;
+  }
+</style>

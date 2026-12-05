@@ -1,0 +1,309 @@
+---
+/**
+ * Sobre nosotros (CONTENIDO §4), común a /sobre-nosotros y /en/about.
+ */
+import Base from '@/layouts/Base.astro';
+import TitularPartido from '@/components/TitularPartido.astro';
+import Imagen from '@/components/Imagen.astro';
+import Etiqueta from '@/components/Etiqueta.astro';
+import { ruta, rutaProyecto, traducir, type Idioma } from '@/i18n';
+import { textosSobre } from '@/i18n/textos/sobre';
+import { textosPremios } from '@/i18n/textos/premios';
+import { getProyectos } from '@/lib/datos';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = traducir(idioma);
+const tx = textosSobre[idioma];
+const tp = textosPremios[idioma];
+
+const proyectos = await getProyectos(idioma);
+const nombreProyecto = (slug: string) => proyectos.find((p) => p.slug === slug)?.nombre ?? slug;
+const recientes = [...tp.premios].sort((a, b) => b.anio - a.anio).slice(0, 2);
+const [fotoPrincipal, ...fotosTaller] = tx.taller;
+---
+
+<Base titulo={t('meta.sobre.titulo')} descripcion={t('meta.sobre.descripcion')}>
+  <TitularPartido inicio="OFI" fin="CIO" textoAccesible={tx.textoAccesible}>
+    <p class="entradilla sobre__entradilla">{tx.entradilla}</p>
+  </TitularPartido>
+
+  <div class="contenedor">
+    <Imagen src={fotoPrincipal.archivo} formato={fotoPrincipal.formato} alt={fotoPrincipal.alt} carga="eager" sizes="(min-width: 1760px) 1700px, 100vw" />
+  </div>
+
+  <!-- Historia, a dos columnas -->
+  <section class="contenedor seccion sobre__bloque" aria-labelledby="historia-titulo">
+    <Etiqueta as="h2" id="historia-titulo">{tx.historiaTitulo}</Etiqueta>
+    <div class="historia" data-aparece>
+      {tx.historia.map((parrafo) => <p>{parrafo}</p>)}
+    </div>
+  </section>
+
+  <!-- Cómo trabajamos -->
+  <section class="contenedor sobre__bloque sobre__bloque--sin-arriba" aria-labelledby="como-titulo">
+    <Etiqueta as="h2" id="como-titulo">{tx.comoTitulo}</Etiqueta>
+    <ol class="principios" role="list">
+      {
+        tx.como.map((c, i) => (
+          <li class="principio" data-aparece>
+            <span class="principio__numero etiqueta texto-gris" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="principio__titulo">{c.titulo}</h3>
+            <p class="principio__texto">{c.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Hitos -->
+  <section class="contenedor seccion sobre__bloque" aria-labelledby="hitos-titulo">
+    <Etiqueta as="h2" id="hitos-titulo">{tx.hitosTitulo}</Etiqueta>
+    <ol class="hitos" role="list">
+      {
+        tx.hitos.map((h) => (
+          <li class="hito" data-aparece>
+            <span class="hito__anio">{h.anio}</span>
+            <span class="hito__texto">{h.texto}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Fotos del taller -->
+  <section class="contenedor sobre__taller" aria-labelledby="taller-titulo">
+    <h2 id="taller-titulo" class="sr-only">{tx.tallerTitulo}</h2>
+    <div class="taller">
+      {
+        fotosTaller.map((f, i) => (
+          <div class:list={['taller__foto', `taller__foto--${i + 1}`]} data-aparece>
+            <Imagen src={f.archivo} formato={f.formato} alt={f.alt} sizes="(min-width: 900px) 33vw, 100vw" />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Premios y prensa (resumen) -->
+  <section class="contenedor seccion sobre__bloque" aria-labelledby="premios-titulo">
+    <Etiqueta as="h2" id="premios-titulo">{tp.resumen.etiqueta}</Etiqueta>
+    <div>
+      <ul class="premios-resumen" role="list">
+        {
+          recientes.map((p) => (
+            <li class="premios-resumen__fila">
+              <span class="premios-resumen__anio mono">{p.anio}</span>
+              <span class="premios-resumen__premio">{p.premio}</span>
+              <a class="premios-resumen__proyecto" href={rutaProyecto(p.proyecto, idioma)}>
+                {nombreProyecto(p.proyecto)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="enlace-flecha premios-resumen__enlace" href={ruta('premios', idioma)}>
+        {tp.resumen.verTodos} <span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sobre__entradilla {
+    margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+    max-width: 36ch;
+  }
+
+  @media (min-width: 900px) {
+    .sobre__entradilla {
+      margin-left: 33.333%;
+    }
+  }
+
+  /* Bloques con etiqueta a la izquierda y contenido a la derecha */
+  .sobre__bloque {
+    display: grid;
+    gap: var(--esp-5);
+  }
+
+  .sobre__bloque--sin-arriba {
+    padding-top: 0;
+  }
+
+  @media (min-width: 900px) {
+    .sobre__bloque {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--esp-7);
+    }
+  }
+
+  /* ---------- Historia ---------- */
+  .historia {
+    font-size: var(--texto-base);
+  }
+
+  .historia p + p {
+    margin-top: 1em;
+  }
+
+  @media (min-width: 900px) {
+    .historia {
+      columns: 2;
+      column-gap: var(--esp-7);
+    }
+    .historia p {
+      break-inside: avoid;
+    }
+  }
+
+  /* ---------- Cómo trabajamos ---------- */
+  .principios {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  @media (min-width: 600px) {
+    .principios {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--esp-6);
+    }
+  }
+
+  .principio {
+    display: grid;
+    align-content: start;
+    gap: var(--esp-2);
+    padding-block: var(--esp-5) var(--esp-6);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  .principio__titulo {
+    font-size: var(--titular-s);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .principio__texto {
+    color: var(--gris);
+  }
+
+  /* ---------- Hitos: línea de tiempo vertical ---------- */
+  .hitos {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hitos::before {
+    content: '';
+    position: absolute;
+    top: 0.6em;
+    bottom: 0.6em;
+    left: 0.25rem;
+    border-left: var(--grosor-linea) solid var(--linea);
+  }
+
+  .hito {
+    position: relative;
+    display: grid;
+    gap: var(--esp-1);
+    padding: var(--esp-3) 0 var(--esp-3) var(--esp-6);
+  }
+
+  .hito::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(var(--esp-3) + 0.55em);
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--fondo);
+    border: var(--grosor-linea) solid var(--texto);
+  }
+
+  .hito:last-child::before {
+    background: var(--acento);
+    border-color: var(--acento);
+  }
+
+  .hito__anio {
+    font-family: var(--fuente-mono);
+    font-size: var(--texto-base);
+    letter-spacing: 0;
+  }
+
+  .hito__texto {
+    font-size: var(--texto-l);
+    line-height: 1.35;
+  }
+
+  @media (min-width: 600px) {
+    .hito {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      gap: var(--esp-5);
+      align-items: baseline;
+    }
+  }
+
+  /* ---------- Taller ---------- */
+  .taller {
+    display: grid;
+    gap: var(--esp-4);
+  }
+
+  @media (min-width: 900px) {
+    .taller {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--esp-5);
+    }
+    .taller__foto--2 {
+      margin-top: var(--esp-9);
+    }
+    .taller__foto--3 {
+      margin-top: var(--esp-7);
+    }
+  }
+
+  /* ---------- Premios y prensa ---------- */
+  .premios-resumen {
+    margin: 0 0 var(--esp-6);
+    padding: 0;
+    list-style: none;
+    border-top: var(--grosor-linea) solid var(--linea);
+  }
+
+  .premios-resumen__fila {
+    display: grid;
+    gap: var(--esp-1) var(--esp-5);
+    padding-block: var(--esp-4);
+    border-bottom: var(--grosor-linea) solid var(--linea);
+  }
+
+  @media (min-width: 600px) {
+    .premios-resumen__fila {
+      grid-template-columns: 5rem minmax(0, 2fr) minmax(0, 1fr);
+      align-items: baseline;
+    }
+    .premios-resumen__proyecto {
+      justify-self: end;
+      text-align: right;
+    }
+  }
+
+  .premios-resumen__premio {
+    font-size: var(--texto-l);
+    line-height: 1.3;
+  }
+</style>
