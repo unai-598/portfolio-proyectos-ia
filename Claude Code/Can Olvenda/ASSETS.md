@@ -18,7 +18,7 @@ Este archivo recoge todas las imágenes de la web que se van a crear con IA, con
   - Nosotros, bloque «El jardín» → la misma foto grande del jardín que en Inicio (`home/jardin/jardin-mesas.webp`).
   - Nosotros, bloque del salón privado → la misma foto del salón privado que en la galería de Inicio (`home/ambiente/salon-privado.webp`).
   - Inicio, zigzag de la carta → las fichas `alcachofas-brasa`, `arroz-montana`, `chuleton-vaca` y `tarta-queso`.
-  - Open Graph (`og/og-image.webp`, 1200x630) → recorte de `home/hero.webp` con `sharp`, sin llamar a la API. La web enlaza su copia en JPG (`og/og-image.jpg`), porque LinkedIn y otras redes no leen bien WebP en Open Graph.
+  - Open Graph (`og/og-image.webp`, 1200x630) → recorte central del original sin comprimir de la portada (`scripts/output/master/home/hero.png`) con `sharp`, sin llamar a la API. El JPG va con calidad 90 y sin submuestreo de color (4:4:4). La web enlaza su copia en JPG (`og/og-image.jpg`), porque LinkedIn y otras redes no leen bien WebP en Open Graph.
 - Los prompts van en inglés porque los modelos responden mejor así.
 - **Cambios de prompts (14-12-2026, al generar):** estilo base con «One single continuous photograph, not a collage or grid» (la fachada salió como collage); `historia-fachada` pide una sola foto de la fachada; `chuleton-vaca` sin guarniciones, cuencos de verduras ni pimientos (pedido por el usuario); `croquetas-rustido` pide exactamente 6 croquetas (salieron 5); `mas-ormenta` pide solo botella y copa (salieron platos de comida); `canelones-montserrat` pide exactamente 3 canelones y nada más en la mesa (salieron 4 y un cuenco de aceitunas; pedido por el usuario).
 
