@@ -21,6 +21,7 @@ Astro 7.5 (web estática, TypeScript estricto, i18n nativo), CSS propio con vari
 
 ## Cómo funciona el chat (Caliu)
 
+- Caliu responde con el modelo **`gpt-5.4-mini`** de OpenAI.
 - El navegador no habla con OpenAI: llama a la Edge Function `chat` (`supabase/functions/chat/`), la única que tiene la clave. Se ejecuta en Fráncfort (Unión Europea).
 - La función guarda la conversación en `chat_conversaciones` y `chat_mensajes` (RLS sin políticas: solo accede el servidor) y las borra a los 30 días con una tarea de `pg_cron`.
 - Límites contra abuso: 500 caracteres por mensaje y topes por conversación, por hora y por visitante (código HMAC de la IP; la IP no se guarda en claro).
@@ -29,7 +30,7 @@ Astro 7.5 (web estática, TypeScript estricto, i18n nativo), CSS propio con vari
 
 ## Cómo se hizo
 
-El trabajo siguió un orden fijo con Claude Code, documentado en [`CLAUDE.md`](CLAUDE.md):
+La web se construyó con Claude Code usando el modelo **Claude Opus 5.5 con esfuerzo medio**. El trabajo siguió un orden fijo, documentado en [`CLAUDE.md`](CLAUDE.md):
 
 1. Requisitos y criterios de aceptación en [`PRD.md`](PRD.md).
 2. Todos los textos, en los 3 idiomas, en [`CONTENIDO.md`](CONTENIDO.md). La web no lleva textos escritos sobre la marcha.
