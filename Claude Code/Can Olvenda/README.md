@@ -34,7 +34,7 @@ La web se construyó con Claude Code usando el modelo **Claude Opus 5.5 con esfu
 
 1. Requisitos y criterios de aceptación en [`PRD.md`](PRD.md).
 2. Todos los textos, en los 3 idiomas, en [`CONTENIDO.md`](CONTENIDO.md). La web no lleva textos escritos sobre la marcha.
-3. Las 47 fotos, con `gpt-image-2.5-flare`, a partir de los prompts de [`ASSETS.md`](ASSETS.md) y el programa `scripts/generate-images.mjs`.
+3. Las 47 fotos, con el subagente `generation-image` ([`.claude/agents/generation-image.md`](.claude/agents/generation-image.md)) y el modelo `gpt-image-2.5-flare`, a partir de los prompts de [`ASSETS.md`](ASSETS.md) y el programa `scripts/generate-images.mjs`.
 4. La construcción con subagentes (`.claude/agents/`): `base` para la base común y `quality-review` para la revisión final.
 5. Los textos legales y el inventario de datos en [`LEGAL-NOTAS.md`](LEGAL-NOTAS.md).
 
