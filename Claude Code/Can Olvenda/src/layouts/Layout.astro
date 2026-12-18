@@ -39,7 +39,8 @@ const tituloFinal = titulo ?? seo.titulo
 const descripcionFinal = descripcion ?? (seo.descripcion || t.seo.inicio.descripcion)
 const sitio = Astro.site ?? new URL(Astro.url.origin)
 const canonica = new URL(RUTAS[pagina][lang], sitio).href
-const og = new URL(`/media/${imagenOg}`, sitio).href
+// ?v= obliga a LinkedIn y otras redes a descargar la imagen de nuevo si cambia (súbelo al cambiarla).
+const og = new URL(`/media/${imagenOg}?v=2`, sitio).href
 ---
 
 <!doctype html>
