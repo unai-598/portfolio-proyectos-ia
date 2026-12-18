@@ -1,0 +1,7 @@
+project_id = "can-olvenda"
+
+# Asistente de chat Caliu: lo usan visitantes sin cuenta. verify_jwt = false porque las claves
+# publicables nuevas (sb_publishable_…) no son JWT; la función se protege con sus propios límites
+# (500 caracteres, topes por hora global, por visitante y por conversación).
+[functions.chat]
+verify_jwt = false

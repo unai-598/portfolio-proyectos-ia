@@ -1,0 +1,243 @@
+---
+// Página Contacto en los 3 idiomas (PRD 5 «Contacto»; textos de CONTENIDO.md, secciones 1 y 8):
+// dirección, cómo llegar, teléfono, correo, horario por turnos y formulario de consulta SIMULADO
+// (valida y muestra una confirmación; no envía ni guarda nada). Sin mapa externo.
+import Layout from '@/layouts/Layout.astro'
+import Boton from '@/components/Boton.astro'
+import EncabezadoBloque from '@/components/EncabezadoBloque.astro'
+import TextoRico from '@/components/TextoRico.astro'
+import { textos } from '@/i18n/ui'
+import { textosLegales } from '@/i18n/paginas/legales'
+import { textosContacto } from '@/i18n/paginas/contacto'
+import { type Idioma } from '@/i18n/rutas'
+import { NEGOCIO } from '@/data/negocio'
+
+interface Props {
+  lang: Idioma
+}
+const { lang } = Astro.props
+const t = textos(lang)
+const tc = textosContacto[lang]
+const datosCliente = JSON.stringify(tc)
+const asterisco = '<span class="campo__obligatorio" aria-hidden="true"> *</span>'
+const horario = [
+  { titulo: t.horario.cerradoDias, texto: t.horario.cerrado },
+  { titulo: t.horario.comidaTitulo, texto: t.horario.comida },
+  { titulo: t.horario.cenaTitulo, texto: t.horario.cena },
+  { titulo: t.horario.domingoTitulo, texto: t.horario.domingo },
+]
+---
+
+<Layout lang={lang} pagina="contacto">
+  <section class="cabecera-pagina fondo-beige">
+    <div class="contenedor">
+      <EncabezadoBloque rotulo={tc.rotulo} titular={tc.titular} entradilla={tc.entradilla} nivel="h1" />
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor contacto">
+      <div class="datos" data-aparecer-grupo>
+        <div class="dato">
+          <h2 class="rotulo" id="c-direccion">{tc.rotuloDireccion}</h2>
+          <address>
+            {NEGOCIO.direccion.calle}<br />
+            {NEGOCIO.direccion.barrio}<br />
+            {NEGOCIO.direccion.cp} {NEGOCIO.direccion.ciudad}
+          </address>
+          <p class="texto-suave">{t.comoLlegar}</p>
+        </div>
+        <div class="dato">
+          <h2 class="rotulo" id="c-telefono">{tc.rotuloTelefono}</h2>
+          <p><a class="dato__enlace" href={NEGOCIO.telefono.href}>{NEGOCIO.telefono.visible}</a></p>
+        </div>
+        <div class="dato">
+          <h2 class="rotulo" id="c-correo">{tc.rotuloCorreo}</h2>
+          <ul role="list">
+            <li><a class="dato__enlace" href={`mailto:${NEGOCIO.correoReservas}`}>{NEGOCIO.correoReservas}</a></li>
+            <li><a class="dato__enlace" href={`mailto:${NEGOCIO.correoGeneral}`}>{NEGOCIO.correoGeneral}</a></li>
+          </ul>
+        </div>
+        <div class="dato">
+          <h2 class="rotulo" id="c-horario">{tc.rotuloHorario}</h2>
+          <dl class="horario">
+            {
+              horario.map((h) => (
+                <div>
+                  <dt>{h.titulo}</dt>
+                  <dd>{h.texto}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="texto-suave">{t.horario.nota}</p>
+        </div>
+      </div>
+
+      <div class="consulta" data-contacto data-datos={datosCliente}>
+        <form class="formulario" novalidate aria-labelledby="consulta-titulo" data-formulario>
+          <h2 class="solo-lector" id="consulta-titulo">{tc.campos.enviar}</h2>
+          <div class="campo">
+            <label class="campo__etiqueta" for="c-nombre"><Fragment set:html={tc.campos.nombre + asterisco} /></label>
+            <input class="campo__control" id="c-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="c-nombre-error" />
+            <p class="campo__error" id="c-nombre-error" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="c-correo-campo"><Fragment set:html={tc.campos.correo + asterisco} /></label>
+            <input class="campo__control" id="c-correo-campo" name="correo" type="email" autocomplete="email" required aria-describedby="c-correo-campo-error" />
+            <p class="campo__error" id="c-correo-campo-error" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="c-asunto">{tc.campos.asunto}</label>
+            <select class="campo__control" id="c-asunto" name="asunto">
+              <option value=""></option>
+              {tc.campos.opciones.map((o) => <option>{o}</option>)}
+            </select>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="c-mensaje"><Fragment set:html={tc.campos.mensaje + asterisco} /></label>
+            <textarea class="campo__control" id="c-mensaje" name="mensaje" rows="6" required aria-describedby="c-mensaje-error"></textarea>
+            <p class="campo__error" id="c-mensaje-error" hidden></p>
+          </div>
+          <div class="casilla">
+            <input id="c-privacidad" name="privacidad" type="checkbox" required aria-describedby="c-privacidad-error" />
+            <label for="c-privacidad"><TextoRico texto={tc.campos.privacidad} /><span class="campo__obligatorio" aria-hidden="true"> *</span></label>
+            <p class="campo__error" id="c-privacidad-error" hidden></p>
+          </div>
+          <p class="campo__ayuda">{textosLegales[lang].notaFormulario}</p>
+          <div>
+            <Boton tipo="submit">{tc.campos.enviar}</Boton>
+          </div>
+        </form>
+
+        <div class="confirmacion" data-confirmacion hidden>
+          <p class="titular titular--h3 confirmacion__texto" tabindex="-1" data-confirmacion-texto></p>
+          <p class="aviso-demo">{tc.avisoDemo}</p>
+          <div><Boton variante="secundario" tipo="button" data-otra>{tc.otra}</Boton></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cabecera-pagina {
+    padding-block: clamp(var(--esp-7), 6vw, var(--esp-9)) clamp(var(--esp-6), 4vw, var(--esp-8));
+  }
+  .cabecera-pagina :global(.encabezado-bloque) {
+    margin-bottom: 0;
+  }
+  .contacto {
+    display: grid;
+    gap: var(--esp-8);
+  }
+  @media (min-width: 60em) {
+    .contacto {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--esp-9);
+      align-items: start;
+    }
+  }
+  .datos {
+    display: grid;
+    gap: var(--esp-6);
+  }
+  .dato {
+    display: grid;
+    gap: var(--esp-2);
+    padding-top: var(--esp-4);
+    border-top: 1px solid var(--color-linea);
+  }
+  .dato address {
+    font-style: normal;
+  }
+  .dato__enlace {
+    display: inline-block;
+    padding-block: 0.3rem;
+    overflow-wrap: anywhere;
+  }
+  .horario {
+    display: grid;
+    gap: var(--esp-3);
+  }
+  .horario dt {
+    font-weight: 500;
+  }
+  .horario dd {
+    margin: 0;
+    color: var(--color-texto-suave);
+  }
+  .consulta {
+    padding: clamp(var(--esp-5), 4vw, var(--esp-7));
+    background: var(--color-beige);
+  }
+  .consulta .campo__control {
+    background: var(--color-crema);
+  }
+  .confirmacion {
+    display: grid;
+    gap: var(--esp-5);
+  }
+  .confirmacion[hidden] {
+    display: none;
+  }
+  .confirmacion__texto:focus {
+    outline: none;
+  }
+</style>
+
+<script>
+  import { textoRico } from '@/lib/texto-rico'
+  import { correoValido, prepararValidacion, reiniciar, type Regla } from '@/scripts/formulario'
+  import type { TextosContacto } from '@/i18n/paginas/contacto'
+
+  let control: AbortController | undefined
+
+  function iniciar() {
+    control?.abort()
+    control = new AbortController()
+    const { signal } = control
+    const raiz = document.querySelector<HTMLElement>('[data-contacto]')
+    if (!raiz) return
+    const t = JSON.parse(raiz.dataset.datos!) as TextosContacto
+    const form = raiz.querySelector<HTMLFormElement>('[data-formulario]')!
+    const confirmacion = raiz.querySelector<HTMLElement>('[data-confirmacion]')!
+    const texto = raiz.querySelector<HTMLElement>('[data-confirmacion-texto]')!
+    const c = <T extends HTMLElement>(id: string) => form.querySelector<T>(`#${id}`)!
+    const nombre = c<HTMLInputElement>('c-nombre')
+    const correo = c<HTMLInputElement>('c-correo-campo')
+    const mensaje = c<HTMLTextAreaElement>('c-mensaje')
+    const privacidad = c<HTMLInputElement>('c-privacidad')
+
+    const reglas: Regla[] = [
+      { control: nombre, validar: () => (nombre.value.trim() ? null : t.errores.nombreVacio) },
+      {
+        control: correo,
+        validar: () => (!correo.value.trim() ? t.errores.correoVacio : correoValido(correo.value) ? null : t.errores.correoMal),
+      },
+      { control: mensaje, validar: () => (mensaje.value.trim() ? null : t.errores.mensajeVacio) },
+      { control: privacidad, validar: () => (privacidad.checked ? null : t.errores.privacidad) },
+    ]
+    const validarTodo = prepararValidacion(reglas, signal)
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault() // Demo: no se envía nada.
+      if (validarTodo()) return
+      // Con función: así un «$&» o «$'» en el nombre se muestra tal cual.
+      const limpio = nombre.value.trim().replace(/[*[\]]/g, '')
+      texto.innerHTML = textoRico(t.confirmacion.replace('{nombre}', () => limpio))
+      form.hidden = true
+      confirmacion.hidden = false
+      texto.focus()
+    }, { signal })
+
+    confirmacion.querySelector('[data-otra]')!.addEventListener('click', () => {
+      reiniciar(form, reglas)
+      confirmacion.hidden = true
+      form.hidden = false
+      nombre.focus()
+    }, { signal })
+  }
+
+  document.addEventListener('astro:page-load', iniciar)
+</script>

@@ -1,0 +1,175 @@
+---
+// Página Nosotros en los 3 idiomas (PRD 5 «Nosotros»; textos de CONTENIDO.md, sección 4):
+// la casa, la familia, cómo cocinamos, el jardín y el salón privado, con fotos de IA.
+import Layout from '@/layouts/Layout.astro'
+import Boton from '@/components/Boton.astro'
+import EncabezadoBloque from '@/components/EncabezadoBloque.astro'
+import Imagen from '@/components/Imagen.astro'
+import TextoRico from '@/components/TextoRico.astro'
+import { textos } from '@/i18n/ui'
+import { textosNosotros } from '@/i18n/paginas/nosotros'
+import { ruta, type Idioma } from '@/i18n/rutas'
+
+interface Props {
+  lang: Idioma
+}
+const { lang } = Astro.props
+const t = textos(lang)
+const tn = textosNosotros[lang]
+---
+
+<Layout lang={lang} pagina="nosotros">
+  <section class="cabecera-pagina fondo-beige">
+    <div class="contenedor">
+      <EncabezadoBloque rotulo={tn.rotulo} titular={tn.titular} entradilla={tn.entradilla} nivel="h1" />
+    </div>
+  </section>
+
+  <!-- La casa y la familia -->
+  <section class="seccion" aria-labelledby="casa-titular">
+    <div class="contenedor bloque-doble">
+      <Imagen src="nosotros/vestibulo.webp" alt={t.alt.nosotrosVestibulo} proporcion="4/5" carga="eager" revelar sizes="(min-width: 60em) 40vw, 100vw" class="bloque-doble__foto" />
+      <div class="bloque-doble__texto">
+        <div class="prosa" data-aparecer-grupo>
+          <h2 id="casa-titular">{tn.casa.titular}</h2>
+          <p>{tn.casa.texto}</p>
+        </div>
+        <div class="prosa familia" data-aparecer-grupo>
+          <h2>{tn.familia.titular}</h2>
+          <p>{tn.familia.texto}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo cocinamos -->
+  <section class="seccion fondo-beige" aria-labelledby="cocina-titular">
+    <div class="contenedor">
+      <div class="cocina__cabecera">
+        <TextoRico as="h2" class="titular titular--h2" id="cocina-titular" texto={tn.cocina.titular} data-aparecer />
+      </div>
+      <ol role="list" class="cocina__lista" data-aparecer-grupo>
+        {
+          tn.cocina.textos.map((texto) => (
+            <li class="cocina__punto">
+              <p>{texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="cocina__fotos">
+        <Imagen src="nosotros/mercado.webp" alt={t.alt.nosotrosMercado} proporcion="3/2" zoom sizes="(min-width: 60em) 58vw, 100vw" />
+        <Imagen src="carta/arroz-montana.webp" alt={t.alt.nosotrosArroz} proporcion="4/5" zoom sizes="(min-width: 60em) 36vw, 100vw" enfoque="50% 50%" />
+      </div>
+    </div>
+  </section>
+
+  <!-- El jardín -->
+  <section class="seccion" aria-labelledby="jardin-titular">
+    <div class="contenedor bloque-doble bloque-doble--invertido">
+      <Imagen src="home/jardin/jardin-mesas.webp" alt={t.alt.jardinGrande} proporcion="3/2" zoom sizes="(min-width: 60em) 50vw, 100vw" class="bloque-doble__foto" />
+      <div class="bloque-doble__texto prosa" data-aparecer-grupo>
+        <h2 id="jardin-titular">{tn.jardin.titular}</h2>
+        <p>{tn.jardin.texto}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- El salón privado -->
+  <section class="seccion fondo-oscuro salon" aria-labelledby="salon-titular">
+    <div class="contenedor bloque-doble">
+      <Imagen src="home/ambiente/salon-privado.webp" alt={t.alt.galeriaSalon} proporcion="3/2" zoom sizes="(min-width: 60em) 50vw, 100vw" class="bloque-doble__foto" />
+      <div class="bloque-doble__texto" data-aparecer-grupo>
+        <h2 id="salon-titular">{tn.salon.titular}</h2>
+        <p class="salon__texto">{tn.salon.texto}</p>
+        <div>
+          <Boton variante="secundario" href={ruta('contacto', lang)}>{tn.salon.boton}</Boton>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cabecera-pagina {
+    padding-block: clamp(var(--esp-7), 6vw, var(--esp-9)) clamp(var(--esp-6), 4vw, var(--esp-8));
+  }
+  .cabecera-pagina :global(.encabezado-bloque) {
+    margin-bottom: 0;
+  }
+
+  .bloque-doble {
+    display: grid;
+    gap: var(--esp-7);
+    align-items: center;
+  }
+  .bloque-doble__texto {
+    display: grid;
+    gap: var(--esp-4);
+    align-content: center;
+  }
+  .bloque-doble__texto h2 {
+    margin-bottom: var(--esp-2);
+  }
+  .familia {
+    margin-top: var(--esp-6);
+    padding-top: var(--esp-6);
+    border-top: 1px solid var(--color-linea);
+  }
+  .prosa p {
+    color: var(--color-texto-suave);
+  }
+  @media (min-width: 60em) {
+    .bloque-doble {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--esp-9);
+    }
+    .bloque-doble--invertido {
+      grid-template-columns: 6fr 5fr;
+    }
+    .bloque-doble--invertido :global(.bloque-doble__foto) {
+      order: 2;
+    }
+  }
+
+  /* Cómo cocinamos */
+  .cocina__cabecera {
+    margin-bottom: var(--esp-7);
+  }
+  .cocina__lista {
+    display: grid;
+    gap: var(--esp-6);
+    margin-bottom: var(--esp-8);
+  }
+  .cocina__punto {
+    display: grid;
+    gap: var(--esp-3);
+    padding-top: var(--esp-4);
+    border-top: 2px solid var(--color-teja);
+  }
+  .cocina__punto p {
+    color: var(--color-texto-suave);
+  }
+  .cocina__fotos {
+    display: grid;
+    gap: var(--esp-4);
+  }
+  @media (min-width: 60em) {
+    .cocina__lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--esp-7);
+    }
+    .cocina__fotos {
+      grid-template-columns: 8fr 5fr;
+      align-items: end;
+    }
+  }
+
+  /* Salón privado sobre fondo oscuro */
+  .salon h2 {
+    color: var(--color-blanco);
+  }
+  .salon__texto {
+    max-width: var(--ancho-texto);
+  }
+</style>

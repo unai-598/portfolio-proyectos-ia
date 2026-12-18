@@ -1,0 +1,989 @@
+[
+  {
+    "id": "croquetas-rustido",
+    "orden": 1,
+    "categoria": "entrantes",
+    "foto": "carta/croquetas-rustido.webp",
+    "nombre": {
+      "es": "Croquetas de rustido",
+      "ca": "Croquetes de rostit",
+      "en": "Roast-meat croquettes"
+    },
+    "descripcionCorta": {
+      "es": "6 croquetas cremosas con la carne del rustido de los domingos.",
+      "ca": "6 croquetes cremoses amb la carn del rostit dels diumenges.",
+      "en": "6 creamy croquettes made with our Sunday roast."
+    },
+    "descripcion": {
+      "es": "Las hacemos con la carne del rustido de pollo, cerdo y ternera que guisamos los domingos, con bechamel de leche entera y rebozado de pan rallado fino. Se fríen al momento.",
+      "ca": "Les fem amb la carn del rostit de pollastre, porc i vedella que guisem els diumenges, amb beixamel de llet sencera i arrebossat de pa ratllat fi. Es fregeixen al moment.",
+      "en": "Made with the chicken, pork and veal roast we cook on Sundays, a whole-milk béchamel and a fine breadcrumb coating. Fried to order."
+    },
+    "ingredientes": {
+      "es": "Pollo, cerdo, ternera, leche, harina, huevo, pan rallado",
+      "ca": "Pollastre, porc, vedella, llet, farina, ou, pa ratllat",
+      "en": "Chicken, pork, veal, milk, flour, egg, breadcrumbs"
+    },
+    "alergenos": {
+      "es": "Gluten, huevo, lácteos",
+      "ca": "Gluten, ou, làctics",
+      "en": "Gluten, egg, milk"
+    },
+    "precio": 14,
+    "sinAlergenos": false
+  },
+  {
+    "id": "alcachofas-brasa",
+    "orden": 2,
+    "categoria": "entrantes",
+    "foto": "carta/alcachofas-brasa.webp",
+    "nombre": {
+      "es": "Alcachofas a la brasa",
+      "ca": "Carxofes a la brasa",
+      "en": "Ember-roasted artichokes"
+    },
+    "descripcionCorta": {
+      "es": "Alcachofas del Prat asadas enteras sobre encina, con romesco.",
+      "ca": "Carxofes del Prat rostides senceres sobre alzina, amb romesco.",
+      "en": "Whole Prat artichokes roasted over holm oak, with romesco."
+    },
+    "descripcion": {
+      "es": "Asamos las alcachofas enteras directamente sobre las brasas hasta que la hoja de fuera se tuesta. Se sirven abiertas, con sal en escamas, aceite de arbequina y nuestro romesco de avellana.",
+      "ca": "Rostim les carxofes senceres directament sobre les brases fins que la fulla de fora es torra. Se serveixen obertes, amb sal en escates, oli d'arbequina i el nostre romesco d'avellana.",
+      "en": "We roast the artichokes whole, straight on the embers, until the outer leaves char. Served opened, with flaky salt, arbequina olive oil and our hazelnut romesco."
+    },
+    "ingredientes": {
+      "es": "Alcachofa del Prat, aceite de oliva, ñora, avellana, almendra, ajo, pan tostado",
+      "ca": "Carxofa del Prat, oli d'oliva, nyora, avellana, ametlla, all, pa torrat",
+      "en": "Prat artichoke, olive oil, ñora pepper, hazelnut, almond, garlic, toasted bread"
+    },
+    "alergenos": {
+      "es": "Gluten, frutos de cáscara",
+      "ca": "Gluten, fruits de closca",
+      "en": "Gluten, tree nuts"
+    },
+    "precio": 16,
+    "sinAlergenos": false
+  },
+  {
+    "id": "coca-recapte",
+    "orden": 3,
+    "categoria": "entrantes",
+    "foto": "carta/coca-recapte.webp",
+    "nombre": {
+      "es": "Coca de recapte",
+      "ca": "Coca de recapte",
+      "en": "Coca de recapte flatbread"
+    },
+    "descripcionCorta": {
+      "es": "Coca fina con escalivada, anchoas de L'Escala y butifarra negra.",
+      "ca": "Coca fina amb escalivada, anxoves de l'Escala i botifarra negra.",
+      "en": "Thin flatbread with roasted vegetables, L'Escala anchovies and black sausage."
+    },
+    "descripcion": {
+      "es": "Masa de coca estirada a mano y cocida en el horno de leña, cubierta con pimiento, berenjena y cebolla escalivados sobre la brasa. Encima, anchoas de L'Escala y butifarra negra.",
+      "ca": "Massa de coca estirada a mà i cuita al forn de llenya, coberta amb pebrot, albergínia i ceba escalivats a la brasa. A sobre, anxoves de l'Escala i botifarra negra.",
+      "en": "Hand-stretched dough baked in the wood oven, topped with pepper, aubergine and onion roasted over the embers, then L'Escala anchovies and black sausage."
+    },
+    "ingredientes": {
+      "es": "Harina, pimiento rojo, berenjena, cebolla, anchoa, butifarra negra, aceite de oliva",
+      "ca": "Farina, pebrot vermell, albergínia, ceba, anxova, botifarra negra, oli d'oliva",
+      "en": "Flour, red pepper, aubergine, onion, anchovy, black sausage, olive oil"
+    },
+    "alergenos": {
+      "es": "Gluten, pescado",
+      "ca": "Gluten, peix",
+      "en": "Gluten, fish"
+    },
+    "precio": 15,
+    "sinAlergenos": false
+  },
+  {
+    "id": "canelones-montserrat",
+    "orden": 4,
+    "categoria": "entrantes",
+    "foto": "carta/canelones-montserrat.webp",
+    "nombre": {
+      "es": "Canelones de la abuela Montserrat",
+      "ca": "Canelons de l'àvia Montserrat",
+      "en": "Grandmother Montserrat's cannelloni"
+    },
+    "descripcionCorta": {
+      "es": "La receta de 1968: 3 canelones de carne con bechamel gratinada.",
+      "ca": "La recepta del 1968: 3 canelons de carn amb beixamel gratinada.",
+      "en": "The 1968 recipe: 3 meat cannelloni with gratinated béchamel."
+    },
+    "descripcion": {
+      "es": "Es el primer plato que se sirvió en Can Olvenda y no ha cambiado. Relleno de carne guisada a fuego lento durante 6 horas, bechamel con nuez moscada y queso gratinado.",
+      "ca": "És el primer plat que es va servir a Can Olvenda i no ha canviat. Farciment de carn guisada a foc lent durant 6 hores, beixamel amb nou moscada i formatge gratinat.",
+      "en": "The first dish ever served at Can Olvenda, unchanged since. Meat filling slow-cooked for 6 hours, béchamel with nutmeg and gratinated cheese."
+    },
+    "ingredientes": {
+      "es": "Pasta fresca de trigo y huevo, ternera, cerdo, pollo, foie gras de pato, apio, vino rancio, leche, queso parmesano, nuez moscada",
+      "ca": "Pasta fresca de blat i ou, vedella, porc, pollastre, foie gras d'ànec, api, vi ranci, llet, formatge parmesà, nou moscada",
+      "en": "Fresh wheat and egg pasta, veal, pork, chicken, duck foie gras, celery, rancio wine, milk, Parmesan cheese, nutmeg"
+    },
+    "alergenos": {
+      "es": "Gluten, huevo, lácteos, apio, sulfitos",
+      "ca": "Gluten, ou, làctics, api, sulfits",
+      "en": "Gluten, egg, milk, celery, sulphites"
+    },
+    "precio": 19,
+    "sinAlergenos": false
+  },
+  {
+    "id": "ensalada-tomate",
+    "orden": 5,
+    "categoria": "entrantes",
+    "foto": "carta/ensalada-tomate.webp",
+    "nombre": {
+      "es": "Ensalada de tomate de temporada",
+      "ca": "Amanida de tomàquet de temporada",
+      "en": "Seasonal tomato salad"
+    },
+    "descripcionCorta": {
+      "es": "Tomates del Maresme con cebolla tierna, olivas arbequinas y ventresca.",
+      "ca": "Tomàquets del Maresme amb ceba tendra, olives arbequines i ventresca.",
+      "en": "Maresme tomatoes with spring onion, arbequina olives and tuna belly."
+    },
+    "descripcion": {
+      "es": "Usamos 3 variedades de tomate del Maresme según lo que haya en el mercado. Se aliñan al momento con aceite de arbequina y sal, con cebolla tierna, olivas y ventresca de bonito en aceite.",
+      "ca": "Fem servir 3 varietats de tomàquet del Maresme segons el que hi hagi al mercat. S'amaneixen al moment amb oli d'arbequina i sal, amb ceba tendra, olives i ventresca de bonítol en oli.",
+      "en": "We use 3 varieties of Maresme tomato, depending on the market. Dressed to order with arbequina oil and salt, with spring onion, olives and bonito tuna belly in oil."
+    },
+    "ingredientes": {
+      "es": "Tomate, cebolla tierna, oliva arbequina, ventresca de bonito, aceite de oliva",
+      "ca": "Tomàquet, ceba tendra, oliva arbequina, ventresca de bonítol, oli d'oliva",
+      "en": "Tomato, spring onion, arbequina olive, bonito tuna belly, olive oil"
+    },
+    "alergenos": {
+      "es": "Pescado",
+      "ca": "Peix",
+      "en": "Fish"
+    },
+    "precio": 14,
+    "sinAlergenos": false
+  },
+  {
+    "id": "arroz-montana",
+    "orden": 6,
+    "categoria": "arroces",
+    "foto": "carta/arroz-montana.webp",
+    "nombre": {
+      "es": "Arroz de montaña",
+      "ca": "Arròs de muntanya",
+      "en": "Mountain rice"
+    },
+    "descripcionCorta": {
+      "es": "Arroz seco con costilla de cerdo, conejo, setas y alcachofa.",
+      "ca": "Arròs sec amb costella de porc, conill, bolets i carxofa.",
+      "en": "Dry rice with pork rib, rabbit, wild mushrooms and artichoke."
+    },
+    "descripcion": {
+      "es": "El arroz de los domingos de Montserrat. Lo hacemos en paella de hierro con caldo de carne y un sofrito de 2 horas, con costilla, conejo, setas de temporada y alcachofa.",
+      "ca": "L'arròs dels diumenges de la Montserrat. El fem en paella de ferro amb brou de carn i un sofregit de 2 hores, amb costella, conill, bolets de temporada i carxofa.",
+      "en": "Montserrat's Sunday rice. Cooked in an iron paella with meat stock and a 2-hour sofrito, with pork rib, rabbit, seasonal mushrooms and artichoke."
+    },
+    "ingredientes": {
+      "es": "Arroz bomba, costilla de cerdo, conejo, setas, alcachofa, tomate, cebolla, ajo",
+      "ca": "Arròs bomba, costella de porc, conill, bolets, carxofa, tomàquet, ceba, all",
+      "en": "Bomba rice, pork rib, rabbit, wild mushrooms, artichoke, tomato, onion, garlic"
+    },
+    "alergenos": {
+      "es": "Apio",
+      "ca": "Api",
+      "en": "Celery"
+    },
+    "precio": 28,
+    "sinAlergenos": false
+  },
+  {
+    "id": "arroz-negro",
+    "orden": 7,
+    "categoria": "arroces",
+    "foto": "carta/arroz-negro.webp",
+    "nombre": {
+      "es": "Arroz negro de sepia",
+      "ca": "Arròs negre de sípia",
+      "en": "Black rice with cuttlefish"
+    },
+    "descripcionCorta": {
+      "es": "Con su tinta, sepia de la lonja y alioli suave.",
+      "ca": "Amb la seva tinta, sípia de la llotja i allioli suau.",
+      "en": "With its ink, cuttlefish from the fish market and a mild aioli."
+    },
+    "descripcion": {
+      "es": "Sepia troceada y marcada a la brasa, caldo de pescado de roca y la tinta de la propia sepia. Se acompaña de un alioli suave hecho en la casa.",
+      "ca": "Sípia trossejada i marcada a la brasa, brou de peix de roca i la tinta de la mateixa sípia. S'acompanya d'un allioli suau fet a casa.",
+      "en": "Cuttlefish cut into pieces and seared on the grill, rockfish stock and the cuttlefish's own ink. Served with a mild house-made aioli."
+    },
+    "ingredientes": {
+      "es": "Arroz bomba, sepia, tinta de sepia, pescado de roca, cangrejo, ajo, aceite de oliva, huevo",
+      "ca": "Arròs bomba, sípia, tinta de sípia, peix de roca, cranc, all, oli d'oliva, ou",
+      "en": "Bomba rice, cuttlefish, cuttlefish ink, rockfish, crab, garlic, olive oil, egg"
+    },
+    "alergenos": {
+      "es": "Moluscos, pescado, huevo, crustáceos, apio",
+      "ca": "Mol·luscs, peix, ou, crustacis, api",
+      "en": "Molluscs, fish, egg, crustaceans, celery"
+    },
+    "precio": 27,
+    "sinAlergenos": false
+  },
+  {
+    "id": "arroz-pato-setas",
+    "orden": 8,
+    "categoria": "arroces",
+    "foto": "carta/arroz-pato-setas.webp",
+    "nombre": {
+      "es": "Arroz de pato y setas",
+      "ca": "Arròs d'ànec i bolets",
+      "en": "Duck and mushroom rice"
+    },
+    "descripcionCorta": {
+      "es": "Arroz meloso con magret de pato a la brasa y rovellones.",
+      "ca": "Arròs melós amb magret d'ànec a la brasa i rovellons.",
+      "en": "Creamy rice with grilled duck breast and saffron milk caps."
+    },
+    "descripcion": {
+      "es": "Arroz meloso hecho con caldo de pato asado y rovellones salteados. Encima, magret de pato marcado a la brasa y cortado en láminas.",
+      "ca": "Arròs melós fet amb brou d'ànec rostit i rovellons saltejats. A sobre, magret d'ànec marcat a la brasa i tallat a làmines.",
+      "en": "Creamy rice made with roast duck stock and sautéed saffron milk caps, topped with grilled duck breast in slices."
+    },
+    "ingredientes": {
+      "es": "Arroz bomba, pato, rovellones, cebolla, vino rancio, tomillo",
+      "ca": "Arròs bomba, ànec, rovellons, ceba, vi ranci, farigola",
+      "en": "Bomba rice, duck, saffron milk caps, onion, rancio wine, thyme"
+    },
+    "alergenos": {
+      "es": "Apio, sulfitos",
+      "ca": "Api, sulfits",
+      "en": "Celery, sulphites"
+    },
+    "precio": 29,
+    "sinAlergenos": false
+  },
+  {
+    "id": "arroz-bogavante",
+    "orden": 9,
+    "categoria": "arroces",
+    "foto": "carta/arroz-bogavante.webp",
+    "nombre": {
+      "es": "Arroz de bogavante",
+      "ca": "Arròs de llamàntol",
+      "en": "Lobster rice"
+    },
+    "descripcionCorta": {
+      "es": "Arroz caldoso con medio bogavante por persona.",
+      "ca": "Arròs caldós amb mig llamàntol per persona.",
+      "en": "Brothy rice with half a lobster per person."
+    },
+    "descripcion": {
+      "es": "Arroz caldoso con un fumet de las cabezas del bogavante y ñora. Medio bogavante por persona, abierto y marcado en la brasa antes de entrar en el arroz.",
+      "ca": "Arròs caldós amb un fumet dels caps del llamàntol i nyora. Mig llamàntol per persona, obert i marcat a la brasa abans d'entrar a l'arròs.",
+      "en": "Brothy rice made with a stock from the lobster heads and ñora pepper. Half a lobster per person, split and seared on the grill before going into the rice."
+    },
+    "ingredientes": {
+      "es": "Arroz bomba, bogavante, pescado de roca, ñora, tomate, ajo, brandy",
+      "ca": "Arròs bomba, llamàntol, peix de roca, nyora, tomàquet, all, brandi",
+      "en": "Bomba rice, lobster, rockfish, ñora pepper, tomato, garlic, brandy"
+    },
+    "alergenos": {
+      "es": "Crustáceos, pescado, apio, sulfitos",
+      "ca": "Crustacis, peix, api, sulfits",
+      "en": "Crustaceans, fish, celery, sulphites"
+    },
+    "precio": 38,
+    "sinAlergenos": false
+  },
+  {
+    "id": "rodaballo-brasa",
+    "orden": 10,
+    "categoria": "pescados",
+    "foto": "carta/rodaballo-brasa.webp",
+    "nombre": {
+      "es": "Rodaballo a la brasa",
+      "ca": "Rèmol a la brasa",
+      "en": "Grilled turbot"
+    },
+    "descripcionCorta": {
+      "es": "Rodaballo salvaje con refrito de ajo y guindilla.",
+      "ca": "Rèmol salvatge amb sofregit d'all i bitxo.",
+      "en": "Wild turbot with a garlic and chilli dressing."
+    },
+    "descripcion": {
+      "es": "Rodaballo salvaje de unos 2 kg asado en parrilla de pescado sobre la encina. Se sirve en ración, terminado en la mesa con un refrito de ajo, guindilla y vinagre de Jerez.",
+      "ca": "Rèmol salvatge d'uns 2 kg rostit en graella de peix sobre l'alzina. Se serveix en ració, acabat a taula amb un sofregit d'all, bitxo i vinagre de Xerès.",
+      "en": "Wild turbot of around 2 kg grilled in a fish cage over holm oak. Served in portions and finished at the table with a garlic, chilli and sherry vinegar dressing."
+    },
+    "ingredientes": {
+      "es": "Rodaballo, ajo, guindilla, aceite de oliva, vinagre de Jerez",
+      "ca": "Rèmol, all, bitxo, oli d'oliva, vinagre de Xerès",
+      "en": "Turbot, garlic, chilli, olive oil, sherry vinegar"
+    },
+    "alergenos": {
+      "es": "Pescado, sulfitos",
+      "ca": "Peix, sulfits",
+      "en": "Fish, sulphites"
+    },
+    "precio": 34,
+    "sinAlergenos": false
+  },
+  {
+    "id": "bacalao-samfaina",
+    "orden": 11,
+    "categoria": "pescados",
+    "foto": "carta/bacalao-samfaina.webp",
+    "nombre": {
+      "es": "Bacalao con samfaina",
+      "ca": "Bacallà amb samfaina",
+      "en": "Salt cod with samfaina"
+    },
+    "descripcionCorta": {
+      "es": "Lomo de bacalao confitado sobre samfaina de verduras asadas.",
+      "ca": "Llom de bacallà confitat sobre samfaina de verdures rostides.",
+      "en": "Confit salt cod loin on a samfaina of roasted vegetables."
+    },
+    "descripcion": {
+      "es": "Lomo de bacalao desalado en casa durante 48 horas y confitado en aceite a baja temperatura. Lo servimos sobre una samfaina de pimiento, berenjena, calabacín y tomate asados en la brasa.",
+      "ca": "Llom de bacallà dessalat a casa durant 48 hores i confitat en oli a baixa temperatura. El servim sobre una samfaina de pebrot, albergínia, carbassó i tomàquet rostits a la brasa.",
+      "en": "Salt cod loin desalted in-house for 48 hours and confited in oil at low temperature. Served on a samfaina of pepper, aubergine, courgette and tomato roasted over the embers."
+    },
+    "ingredientes": {
+      "es": "Bacalao, pimiento, berenjena, calabacín, tomate, cebolla, aceite de oliva",
+      "ca": "Bacallà, pebrot, albergínia, carbassó, tomàquet, ceba, oli d'oliva",
+      "en": "Salt cod, pepper, aubergine, courgette, tomato, onion, olive oil"
+    },
+    "alergenos": {
+      "es": "Pescado",
+      "ca": "Peix",
+      "en": "Fish"
+    },
+    "precio": 28,
+    "sinAlergenos": false
+  },
+  {
+    "id": "calamar-brasa",
+    "orden": 12,
+    "categoria": "pescados",
+    "foto": "carta/calamar-brasa.webp",
+    "nombre": {
+      "es": "Calamar de potera a la brasa",
+      "ca": "Calamar de potera a la brasa",
+      "en": "Line-caught grilled squid"
+    },
+    "descripcionCorta": {
+      "es": "Calamar pescado con potera, con cebolla confitada y su tinta.",
+      "ca": "Calamar pescat amb potera, amb ceba confitada i la seva tinta.",
+      "en": "Line-caught squid with confit onion and its ink."
+    },
+    "descripcion": {
+      "es": "Calamar de potera de la lonja de Arenys, marcado entero en la brasa muy fuerte durante 2 minutos. Lo acompañamos de cebolla confitada y una salsa de su propia tinta.",
+      "ca": "Calamar de potera de la llotja d'Arenys, marcat sencer a la brasa molt forta durant 2 minuts. L'acompanyem de ceba confitada i una salsa de la seva pròpia tinta.",
+      "en": "Line-caught squid from the Arenys fish market, seared whole over very hot embers for 2 minutes. Served with confit onion and a sauce made from its own ink."
+    },
+    "ingredientes": {
+      "es": "Calamar, cebolla, tinta de calamar, aceite de oliva, perejil",
+      "ca": "Calamar, ceba, tinta de calamar, oli d'oliva, julivert",
+      "en": "Squid, onion, squid ink, olive oil, parsley"
+    },
+    "alergenos": {
+      "es": "Moluscos",
+      "ca": "Mol·luscs",
+      "en": "Molluscs"
+    },
+    "precio": 26,
+    "sinAlergenos": false
+  },
+  {
+    "id": "suquet-rape",
+    "orden": 13,
+    "categoria": "pescados",
+    "foto": "carta/suquet-rape.webp",
+    "nombre": {
+      "es": "Suquet de rape",
+      "ca": "Suquet de rap",
+      "en": "Monkfish suquet"
+    },
+    "descripcionCorta": {
+      "es": "Guiso marinero de rape, patata y picada de almendra.",
+      "ca": "Guisat mariner de rap, patata i picada d'ametlla.",
+      "en": "Fishermen's stew of monkfish, potato and almond picada."
+    },
+    "descripcion": {
+      "es": "El guiso de los pescadores de la Costa Brava: rape, gambas y patata en un caldo de pescado de roca, espesado con una picada de almendra, ajo y pan frito.",
+      "ca": "El guisat dels pescadors de la Costa Brava: rap, gambes i patata en un brou de peix de roca, espessit amb una picada d'ametlla, all i pa fregit.",
+      "en": "The fishermen's stew of the Costa Brava: monkfish, prawns and potato in a rockfish stock, thickened with a picada of almond, garlic and fried bread."
+    },
+    "ingredientes": {
+      "es": "Rape, gamba, patata, almendra, ajo, pan, tomate, pescado de roca",
+      "ca": "Rap, gamba, patata, ametlla, all, pa, tomàquet, peix de roca",
+      "en": "Monkfish, prawn, potato, almond, garlic, bread, tomato, rockfish"
+    },
+    "alergenos": {
+      "es": "Pescado, crustáceos, frutos de cáscara, gluten",
+      "ca": "Peix, crustacis, fruits de closca, gluten",
+      "en": "Fish, crustaceans, tree nuts, gluten"
+    },
+    "precio": 32,
+    "sinAlergenos": false
+  },
+  {
+    "id": "chuleton-vaca",
+    "orden": 14,
+    "categoria": "carnes",
+    "foto": "carta/chuleton-vaca.webp",
+    "nombre": {
+      "es": "Chuletón de vaca vieja",
+      "ca": "Txuletó de vaca vella",
+      "en": "Aged beef rib steak"
+    },
+    "descripcionCorta": {
+      "es": "1 kg de vaca gallega madurada 45 días, para 2 personas.",
+      "ca": "1 kg de vaca gallega madurada 45 dies, per a 2 persones.",
+      "en": "1 kg of Galician beef aged for 45 days, for 2 people."
+    },
+    "descripcion": {
+      "es": "Chuletón de vaca gallega de más de 8 años, madurado 45 días en nuestra cámara. Se asa sobre encina, se corta en la mesa y se sirve con pimientos del piquillo y patatas fritas en aceite de oliva.",
+      "ca": "Txuletó de vaca gallega de més de 8 anys, madurat 45 dies a la nostra cambra. Es rosteix sobre alzina, es talla a taula i se serveix amb pebrots del piquillo i patates fregides amb oli d'oliva.",
+      "en": "Rib steak from Galician cattle over 8 years old, aged 45 days in our own chamber. Grilled over holm oak, carved at the table and served with piquillo peppers and chips fried in olive oil."
+    },
+    "ingredientes": {
+      "es": "Vaca gallega, pimiento del piquillo, patata, aceite de oliva, sal en escamas",
+      "ca": "Vaca gallega, pebrot del piquillo, patata, oli d'oliva, sal en escates",
+      "en": "Galician beef, piquillo pepper, potato, olive oil, flaky salt"
+    },
+    "alergenos": {
+      "es": "Ninguno",
+      "ca": "Cap",
+      "en": "None"
+    },
+    "precio": 62,
+    "sinAlergenos": true
+  },
+  {
+    "id": "paletilla-cordero",
+    "orden": 15,
+    "categoria": "carnes",
+    "foto": "carta/paletilla-cordero.webp",
+    "nombre": {
+      "es": "Paletilla de cordero",
+      "ca": "Espatlla de xai",
+      "en": "Lamb shoulder"
+    },
+    "descripcionCorta": {
+      "es": "Cordero del Ripollès asado 5 horas y terminado en la brasa.",
+      "ca": "Xai del Ripollès rostit 5 hores i acabat a la brasa.",
+      "en": "Ripollès lamb roasted for 5 hours and finished on the grill."
+    },
+    "descripcion": {
+      "es": "Paletilla de cordero del Ripollès asada 5 horas en el horno con romero y ajo, y terminada sobre la brasa para tostar la piel. Se sirve con su jugo y patatas panaderas.",
+      "ca": "Espatlla de xai del Ripollès rostida 5 hores al forn amb romaní i all, i acabada sobre la brasa per torrar-ne la pell. Se serveix amb el seu suc i patates a la fornera.",
+      "en": "Ripollès lamb shoulder roasted for 5 hours with rosemary and garlic, then finished over the embers to crisp the skin. Served with its juices and baker's potatoes."
+    },
+    "ingredientes": {
+      "es": "Cordero, romero, ajo, patata, cebolla, vino blanco",
+      "ca": "Xai, romaní, all, patata, ceba, vi blanc",
+      "en": "Lamb, rosemary, garlic, potato, onion, white wine"
+    },
+    "alergenos": {
+      "es": "Sulfitos",
+      "ca": "Sulfits",
+      "en": "Sulphites"
+    },
+    "precio": 32,
+    "sinAlergenos": false
+  },
+  {
+    "id": "pollo-payes",
+    "orden": 16,
+    "categoria": "carnes",
+    "foto": "carta/pollo-payes.webp",
+    "nombre": {
+      "es": "Pollo de payés con ciruelas",
+      "ca": "Pollastre de pagès amb prunes",
+      "en": "Free-range chicken with prunes"
+    },
+    "descripcionCorta": {
+      "es": "Guisado a la catalana con ciruelas, piñones y vino rancio.",
+      "ca": "Guisat a la catalana amb prunes, pinyons i vi ranci.",
+      "en": "Catalan-style stew with prunes, pine nuts and rancio wine."
+    },
+    "descripcion": {
+      "es": "Pollo de payés del Prat guisado lentamente con cebolla, ciruelas pasas, piñones y un chorro de vino rancio. Era el plato de los miércoles de Lluís Olvenda.",
+      "ca": "Pollastre de pagès del Prat guisat lentament amb ceba, prunes seques, pinyons i un raig de vi ranci. Era el plat dels dimecres d'en Lluís Olvenda.",
+      "en": "Free-range Prat chicken slowly stewed with onion, prunes, pine nuts and a splash of rancio wine. It was Lluís Olvenda's Wednesday dish."
+    },
+    "ingredientes": {
+      "es": "Pollo de payés, ciruela pasa, piñón, cebolla, vino rancio, canela",
+      "ca": "Pollastre de pagès, pruna seca, pinyó, ceba, vi ranci, canyella",
+      "en": "Free-range chicken, prune, pine nut, onion, rancio wine, cinnamon"
+    },
+    "alergenos": {
+      "es": "Frutos de cáscara, sulfitos",
+      "ca": "Fruits de closca, sulfits",
+      "en": "Tree nuts, sulphites"
+    },
+    "precio": 24,
+    "sinAlergenos": false
+  },
+  {
+    "id": "presa-iberica",
+    "orden": 17,
+    "categoria": "carnes",
+    "foto": "carta/presa-iberica.webp",
+    "nombre": {
+      "es": "Presa ibérica a la brasa",
+      "ca": "Presa ibèrica a la brasa",
+      "en": "Grilled Iberian pork presa"
+    },
+    "descripcionCorta": {
+      "es": "Presa de cerdo ibérico con escalivada y salsa de mostaza antigua.",
+      "ca": "Presa de porc ibèric amb escalivada i salsa de mostassa antiga.",
+      "en": "Iberian pork presa with roasted vegetables and wholegrain mustard sauce."
+    },
+    "descripcion": {
+      "es": "Presa de cerdo ibérico de bellota asada al punto sobre encina. Se sirve con escalivada y una salsa de mostaza antigua y miel.",
+      "ca": "Presa de porc ibèric de gla rostida al punt sobre alzina. Se serveix amb escalivada i una salsa de mostassa antiga i mel.",
+      "en": "Acorn-fed Iberian pork presa grilled medium over holm oak. Served with roasted vegetables and a wholegrain mustard and honey sauce."
+    },
+    "ingredientes": {
+      "es": "Cerdo ibérico, pimiento, berenjena, cebolla, mostaza, miel",
+      "ca": "Porc ibèric, pebrot, albergínia, ceba, mostassa, mel",
+      "en": "Iberian pork, pepper, aubergine, onion, mustard, honey"
+    },
+    "alergenos": {
+      "es": "Mostaza",
+      "ca": "Mostassa",
+      "en": "Mustard"
+    },
+    "precio": 27,
+    "sinAlergenos": false
+  },
+  {
+    "id": "crema-catalana",
+    "orden": 18,
+    "categoria": "postres",
+    "foto": "carta/crema-catalana.webp",
+    "nombre": {
+      "es": "Crema catalana",
+      "ca": "Crema catalana",
+      "en": "Crema catalana"
+    },
+    "descripcionCorta": {
+      "es": "Con piel de limón y canela, quemada al momento.",
+      "ca": "Amb pell de llimona i canyella, cremada al moment.",
+      "en": "With lemon peel and cinnamon, caramelised to order."
+    },
+    "descripcion": {
+      "es": "La receta de Montserrat: leche infusionada con piel de limón del jardín y canela en rama. El azúcar se quema con el hierro justo antes de servirla.",
+      "ca": "La recepta de la Montserrat: llet infusionada amb pell de llimona del jardí i canyella en branca. El sucre es crema amb el ferro just abans de servir-la.",
+      "en": "Montserrat's recipe: milk infused with lemon peel from our garden and cinnamon stick. The sugar is caramelised with a hot iron just before serving."
+    },
+    "ingredientes": {
+      "es": "Leche, yema de huevo, azúcar, maicena, limón, canela",
+      "ca": "Llet, rovell d'ou, sucre, midó de blat de moro, llimona, canyella",
+      "en": "Milk, egg yolk, sugar, cornflour, lemon, cinnamon"
+    },
+    "alergenos": {
+      "es": "Huevo, lácteos",
+      "ca": "Ou, làctics",
+      "en": "Egg, milk"
+    },
+    "precio": 8,
+    "sinAlergenos": false
+  },
+  {
+    "id": "tarta-queso",
+    "orden": 19,
+    "categoria": "postres",
+    "foto": "carta/tarta-queso.webp",
+    "nombre": {
+      "es": "Tarta de queso a la brasa",
+      "ca": "Pastís de formatge a la brasa",
+      "en": "Ember-baked cheesecake"
+    },
+    "descripcionCorta": {
+      "es": "Cremosa por dentro y tostada al fuego de encina.",
+      "ca": "Cremós per dins i torrat al foc d'alzina.",
+      "en": "Creamy inside and toasted over holm-oak fire."
+    },
+    "descripcion": {
+      "es": "La receta de Júlia Orvellet: queso fresco de vaca y queso de cabra del Pallars, cocida en molde de hierro junto a la brasa. Queda tostada por fuera y cremosa en el centro.",
+      "ca": "La recepta de la Júlia Orvellet: formatge fresc de vaca i formatge de cabra del Pallars, cuit en motlle de ferro al costat de la brasa. Queda torrat per fora i cremós al centre.",
+      "en": "Júlia Orvellet's recipe: fresh cow's cheese and goat's cheese from el Pallars, baked in an iron mould beside the embers. Toasted outside, creamy in the centre."
+    },
+    "ingredientes": {
+      "es": "Queso de vaca, queso de cabra, nata, huevo, azúcar, harina",
+      "ca": "Formatge de vaca, formatge de cabra, nata, ou, sucre, farina",
+      "en": "Cow's cheese, goat's cheese, cream, egg, sugar, flour"
+    },
+    "alergenos": {
+      "es": "Lácteos, huevo, gluten",
+      "ca": "Làctics, ou, gluten",
+      "en": "Milk, egg, gluten"
+    },
+    "precio": 10,
+    "sinAlergenos": false
+  },
+  {
+    "id": "peras-vino",
+    "orden": 20,
+    "categoria": "postres",
+    "foto": "carta/peras-vino.webp",
+    "nombre": {
+      "es": "Peras al vino",
+      "ca": "Peres al vi",
+      "en": "Pears poached in wine"
+    },
+    "descripcionCorta": {
+      "es": "Peras de Lleida cocidas en vino tinto con especias y helado de vainilla.",
+      "ca": "Peres de Lleida cuites en vi negre amb espècies i gelat de vainilla.",
+      "en": "Lleida pears poached in spiced red wine, with vanilla ice cream."
+    },
+    "descripcion": {
+      "es": "Peras conferencia de Lleida cocidas 3 horas en vino tinto del Priorat con canela, clavo y piel de naranja. Se sirven templadas con helado de vainilla hecho en la casa.",
+      "ca": "Peres conference de Lleida cuites 3 hores en vi negre del Priorat amb canyella, clau i pell de taronja. Se serveixen tèbies amb gelat de vainilla fet a casa.",
+      "en": "Conference pears from Lleida poached for 3 hours in Priorat red wine with cinnamon, clove and orange peel. Served warm with house-made vanilla ice cream."
+    },
+    "ingredientes": {
+      "es": "Pera, vino tinto, azúcar, canela, clavo, naranja, leche, nata, vainilla, huevo",
+      "ca": "Pera, vi negre, sucre, canyella, clau, taronja, llet, nata, vainilla, ou",
+      "en": "Pear, red wine, sugar, cinnamon, clove, orange, milk, cream, vanilla, egg"
+    },
+    "alergenos": {
+      "es": "Sulfitos, lácteos, huevo",
+      "ca": "Sulfits, làctics, ou",
+      "en": "Sulphites, milk, egg"
+    },
+    "precio": 9,
+    "sinAlergenos": false
+  },
+  {
+    "id": "mel-mato",
+    "orden": 21,
+    "categoria": "postres",
+    "foto": "carta/mel-mato.webp",
+    "nombre": {
+      "es": "Mel i mató con nueces",
+      "ca": "Mel i mató amb nous",
+      "en": "Mató cheese with honey and walnuts"
+    },
+    "descripcionCorta": {
+      "es": "Requesón fresco con miel de romero y nueces tostadas.",
+      "ca": "Mató fresc amb mel de romaní i nous torrades.",
+      "en": "Fresh curd cheese with rosemary honey and toasted walnuts."
+    },
+    "descripcion": {
+      "es": "Mató de cabra hecho cada mañana por un pequeño productor del Montseny, con miel de romero y nueces tostadas en la brasa.",
+      "ca": "Mató de cabra fet cada matí per un petit productor del Montseny, amb mel de romaní i nous torrades a la brasa.",
+      "en": "Goat's mató made every morning by a small Montseny producer, with rosemary honey and walnuts toasted on the grill."
+    },
+    "ingredientes": {
+      "es": "Mató de cabra, miel de romero, nueces",
+      "ca": "Mató de cabra, mel de romaní, nous",
+      "en": "Goat's mató cheese, rosemary honey, walnuts"
+    },
+    "alergenos": {
+      "es": "Lácteos, frutos de cáscara",
+      "ca": "Làctics, fruits de closca",
+      "en": "Milk, tree nuts"
+    },
+    "precio": 9,
+    "sinAlergenos": false
+  },
+  {
+    "id": "menu-mercado",
+    "orden": 22,
+    "categoria": "menus",
+    "foto": "carta/menu-mercado.webp",
+    "nombre": {
+      "es": "Menú de mercado",
+      "ca": "Menú de mercat",
+      "en": "Market menu"
+    },
+    "descripcionCorta": {
+      "es": "5 pases con lo mejor del mercado de la semana.",
+      "ca": "5 passos amb el millor del mercat de la setmana.",
+      "en": "5 courses with the best of this week's market."
+    },
+    "descripcion": {
+      "es": "Aina decide los pases cada miércoles según lo que encuentra en el mercado de Sarrià. Se sirve de miércoles a sábado, a mediodía y por la noche.",
+      "ca": "L'Aina decideix els passos cada dimecres segons el que troba al mercat de Sarrià. Se serveix de dimecres a dissabte, a migdia i al vespre.",
+      "en": "Aina chooses the courses every Wednesday based on what she finds at the Sarrià market. Served Wednesday to Saturday, lunch and dinner."
+    },
+    "pases": {
+      "es": "Esta semana: 1. Ensalada de tomate de temporada · 2. Alcachofas a la brasa · 3. Calamar de potera a la brasa · 4. Pollo de payés con ciruelas · 5. Crema catalana",
+      "ca": "Aquesta setmana: 1. Amanida de tomàquet de temporada · 2. Carxofes a la brasa · 3. Calamar de potera a la brasa · 4. Pollastre de pagès amb prunes · 5. Crema catalana",
+      "en": "This week: 1. Seasonal tomato salad · 2. Ember-roasted artichokes · 3. Line-caught grilled squid · 4. Free-range chicken with prunes · 5. Crema catalana"
+    },
+    "maridaje": {
+      "es": "Opcional, 3 copas: 28 € por persona",
+      "ca": "Opcional, 3 copes: 28 € per persona",
+      "en": "Optional, 3 glasses: €28 per person"
+    },
+    "ingredientes": {
+      "es": "Los de cada pase (ver sus fichas)",
+      "ca": "Els de cada pas (vegi'n les fitxes)",
+      "en": "Those of each course (see their entries)"
+    },
+    "alergenos": {
+      "es": "Gluten, huevo, lácteos, pescado, moluscos, frutos de cáscara, sulfitos. Adaptamos los pases si nos avisa al reservar.",
+      "ca": "Gluten, ou, làctics, peix, mol·luscs, fruits de closca, sulfits. Adaptem els passos si ens avisa en reservar.",
+      "en": "Gluten, egg, milk, fish, molluscs, tree nuts, sulphites. We adapt the courses if you tell us when booking."
+    },
+    "precio": 68,
+    "sinAlergenos": false
+  },
+  {
+    "id": "menu-brasa",
+    "orden": 23,
+    "categoria": "menus",
+    "foto": "carta/menu-brasa.webp",
+    "nombre": {
+      "es": "Menú de la brasa",
+      "ca": "Menú de la brasa",
+      "en": "Embers menu"
+    },
+    "descripcionCorta": {
+      "es": "7 pases, todos con paso por el fuego de encina.",
+      "ca": "7 passos, tots amb pas pel foc d'alzina.",
+      "en": "7 courses, all of them cooked over holm oak."
+    },
+    "descripcion": {
+      "es": "El menú que mejor explica la casa: cada pase, del entrante al postre, se cocina o se termina sobre la brasa. Solo por la noche, de miércoles a sábado.",
+      "ca": "El menú que millor explica la casa: cada pas, de l'entrant a les postres, es cuina o s'acaba sobre la brasa. Només al vespre, de dimecres a dissabte.",
+      "en": "The menu that best explains the house: every course, from starter to dessert, is cooked or finished over the embers. Dinner only, Wednesday to Saturday."
+    },
+    "pases": {
+      "es": "1. Coca de recapte · 2. Alcachofas a la brasa · 3. Calamar de potera a la brasa · 4. Rodaballo a la brasa · 5. Presa ibérica a la brasa · 6. Chuletón de vaca vieja (ración) · 7. Tarta de queso a la brasa",
+      "ca": "1. Coca de recapte · 2. Carxofes a la brasa · 3. Calamar de potera a la brasa · 4. Rèmol a la brasa · 5. Presa ibèrica a la brasa · 6. Txuletó de vaca vella (ració) · 7. Pastís de formatge a la brasa",
+      "en": "1. Coca de recapte flatbread · 2. Ember-roasted artichokes · 3. Line-caught grilled squid · 4. Grilled turbot · 5. Grilled Iberian pork presa · 6. Aged beef rib steak (portion) · 7. Ember-baked cheesecake"
+    },
+    "maridaje": {
+      "es": "Opcional, 5 copas elegidas por Helena Brucanell: 42 € por persona",
+      "ca": "Opcional, 5 copes triades per la Helena Brucanell: 42 € per persona",
+      "en": "Optional, 5 glasses chosen by Helena Brucanell: €42 per person"
+    },
+    "ingredientes": {
+      "es": "Los de cada pase (ver sus fichas)",
+      "ca": "Els de cada pas (vegi'n les fitxes)",
+      "en": "Those of each course (see their entries)"
+    },
+    "alergenos": {
+      "es": "Gluten, huevo, lácteos, pescado, moluscos, frutos de cáscara, mostaza, sulfitos. Adaptamos los pases si nos avisa al reservar.",
+      "ca": "Gluten, ou, làctics, peix, mol·luscs, fruits de closca, mostassa, sulfits. Adaptem els passos si ens avisa en reservar.",
+      "en": "Gluten, egg, milk, fish, molluscs, tree nuts, mustard, sulphites. We adapt the courses if you tell us when booking."
+    },
+    "precio": 85,
+    "sinAlergenos": false
+  },
+  {
+    "id": "menu-domingo",
+    "orden": 24,
+    "categoria": "menus",
+    "foto": "carta/menu-domingo.webp",
+    "nombre": {
+      "es": "Menú de domingo",
+      "ca": "Menú de diumenge",
+      "en": "Sunday menu"
+    },
+    "descripcionCorta": {
+      "es": "4 pases con arroz en paella de hierro, para compartir.",
+      "ca": "4 passos amb arròs en paella de ferro, per compartir.",
+      "en": "4 courses with rice in an iron paella, to share."
+    },
+    "descripcion": {
+      "es": "La comida de domingo de la familia Olvenda: entrantes para compartir, el arroz que elija la mesa y postre. Solo domingos a mediodía, mínimo 2 personas. Incluye 1 copa de vino o cava.",
+      "ca": "El dinar de diumenge de la família Olvenda: entrants per compartir, l'arròs que triï la taula i postres. Només diumenges a migdia, mínim 2 persones. Inclou 1 copa de vi o cava.",
+      "en": "The Olvenda family's Sunday lunch: starters to share, a rice dish chosen by the table, and dessert. Sunday lunch only, minimum 2 people. Includes 1 glass of wine or cava."
+    },
+    "pases": {
+      "es": "1. Croquetas de rustido · 2. Canelones de la abuela Montserrat · 3. Arroz a elegir (montaña, negro o pato y setas) · 4. Mel i mató con nueces",
+      "ca": "1. Croquetes de rostit · 2. Canelons de l'àvia Montserrat · 3. Arròs a triar (muntanya, negre o ànec i bolets) · 4. Mel i mató amb nous",
+      "en": "1. Roast-meat croquettes · 2. Grandmother Montserrat's cannelloni · 3. Rice of your choice (mountain, black or duck and mushroom) · 4. Mató cheese with honey and walnuts"
+    },
+    "maridaje": {
+      "es": "Incluye 1 copa de vino o cava",
+      "ca": "Inclou 1 copa de vi o cava",
+      "en": "Includes 1 glass of wine or cava"
+    },
+    "ingredientes": {
+      "es": "Los de cada pase (ver sus fichas)",
+      "ca": "Els de cada pas (vegi'n les fitxes)",
+      "en": "Those of each course (see their entries)"
+    },
+    "alergenos": {
+      "es": "Gluten, huevo, lácteos, apio, frutos de cáscara, sulfitos; moluscos, pescado y crustáceos si se elige arroz negro.",
+      "ca": "Gluten, ou, làctics, api, fruits de closca, sulfits; mol·luscs, peix i crustacis si es tria l'arròs negre.",
+      "en": "Gluten, egg, milk, celery, tree nuts, sulphites; molluscs, fish and crustaceans if black rice is chosen."
+    },
+    "precio": 58,
+    "sinAlergenos": false
+  },
+  {
+    "id": "clos-avellar",
+    "orden": 25,
+    "categoria": "vinos",
+    "foto": "carta/clos-avellar.webp",
+    "nombre": {
+      "es": "Clos Avellar 2022 · blanco",
+      "ca": "Clos Avellar 2022 · blanc",
+      "en": "Clos Avellar 2022 · white"
+    },
+    "descripcionCorta": {
+      "es": "Xarel·lo del Penedès con 6 meses sobre lías.",
+      "ca": "Xarel·lo del Penedès amb 6 mesos sobre mares.",
+      "en": "Penedès Xarel·lo aged 6 months on its lees."
+    },
+    "descripcion": {
+      "es": "Blanco seco y fresco, con notas de hinojo y pera. Va bien con los entrantes, el calamar y el arroz negro.",
+      "ca": "Blanc sec i fresc, amb notes de fonoll i pera. Va bé amb els entrants, el calamar i l'arròs negre.",
+      "en": "Dry, fresh white with notes of fennel and pear. Pairs well with the starters, the squid and the black rice."
+    },
+    "zonaUva": {
+      "es": "D.O. Penedès · Xarel·lo",
+      "ca": "D.O. Penedès · Xarel·lo",
+      "en": "D.O. Penedès · Xarel·lo"
+    },
+    "alergenos": {
+      "es": "Sulfitos",
+      "ca": "Sulfits",
+      "en": "Sulphites"
+    },
+    "precio": 34,
+    "sinAlergenos": false
+  },
+  {
+    "id": "mas-ormenta",
+    "orden": 26,
+    "categoria": "vinos",
+    "foto": "carta/mas-ormenta.webp",
+    "nombre": {
+      "es": "Mas d'Ormenta 2021 · tinto",
+      "ca": "Mas d'Ormenta 2021 · negre",
+      "en": "Mas d'Ormenta 2021 · red"
+    },
+    "descripcionCorta": {
+      "es": "Garnacha y cariñena de Montsant, 12 meses en barrica.",
+      "ca": "Garnatxa i carinyena del Montsant, 12 mesos en bóta.",
+      "en": "Montsant Garnacha and Carignan, 12 months in barrel."
+    },
+    "descripcion": {
+      "es": "Tinto con fruta roja madura y un fondo de especias. Es el vino que más servimos con el cordero y la presa ibérica.",
+      "ca": "Negre amb fruita vermella madura i un fons d'espècies. És el vi que més servim amb el xai i la presa ibèrica.",
+      "en": "A red with ripe red fruit and a spicy finish. It is the wine we serve most with the lamb and the Iberian presa."
+    },
+    "zonaUva": {
+      "es": "D.O. Montsant · Garnacha, cariñena",
+      "ca": "D.O. Montsant · Garnatxa, carinyena",
+      "en": "D.O. Montsant · Garnacha, Carignan"
+    },
+    "alergenos": {
+      "es": "Sulfitos",
+      "ca": "Sulfits",
+      "en": "Sulphites"
+    },
+    "precio": 42,
+    "sinAlergenos": false
+  },
+  {
+    "id": "coll-sec",
+    "orden": 27,
+    "categoria": "vinos",
+    "foto": "carta/coll-sec.webp",
+    "nombre": {
+      "es": "Vinyes de Coll Sec 2019 · tinto",
+      "ca": "Vinyes de Coll Sec 2019 · negre",
+      "en": "Vinyes de Coll Sec 2019 · red"
+    },
+    "descripcionCorta": {
+      "es": "Garnacha de viñas viejas del Priorat, 18 meses en barrica.",
+      "ca": "Garnatxa de vinyes velles del Priorat, 18 mesos en bóta.",
+      "en": "Old-vine Priorat Garnacha, 18 months in barrel."
+    },
+    "descripcion": {
+      "es": "Tinto con cuerpo, mineral y largo. Helena lo recomienda para el chuletón de vaca vieja.",
+      "ca": "Negre amb cos, mineral i llarg. La Helena el recomana per al txuletó de vaca vella.",
+      "en": "A full-bodied, mineral red with a long finish. Helena recommends it with the aged beef rib steak."
+    },
+    "zonaUva": {
+      "es": "D.O.Q. Priorat · Garnacha",
+      "ca": "D.O.Q. Priorat · Garnatxa",
+      "en": "D.O.Q. Priorat · Garnacha"
+    },
+    "alergenos": {
+      "es": "Sulfitos",
+      "ca": "Sulfits",
+      "en": "Sulphites"
+    },
+    "precio": 68,
+    "sinAlergenos": false
+  },
+  {
+    "id": "rosat-turons",
+    "orden": 28,
+    "categoria": "vinos",
+    "foto": "carta/rosat-turons.webp",
+    "nombre": {
+      "es": "Rosat de Turons 2024 · rosado",
+      "ca": "Rosat de Turons 2024 · rosat",
+      "en": "Rosat de Turons 2024 · rosé"
+    },
+    "descripcionCorta": {
+      "es": "Rosado pálido de garnacha del Empordà.",
+      "ca": "Rosat pàl·lid de garnatxa de l'Empordà.",
+      "en": "Pale Garnacha rosé from the Empordà."
+    },
+    "descripcion": {
+      "es": "Rosado seco, ligero y con notas de fresa. Es el que más se pide en el jardín.",
+      "ca": "Rosat sec, lleuger i amb notes de maduixa. És el que més es demana al jardí.",
+      "en": "A dry, light rosé with strawberry notes. The most requested wine in the garden."
+    },
+    "zonaUva": {
+      "es": "D.O. Empordà · Garnacha",
+      "ca": "D.O. Empordà · Garnatxa",
+      "en": "D.O. Empordà · Garnacha"
+    },
+    "alergenos": {
+      "es": "Sulfitos",
+      "ca": "Sulfits",
+      "en": "Sulphites"
+    },
+    "precio": 29,
+    "sinAlergenos": false
+  },
+  {
+    "id": "brut-rubial",
+    "orden": 29,
+    "categoria": "vinos",
+    "foto": "carta/brut-rubial.webp",
+    "nombre": {
+      "es": "Brut Nature Can Rubial · espumoso",
+      "ca": "Brut Nature Can Rubial · escumós",
+      "en": "Brut Nature Can Rubial · sparkling"
+    },
+    "descripcionCorta": {
+      "es": "Espumoso de Sant Sadurní con 30 meses de crianza.",
+      "ca": "Escumós de Sant Sadurní amb 30 mesos de criança.",
+      "en": "Sparkling wine from Sant Sadurní aged for 30 months."
+    },
+    "descripcion": {
+      "es": "Burbuja fina y seca, con notas de pan tostado. Lo servimos para empezar y con el arroz de bogavante.",
+      "ca": "Bombolla fina i seca, amb notes de pa torrat. El servim per començar i amb l'arròs de llamàntol.",
+      "en": "Fine, dry bubbles with notes of toasted bread. We serve it to start and with the lobster rice."
+    },
+    "zonaUva": {
+      "es": "Cava · Macabeo, xarel·lo, parellada",
+      "ca": "Cava · Macabeu, xarel·lo, parellada",
+      "en": "Cava · Macabeo, Xarel·lo, Parellada"
+    },
+    "alergenos": {
+      "es": "Sulfitos",
+      "ca": "Sulfits",
+      "en": "Sulphites"
+    },
+    "precio": 38,
+    "sinAlergenos": false
+  }
+]

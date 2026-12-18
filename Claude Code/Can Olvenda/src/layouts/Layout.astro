@@ -1,0 +1,99 @@
+---
+// Layout de todas las páginas: <head> completo (título, descripción, Open Graph, hreflang, noindex de demo),
+// fuentes propias, transiciones entre páginas, cabecera, contenido y pie.
+//
+// Uso:
+//   <Layout lang={lang} pagina="carta">…</Layout>
+//   <Layout lang={lang} pagina="inicio" cabeceraSobreFoto>…</Layout>   (cabecera transparente sobre la foto de portada)
+// Props:
+//   lang               'es' | 'ca' | 'en'
+//   pagina             id de la página (src/i18n/rutas.ts); da el título, la descripción y las rutas de los otros idiomas
+//   titulo?            sustituye al título de CONTENIDO.md (solo si hace falta)
+//   descripcion?       sustituye a la descripción
+//   imagenOg?          ruta dentro de public/media/ (por defecto og/og-image.jpg)
+//   cabeceraSobreFoto? la cabecera empieza transparente sobre la primera foto (solo Inicio)
+// Slot "head": etiquetas extra para <head>.
+import '@/styles/global.css'
+import { ClientRouter } from 'astro:transitions'
+import { LOCALE, alternativas, IDIOMA_PRINCIPAL, RUTAS, type Idioma, type Pagina } from '@/i18n/rutas'
+import { textos } from '@/i18n/ui'
+import { fundido } from '@/lib/transiciones'
+import Cabecera from '@/components/Cabecera.astro'
+import Pie from '@/components/Pie.astro'
+import Caliu from '@/components/Caliu.astro'
+
+interface Props {
+  lang: Idioma
+  pagina: Pagina
+  titulo?: string
+  descripcion?: string
+  imagenOg?: string
+  cabeceraSobreFoto?: boolean
+}
+
+const { lang, pagina, titulo, descripcion, imagenOg = 'og/og-image.jpg', cabeceraSobreFoto = false } = Astro.props
+const t = textos(lang)
+const seo = t.seo[pagina]
+const tituloFinal = titulo ?? seo.titulo
+// Las páginas legales pasan su propia descripción; si faltara, se usa la de Inicio.
+const descripcionFinal = descripcion ?? (seo.descripcion || t.seo.inicio.descripcion)
+const sitio = Astro.site ?? new URL(Astro.url.origin)
+const canonica = new URL(RUTAS[pagina][lang], sitio).href
+const og = new URL(`/media/${imagenOg}`, sitio).href
+---
+
+<!doctype html>
+<html lang={LOCALE[lang].html} transition:animate={fundido}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloFinal}</title>
+    <meta name="description" content={descripcionFinal} />
+    <!-- Modo demo: restaurante ficticio, no se indexa -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonica} />
+    {alternativas(pagina).map(({ idioma, href }) => <link rel="alternate" hreflang={idioma} href={new URL(href, sitio).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(RUTAS[pagina][IDIOMA_PRINCIPAL], sitio).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#faf6ef" />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Can Olvenda" />
+    <meta property="og:title" content={tituloFinal} />
+    <meta property="og:description" content={descripcionFinal} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.alt.portada} />
+    <meta property="og:locale" content={LOCALE[lang].og} />
+    {
+      (Object.keys(LOCALE) as Idioma[])
+        .filter((i) => i !== lang)
+        .map((i) => <meta property="og:locale:alternate" content={LOCALE[i].og} />)
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Marca que hay JavaScript: solo entonces se ocultan los elementos que aparecen al bajar -->
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body id="arriba">
+    <a class="saltar-contenido" href="#contenido">{t.accesible.saltarContenido}</a>
+    <Cabecera lang={lang} pagina={pagina} sobreFoto={cabeceraSobreFoto} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie lang={lang} />
+    <Caliu lang={lang} />
+    <script>
+      import '@/scripts/movimiento'
+    </script>
+  </body>
+</html>

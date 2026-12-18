@@ -1,0 +1,6 @@
+# Can Olvenda es una web de demostración (restaurante ficticio).
+# Se deja entrar a los robots para que LinkedIn, WhatsApp y otras redes puedan leer la vista previa
+# (respetan robots.txt). Los buscadores no la indexan porque todas las páginas llevan
+# <meta name="robots" content="noindex, nofollow">, que solo pueden leer si se les deja entrar.
+User-agent: *
+Allow: /

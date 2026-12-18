@@ -1,0 +1,47 @@
+[
+  {
+    "id": "opinion-1",
+    "orden": 1,
+    "autor": "Marta S.",
+    "cita": {
+      "es": "Pedimos mesa en el jardín para nuestro aniversario y Tomàs nos guardó la del limonero. El arroz de montaña del domingo fue lo mejor de la comida.",
+      "ca": "Vam demanar taula al jardí pel nostre aniversari i el Tomàs ens va guardar la del llimoner. L'arròs de muntanya del diumenge va ser el millor del dinar.",
+      "en": "We asked for a table in the garden for our anniversary and Tomàs kept the one by the lemon tree for us. The Sunday mountain rice was the best part of the meal."
+    },
+    "ocasion": {
+      "es": "Comida de aniversario · octubre 2026",
+      "ca": "Dinar d'aniversari · octubre 2026",
+      "en": "Anniversary lunch · October 2026"
+    }
+  },
+  {
+    "id": "opinion-2",
+    "orden": 2,
+    "autor": "Jordi V.",
+    "cita": {
+      "es": "Cenamos 6 en el salón privado por los 80 años de mi padre. Helena eligió los vinos para cada plato y nadie tuvo que esperar entre pase y pase.",
+      "ca": "Vam sopar 6 al saló privat pels 80 anys del meu pare. La Helena va triar els vins per a cada plat i ningú no va haver d'esperar entre pas i pas.",
+      "en": "6 of us had dinner in the private room for my father's 80th birthday. Helena chose a wine for each dish and nobody had to wait between courses."
+    },
+    "ocasion": {
+      "es": "Cena familiar · septiembre 2026",
+      "ca": "Sopar familiar · setembre 2026",
+      "en": "Family dinner · September 2026"
+    }
+  },
+  {
+    "id": "opinion-3",
+    "orden": 3,
+    "autor": "Andrew H.",
+    "cita": {
+      "es": "Llevé a 2 clientes a comer entre semana. El chuletón llegó en su punto y el servicio fue discreto: pudimos hablar de trabajo sin interrupciones.",
+      "ca": "Vaig portar 2 clients a dinar entre setmana. El txuletó va arribar al punt i el servei va ser discret: vam poder parlar de feina sense interrupcions.",
+      "en": "I took 2 clients to lunch on a weekday. The rib steak came exactly as ordered and the service was discreet: we could talk business without interruptions."
+    },
+    "ocasion": {
+      "es": "Comida de negocios · noviembre 2026",
+      "ca": "Dinar de negocis · novembre 2026",
+      "en": "Business lunch · November 2026"
+    }
+  }
+]

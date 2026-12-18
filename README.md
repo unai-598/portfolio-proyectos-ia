@@ -4,7 +4,7 @@ Soy Unai y en este repositorio en están recogidos todos mis proyectos de IA has
 
 ## Índice de proyectos
 
-- [Webs y aplicaciones](#webs-y-aplicaciones) · Linde & Arce Abogados, Velora Chairs, Ferrer & Quintana y Vellerí Arquitectura
+- [Webs y aplicaciones](#webs-y-aplicaciones) · Linde & Arce Abogados, Velora Chairs, Ferrer & Quintana, Vellerí Arquitectura y Can Olvenda
 - [Análisis de datos](#análisis-de-datos) · Evaluación de proveedores
 
 ## Webs y aplicaciones
@@ -15,6 +15,7 @@ Soy Unai y en este repositorio en están recogidos todos mis proyectos de IA has
 | **Velora Chairs** · Lovable | Una tienda de prueba con diez modelos de sillas, filtros para comparar opciones y un carrito de demostración. | [Probar la demo](https://velora-chairs.lovable.app/) · [Leer el caso](Webs%20creadas%20con%20Lovable/Velora%20Chairs/) |
 | **Ferrer & Quintana** · Claude Code | Una tienda de ropa clásica ficticia con catálogo, filtros, cesta, cuenta de cliente, pago de prueba con Stripe y un asistente de IA. | [Probar la demo](https://ferrer-quintana.vercel.app/) · [Ver el código](Claude%20Code/Ferrer%20y%20Quintana/) |
 | **Vellerí Arquitectura** · Claude Code | La web bilingüe de un estudio de arquitectura ficticio con proyectos filtrables, comparador antes/después, equipo y una calculadora de presupuesto orientativo. | [Probar la demo](https://velleri-arquitectura.vercel.app/) · [Ver el código](Claude%20Code/Veller%C3%AD%20Arquitectura/) |
+| **Can Olvenda** · Claude Code | La web en castellano, catalán e inglés de un restaurante ficticio con carta de fichas, reservas con calendario y un asistente de chat con IA que prepara reservas de prueba. | [Probar la demo](https://can-olvenda.vercel.app/) · [Ver el código](Claude%20Code/Can%20Olvenda/) |
 
 ## Análisis de datos
 

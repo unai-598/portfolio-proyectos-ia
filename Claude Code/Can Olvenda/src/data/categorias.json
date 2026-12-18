@@ -1,0 +1,80 @@
+[
+  {
+    "id": "entrantes",
+    "orden": 1,
+    "nombre": {
+      "es": "Entrantes",
+      "ca": "Entrants",
+      "en": "Starters"
+    }
+  },
+  {
+    "id": "arroces",
+    "orden": 2,
+    "nombre": {
+      "es": "Arroces",
+      "ca": "Arrossos",
+      "en": "Rice dishes"
+    },
+    "nota": {
+      "es": "Solo domingos a mediodía. Precio por persona, mínimo 2 personas.",
+      "ca": "Només diumenges a migdia. Preu per persona, mínim 2 persones.",
+      "en": "Sunday lunch only. Price per person, minimum 2 people."
+    }
+  },
+  {
+    "id": "pescados",
+    "orden": 3,
+    "nombre": {
+      "es": "Pescados",
+      "ca": "Peixos",
+      "en": "Fish"
+    }
+  },
+  {
+    "id": "carnes",
+    "orden": 4,
+    "nombre": {
+      "es": "Carnes",
+      "ca": "Carns",
+      "en": "Meat"
+    }
+  },
+  {
+    "id": "postres",
+    "orden": 5,
+    "nombre": {
+      "es": "Postres",
+      "ca": "Postres",
+      "en": "Desserts"
+    }
+  },
+  {
+    "id": "menus",
+    "orden": 6,
+    "nombre": {
+      "es": "Menús degustación",
+      "ca": "Menús de degustació",
+      "en": "Tasting menus"
+    },
+    "nota": {
+      "es": "Para toda la mesa. Precio por persona, sin bebida salvo que se indique.",
+      "ca": "Per a tota la taula. Preu per persona, sense beguda tret que s'indiqui.",
+      "en": "For the whole table. Price per person, drinks not included unless stated."
+    }
+  },
+  {
+    "id": "vinos",
+    "orden": 7,
+    "nombre": {
+      "es": "Vinos",
+      "ca": "Vins",
+      "en": "Wines"
+    },
+    "nota": {
+      "es": "Precio por botella. Pregunte a Helena por los vinos por copa del día.",
+      "ca": "Preu per ampolla. Pregunti a la Helena pels vins per copa del dia.",
+      "en": "Price per bottle. Ask Helena about today's wines by the glass."
+    }
+  }
+]

@@ -1,0 +1,29 @@
+---
+// Botón o enlace con aspecto de botón.
+// Uso: <Boton href={ruta('reservas', lang)}>{t.botonReservar}</Boton>
+//      <Boton variante="secundario" href={ruta('carta', lang)}>{t.verCarta}</Boton>
+//      <Boton tipo="submit">…</Boton>   (sin href → <button>)
+// Props: href?, variante ('primario' | 'secundario', por defecto 'primario'), tipo ('button' | 'submit'),
+//        class?, y cualquier atributo extra (aria-*, data-*, id…).
+interface Props {
+  href?: string
+  variante?: 'primario' | 'secundario'
+  tipo?: 'button' | 'submit' | 'reset'
+  class?: string
+  [atributo: string]: unknown
+}
+const { href, variante = 'primario', tipo = 'button', class: clase, ...resto } = Astro.props
+const clases = ['boton', `boton--${variante}`, clase]
+---
+
+{
+  href ? (
+    <a href={href} class:list={clases} {...resto}>
+      <slot />
+    </a>
+  ) : (
+    <button type={tipo} class:list={clases} {...resto}>
+      <slot />
+    </button>
+  )
+}

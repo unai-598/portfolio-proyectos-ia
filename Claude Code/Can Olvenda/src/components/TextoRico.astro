@@ -1,0 +1,18 @@
+---
+// Pinta un texto de CONTENIDO.md respetando *cursivas* y [enlaces](/ruta/).
+// Uso: <TextoRico as="h2" class="titular--h2" texto="Lo que hoy *sale de la brasa*" />
+import type { HTMLTag } from 'astro/types'
+import { textoRico } from '@/lib/texto-rico'
+
+interface Props {
+  texto: string
+  /** Etiqueta HTML (por defecto, span). */
+  as?: HTMLTag
+  class?: string
+  id?: string
+  [atributo: string]: unknown
+}
+const { texto, as: Etiqueta = 'span', class: clase, ...resto } = Astro.props
+---
+
+<Etiqueta class={clase} {...resto} set:html={textoRico(texto)} />
