@@ -1,0 +1,31 @@
+---
+// Cabecera de un bloque: rótulo pequeño en mayúsculas, titular con *cursiva* y entradilla opcional.
+// Uso:
+//   <EncabezadoBloque rotulo="Nuestra carta" titular="Lo que hoy *sale de la brasa*"
+//     entradilla="La carta cambia…" nivel="h2" centrado />
+// Props: rotulo?, titular, entradilla?, nivel ('h1' | 'h2' | 'h3', por defecto 'h2'),
+//        centrado (por defecto false), id (id del titular, para aria-labelledby),
+//        aparecer (por defecto true, salvo con nivel 'h1': la cabecera de página ya está a la vista al
+//        abrirla y no debe esperar al JavaScript, que retrasaría el LCP).
+import TextoRico from './TextoRico.astro'
+
+interface Props {
+  rotulo?: string
+  titular: string
+  entradilla?: string
+  nivel?: 'h1' | 'h2' | 'h3'
+  centrado?: boolean
+  id?: string
+  aparecer?: boolean
+  class?: string
+}
+const { rotulo, titular, entradilla, nivel = 'h2', centrado = false, id, aparecer = nivel !== 'h1', class: clase } = Astro.props
+const claseTitular = `titular titular--${nivel}`
+---
+
+<header class:list={['encabezado-bloque', clase, { centrado }]} data-aparecer-grupo={aparecer ? '' : undefined}>
+  {rotulo && <p class="rotulo">{rotulo}</p>}
+  <TextoRico as={nivel} class={claseTitular} id={id} texto={titular} />
+  {entradilla && <TextoRico as="p" class="entradilla" texto={entradilla} />}
+  <slot />
+</header>

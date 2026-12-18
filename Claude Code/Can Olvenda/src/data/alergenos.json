@@ -1,0 +1,72 @@
+[
+  {
+    "es": "Gluten",
+    "ca": "Gluten",
+    "en": "Gluten"
+  },
+  {
+    "es": "Crustáceos",
+    "ca": "Crustacis",
+    "en": "Crustaceans"
+  },
+  {
+    "es": "Huevo",
+    "ca": "Ou",
+    "en": "Egg"
+  },
+  {
+    "es": "Pescado",
+    "ca": "Peix",
+    "en": "Fish"
+  },
+  {
+    "es": "Cacahuetes",
+    "ca": "Cacauets",
+    "en": "Peanuts"
+  },
+  {
+    "es": "Soja",
+    "ca": "Soja",
+    "en": "Soy"
+  },
+  {
+    "es": "Lácteos",
+    "ca": "Làctics",
+    "en": "Milk"
+  },
+  {
+    "es": "Frutos de cáscara",
+    "ca": "Fruits de closca",
+    "en": "Tree nuts"
+  },
+  {
+    "es": "Apio",
+    "ca": "Api",
+    "en": "Celery"
+  },
+  {
+    "es": "Mostaza",
+    "ca": "Mostassa",
+    "en": "Mustard"
+  },
+  {
+    "es": "Sésamo",
+    "ca": "Sèsam",
+    "en": "Sesame"
+  },
+  {
+    "es": "Sulfitos",
+    "ca": "Sulfits",
+    "en": "Sulphites"
+  },
+  {
+    "es": "Altramuces",
+    "ca": "Tramussos",
+    "en": "Lupin"
+  },
+  {
+    "es": "Moluscos",
+    "ca": "Mol·luscs",
+    "en": "Molluscs"
+  }
+]

@@ -1,0 +1,539 @@
+---
+// Chat Caliu (PRD, «Asistente de chat»): botón flotante abajo a la derecha y panel de chat.
+// Los textos fijos salen de src/i18n/caliu.ts (CONTENIDO.md, sección 9); las respuestas, de la función `chat` de Supabase.
+// Se mantiene abierto y con su conversación al cambiar de página dentro del mismo idioma (transition:persist).
+// La conversación se guarda en localStorage del navegador; la reserva es simulada y no se envía a ningún sitio.
+// Uso: <Caliu lang={lang} />  (una sola vez, en Layout.astro)
+import type { Idioma } from '@/i18n/rutas'
+import { caliu } from '@/i18n/caliu'
+import { textoRico } from '@/lib/texto-rico'
+
+interface Props {
+  lang: Idioma
+}
+const { lang } = Astro.props
+const t = caliu[lang]
+---
+
+<div class="caliu" data-caliu data-lang={lang} data-textos={JSON.stringify(t)} transition:persist={`caliu-${lang}`}>
+  <button
+    type="button"
+    class="caliu__lanzador"
+    data-lanzador
+    aria-label={t.boton}
+    aria-expanded="false"
+    aria-controls="caliu-panel"
+  >
+    <svg class="caliu__brasa" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M12 2.5c.9 2.4 3.9 3.9 3.9 7.2a3.9 3.9 0 0 1-7.8.1c0-1.6.8-2.6 1.6-3.4.2 1.2.9 2 1.8 2.4-.5-1.9-.5-4.2.5-6.3z"></path>
+      <path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.5 16.5h15M6 19h12M7.5 21.5h9"></path>
+    </svg>
+  </button>
+
+  <section id="caliu-panel" class="caliu__panel" data-panel role="dialog" aria-labelledby="caliu-titulo" hidden>
+    <header class="caliu__cabecera">
+      <span class="caliu__icono" aria-hidden="true">
+        <svg class="caliu__brasa" viewBox="0 0 24 24" focusable="false">
+          <path
+            fill="currentColor"
+            d="M12 2.5c.9 2.4 3.9 3.9 3.9 7.2a3.9 3.9 0 0 1-7.8.1c0-1.6.8-2.6 1.6-3.4.2 1.2.9 2 1.8 2.4-.5-1.9-.5-4.2.5-6.3z"></path>
+          <path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.5 16.5h15M6 19h12M7.5 21.5h9"></path>
+        </svg>
+      </span>
+      <div class="caliu__titulos">
+        <h2 id="caliu-titulo" class="caliu__titulo">{t.titulo}</h2>
+        <p class="caliu__subtitulo" data-subtitulo aria-live="polite">{t.subtitulo}</p>
+      </div>
+      <button type="button" class="caliu__cerrar" data-cerrar aria-label={t.cerrar}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </header>
+
+    <p class="caliu__aviso" set:html={textoRico(t.aviso)} />
+
+    <div class="caliu__mensajes" data-mensajes role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-labelledby="caliu-titulo">
+      <div class="caliu__burbuja caliu__burbuja--caliu" data-saludo>
+        <span class="solo-lector">{t.nombres.caliu}: </span>{t.saludo}
+      </div>
+    </div>
+
+    <div class="caliu__sugerencias" data-sugerencias>
+      {t.sugerencias.map((s) => <button type="button" class="caliu__sugerencia" data-sugerencia={s}>{s}</button>)}
+    </div>
+
+    <form class="caliu__formulario" data-formulario novalidate>
+      <label class="solo-lector" for="caliu-campo">{t.campo}</label>
+      <div class="caliu__fila">
+        <textarea
+          id="caliu-campo"
+          class="caliu__campo"
+          data-campo
+          rows="1"
+          maxlength="500"
+          placeholder={t.marcador}
+          aria-describedby="caliu-error caliu-contador"
+          autocomplete="off"></textarea>
+        <button type="submit" class="caliu__enviar" data-enviar aria-label={t.enviar}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 12h13M13 6.5 18.5 12 13 17.5"></path>
+          </svg>
+        </button>
+      </div>
+      <p id="caliu-error" class="caliu__error" data-error role="alert"></p>
+      <div class="caliu__pie-campo">
+        <button type="button" class="caliu__nueva" data-nueva hidden>{t.nueva}</button>
+        <p id="caliu-contador" class="caliu__contador" data-contador>{t.contador.replace('{n}', '0')}</p>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script>
+  import '@/scripts/caliu'
+</script>
+
+<style is:global>
+  .caliu {
+    --caliu-ancho: 25rem;
+    font-family: var(--fuente-texto);
+    font-size: var(--fs-pequeno);
+    line-height: 1.5;
+    color: var(--color-texto);
+  }
+
+  /* Botón flotante */
+  .caliu__lanzador {
+    position: fixed;
+    right: clamp(1rem, 0.6rem + 1.5vw, 1.75rem);
+    bottom: clamp(1rem, 0.6rem + 1.5vw, 1.75rem);
+    z-index: 45;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0;
+    border-radius: var(--radio-redondo);
+    background: var(--color-teja);
+    color: var(--color-blanco);
+    box-shadow: var(--sombra-suave);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-rapida) var(--curva),
+      transform var(--dur-rapida) var(--curva);
+  }
+  .caliu__lanzador:hover {
+    background: var(--color-teja-oscura);
+    transform: translateY(-2px);
+  }
+  .caliu__lanzador .caliu__brasa {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .caliu__lanzador[aria-expanded='true'] {
+    display: none;
+  }
+
+  /* Panel: pantalla completa en el móvil; ventana abajo a la derecha desde tableta */
+  .caliu__panel {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-crema);
+    opacity: 0;
+    transform: translateY(var(--desplazamiento-aparicion));
+    transition:
+      opacity var(--dur-media) var(--curva),
+      transform var(--dur-media) var(--curva);
+  }
+  .caliu__panel[hidden] {
+    display: none;
+  }
+  .caliu__panel[data-visible] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (min-width: 40em) {
+    .caliu__panel {
+      inset: auto clamp(1rem, 0.6rem + 1.5vw, 1.75rem) clamp(1rem, 0.6rem + 1.5vw, 1.75rem) auto;
+      width: var(--caliu-ancho);
+      height: min(42rem, calc(100dvh - 2rem));
+      border: 1px solid var(--color-linea);
+      border-radius: var(--radio);
+      box-shadow: 0 2px 6px rgb(43 27 21 / 0.08), 0 18px 48px rgb(43 27 21 / 0.18);
+      overflow: hidden;
+    }
+  }
+
+  /* Cabecera lisa del panel */
+  .caliu__cabecera {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+    padding: var(--esp-4) var(--esp-3) var(--esp-4) var(--esp-4);
+    background: var(--color-pie);
+    color: var(--color-texto-claro);
+  }
+  .caliu__icono {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radio-redondo);
+    background: var(--color-teja);
+    color: var(--color-blanco);
+  }
+  .caliu__icono .caliu__brasa {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .caliu__titulos {
+    flex: 1;
+    min-width: 0;
+  }
+  .caliu__titulo {
+    margin: 0;
+    font-family: var(--fuente-titular);
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--color-texto-claro);
+  }
+  .caliu__subtitulo {
+    margin: 0.15rem 0 0;
+    font-size: var(--fs-rotulo);
+    letter-spacing: 0.02em;
+    color: var(--color-texto-claro-suave);
+  }
+  .caliu__cerrar {
+    flex: none;
+    min-height: var(--toque-min);
+    border: 0;
+    background: transparent;
+    color: var(--color-texto-claro);
+    cursor: pointer;
+    border-radius: var(--radio);
+    display: grid;
+    place-items: center;
+    width: var(--toque-min);
+  }
+  .caliu__cerrar svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .caliu__cerrar:hover {
+    color: var(--color-teja-clara);
+  }
+  .caliu__cabecera :focus-visible {
+    outline: 2px solid var(--color-teja-clara);
+    outline-offset: 2px;
+  }
+
+  /* Aviso de IA, siempre visible */
+  .caliu__aviso {
+    margin: 0;
+    padding: var(--esp-2) var(--esp-4);
+    background: var(--color-beige);
+    border-bottom: 1px solid var(--color-linea);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-texto-suave);
+  }
+  .caliu__aviso a {
+    color: var(--color-teja);
+  }
+
+  /* Mensajes */
+  .caliu__mensajes {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-3);
+    padding: var(--esp-4);
+  }
+  .caliu__mensajes:focus-visible {
+    outline: 2px solid var(--color-foco);
+    outline-offset: -2px;
+  }
+  .caliu__burbuja {
+    max-width: 85%;
+    padding: var(--esp-3) var(--esp-4);
+    border-radius: var(--radio);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    animation: caliu-entrar var(--dur-media) var(--curva);
+  }
+  .caliu__burbuja--caliu {
+    align-self: flex-start;
+    background: var(--color-beige);
+  }
+  .caliu__burbuja--usuario {
+    align-self: flex-end;
+    background: var(--color-teja);
+    color: var(--color-blanco);
+  }
+  .caliu__burbuja--error {
+    align-self: stretch;
+    max-width: none;
+    background: transparent;
+    border: 1px solid var(--color-error);
+    color: var(--color-error);
+  }
+  .caliu__burbuja--error button,
+  .caliu__opciones button,
+  .caliu__sugerencia {
+    min-height: var(--toque-min);
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio-redondo);
+    background: var(--color-crema);
+    color: var(--color-texto);
+    font: inherit;
+    font-size: var(--fs-pequeno);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-rapida) var(--curva),
+      border-color var(--dur-rapida) var(--curva);
+  }
+  .caliu__burbuja--error button {
+    display: block;
+    margin-top: var(--esp-2);
+  }
+  .caliu__burbuja--error button:hover,
+  .caliu__opciones button:hover,
+  .caliu__sugerencia:hover {
+    border-color: var(--color-teja);
+    background: var(--color-beige);
+  }
+  .caliu__opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    margin-top: var(--esp-3);
+    white-space: normal;
+  }
+  .caliu__opciones button:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+
+  /* Escribiendo */
+  .caliu__escribiendo {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    min-height: 1.5rem;
+  }
+  .caliu__escribiendo i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-texto-suave);
+    animation: caliu-punto 1.2s infinite ease-in-out;
+  }
+  .caliu__escribiendo i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .caliu__escribiendo i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  /* Tarjeta de reserva */
+  .caliu__tarjeta {
+    align-self: flex-start;
+    width: min(100%, 20rem);
+    padding: var(--esp-5) var(--esp-4) var(--esp-4);
+    border: 1px solid var(--color-teja);
+    border-radius: var(--radio);
+    background: var(--color-blanco);
+    animation: caliu-entrar var(--dur-media) var(--curva);
+  }
+  .caliu__tarjeta h3 {
+    margin: 0 0 var(--esp-3);
+    font-family: var(--fuente-titular);
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .caliu__tarjeta dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--esp-1) var(--esp-4);
+    margin: 0 0 var(--esp-3);
+  }
+  .caliu__tarjeta dt {
+    font-size: var(--fs-rotulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+    padding-top: 0.1rem;
+  }
+  .caliu__tarjeta dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  .caliu__tarjeta-aviso {
+    margin: 0 0 var(--esp-4);
+    font-size: 0.8125rem;
+    color: var(--color-texto-suave);
+  }
+  .caliu__tarjeta .boton {
+    width: 100%;
+    padding-inline: var(--esp-3);
+  }
+  .caliu__tarjeta .boton + .boton {
+    margin-top: var(--esp-2);
+  }
+
+  /* Sugerencias */
+  .caliu__sugerencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    padding: 0 var(--esp-4) var(--esp-3);
+  }
+  .caliu__sugerencias[hidden] {
+    display: none;
+  }
+
+  /* Campo y botón redondo de enviar */
+  .caliu__formulario {
+    padding: var(--esp-3) var(--esp-4) var(--esp-2);
+    border-top: 1px solid var(--color-linea);
+    background: var(--color-crema);
+  }
+  .caliu__fila {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--esp-2);
+  }
+  .caliu__campo {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--toque-min);
+    max-height: 8rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--color-borde-campo);
+    border-radius: 1.375rem;
+    background: var(--color-blanco);
+    color: var(--color-texto);
+    font: inherit;
+    font-size: 1rem; /* 16 px: el móvil no hace zoom al escribir */
+    line-height: 1.4;
+    resize: none;
+  }
+  .caliu__campo::placeholder {
+    color: var(--color-texto-suave);
+  }
+  .caliu__campo:focus-visible {
+    outline: 2px solid var(--color-foco);
+    outline-offset: 1px;
+  }
+  .caliu__campo[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+  .caliu__enviar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--toque-min);
+    height: var(--toque-min);
+    border: 0;
+    border-radius: var(--radio-redondo);
+    background: var(--color-teja);
+    color: var(--color-blanco);
+    cursor: pointer;
+    transition: background-color var(--dur-rapida) var(--curva);
+  }
+  .caliu__enviar:hover {
+    background: var(--color-teja-oscura);
+  }
+  .caliu__enviar:disabled {
+    background: var(--color-inactivo);
+    cursor: wait;
+  }
+  .caliu__enviar svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+  .caliu__enviar:focus-visible,
+  .caliu__lanzador:focus-visible {
+    outline: 2px solid var(--color-foco);
+    outline-offset: 3px;
+  }
+  .caliu__pie-campo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-3);
+    min-height: 1.75rem;
+    font-size: 0.8125rem;
+  }
+  .caliu__nueva {
+    min-height: var(--toque-min);
+    margin-block: calc((1.75rem - var(--toque-min)) / 2);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-teja);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .caliu__nueva:hover {
+    color: var(--color-teja-oscura);
+  }
+  .caliu__nueva:focus-visible {
+    outline: 2px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  .caliu__error {
+    margin: var(--esp-1) 0 0;
+    font-size: 0.8125rem;
+    color: var(--color-error);
+  }
+  .caliu__error:empty {
+    display: none;
+  }
+  .caliu__contador {
+    margin: 0 0 0 auto;
+    color: var(--color-texto-suave);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes caliu-entrar {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes caliu-punto {
+    0%,
+    80%,
+    100% {
+      opacity: 0.3;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caliu__burbuja,
+    .caliu__tarjeta,
+    .caliu__escribiendo i {
+      animation: none;
+    }
+    .caliu__lanzador:hover {
+      transform: none;
+    }
+  }
+</style>

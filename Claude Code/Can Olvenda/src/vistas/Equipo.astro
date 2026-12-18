@@ -1,0 +1,123 @@
+---
+// Página Equipo en los 3 idiomas (PRD 5 «Equipo»; textos de CONTENIDO.md, sección 6):
+// 5 personas con retrato, nombre, cargo y biografía. La chef va destacada y las otras 4 en cuadrícula.
+import Layout from '@/layouts/Layout.astro'
+import Boton from '@/components/Boton.astro'
+import EncabezadoBloque from '@/components/EncabezadoBloque.astro'
+import Imagen from '@/components/Imagen.astro'
+import { rellenar, textos } from '@/i18n/ui'
+import { textosEquipo } from '@/i18n/paginas/equipo'
+import { ruta, type Idioma } from '@/i18n/rutas'
+import { equipo } from '@/lib/datos'
+
+interface Props {
+  lang: Idioma
+}
+const { lang } = Astro.props
+const t = textos(lang)
+const te = textosEquipo[lang]
+const personas = await equipo()
+// El texto alternativo de los retratos lleva el cargo en minúscula dentro de la frase («Aina Olvenda, chef y directora de Can Olvenda»).
+const altRetrato = (nombre: string, cargo: string) =>
+  rellenar(t.alt.retrato, { nombre, cargo: lang === 'en' ? cargo.toLowerCase() : cargo.charAt(0).toLowerCase() + cargo.slice(1) })
+---
+
+<Layout lang={lang} pagina="equipo">
+  <section class="cabecera-pagina fondo-beige">
+    <div class="contenedor">
+      <EncabezadoBloque rotulo={te.rotulo} titular={te.titular} entradilla={te.entradilla} nivel="h1" />
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <ul role="list" class="equipo">
+        {
+          personas.map((p, i) => (
+            <li class:list={['persona', { 'persona--destacada': i === 0 }]} data-aparecer style={`--orden: ${i === 0 ? 0 : (i - 1) % 2}`}>
+              <Imagen
+                src={p.foto}
+                alt={altRetrato(p.nombre, p.cargo[lang])}
+                proporcion="4/5"
+                enfoque="50% 25%"
+                carga={i < 2 ? 'eager' : 'lazy'}
+                sizes={i === 0 ? '(min-width: 60em) 40vw, 100vw' : '(min-width: 40em) 45vw, 100vw'}
+                class="persona__foto"
+              />
+              <div class="persona__texto">
+                <p class="rotulo">{p.cargo[lang]}</p>
+                <h2 class="persona__nombre">{p.nombre}</h2>
+                <p class="persona__bio">{p.biografia[lang]}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion fondo-beige final">
+    <div class="contenedor centrado" data-aparecer-grupo>
+      <p class="titular titular--h2">{te.finalTexto}</p>
+      <div><Boton href={ruta('reservas', lang)}>{t.botonReservar}</Boton></div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cabecera-pagina {
+    padding-block: clamp(var(--esp-7), 6vw, var(--esp-9)) clamp(var(--esp-6), 4vw, var(--esp-8));
+  }
+  .cabecera-pagina :global(.encabezado-bloque) {
+    margin-bottom: 0;
+  }
+  .equipo {
+    display: grid;
+    gap: var(--esp-8) var(--esp-6);
+  }
+  .persona {
+    display: grid;
+    gap: var(--esp-4);
+    align-content: start;
+  }
+  .persona__texto {
+    display: grid;
+    gap: var(--esp-2);
+  }
+  .persona__nombre {
+    font-size: var(--fs-h3);
+  }
+  .persona__bio {
+    max-width: var(--ancho-texto);
+    color: var(--color-texto-suave);
+  }
+  @media (min-width: 40em) {
+    .equipo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .persona--destacada {
+      grid-column: 1 / -1;
+      grid-template-columns: 5fr 6fr;
+      gap: var(--esp-7);
+      align-items: center;
+    }
+    .persona--destacada .persona__nombre {
+      font-size: var(--fs-h2);
+    }
+  }
+  @media (min-width: 60em) {
+    .equipo {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .persona--destacada {
+      grid-template-columns: 4fr 5fr;
+      gap: var(--esp-9);
+      margin-bottom: var(--esp-6);
+    }
+  }
+  .final .contenedor {
+    display: grid;
+    gap: var(--esp-6);
+    justify-items: center;
+  }
+</style>

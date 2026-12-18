@@ -1,0 +1,399 @@
+/* Estilos base y utilidades comunes. Las páginas usan estas clases y variables;
+   los estilos propios de cada bloque van en su componente (<style> con alcance). */
+
+/* ---------- Reinicio ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-cabecera-compacta) + var(--esp-4));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-crema);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-base);
+  font-weight: 400;
+  line-height: var(--lh-texto);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* seguro contra scroll horizontal a 375 px */
+}
+main {
+  flex: 1;
+}
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+p,
+li,
+dd {
+  overflow-wrap: break-word;
+}
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+/* ---------- Titulares ---------- */
+h1,
+h2,
+h3,
+h4,
+.titular {
+  font-family: var(--fuente-titular);
+  font-weight: 400;
+  line-height: var(--lh-titular);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  color: inherit;
+}
+h1,
+.titular--h1 {
+  font-size: var(--fs-h1);
+}
+h2,
+.titular--h2 {
+  font-size: var(--fs-h2);
+}
+h3,
+.titular--h3 {
+  font-size: var(--fs-h3);
+}
+h4,
+.titular--h4 {
+  font-size: var(--fs-h4);
+  font-weight: 500;
+}
+.titular--portada {
+  font-size: var(--fs-portada);
+  line-height: 1.02;
+}
+/* La parte marcada con *cursiva* en CONTENIDO.md */
+h1 em,
+h2 em,
+h3 em,
+.titular em {
+  font-style: italic;
+  font-weight: 400;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- Texto ---------- */
+.rotulo {
+  display: inline-block;
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-rotulo);
+  font-weight: 500;
+  letter-spacing: var(--tracking-rotulo);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--color-teja);
+}
+.fondo-oscuro .rotulo {
+  color: var(--color-teja-clara);
+}
+/* Sobre fotos el fondo cambia de un punto a otro: el teja claro bajaba de 4,5:1 en las zonas claras
+   de la foto. El texto claro mantiene AA en toda la foto. */
+.sobre-foto .rotulo {
+  color: var(--color-texto-claro);
+}
+.entradilla {
+  font-size: var(--fs-entradilla);
+  line-height: 1.6;
+  color: var(--color-texto-suave);
+  max-width: var(--ancho-texto);
+}
+.texto-suave {
+  color: var(--color-texto-suave);
+}
+.texto-pequeno {
+  font-size: var(--fs-pequeno);
+}
+.prosa > * + * {
+  margin-top: 1em;
+}
+.prosa {
+  max-width: var(--ancho-texto);
+}
+
+/* ---------- Enlaces ---------- */
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.prosa a,
+a.enlace {
+  color: var(--color-teja);
+  text-decoration: underline;
+}
+.prosa a:hover,
+a.enlace:hover {
+  color: var(--color-teja-oscura);
+}
+/* Enlace con subrayado que crece (menú y enlaces de bloque) */
+.subrayado-crece {
+  position: relative;
+  text-decoration: none;
+}
+.subrayado-crece::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-media) var(--curva);
+}
+.subrayado-crece:hover::after,
+.subrayado-crece:focus-visible::after,
+.subrayado-crece[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Foco visible ---------- */
+:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 3px;
+  border-radius: var(--radio);
+}
+.fondo-oscuro :focus-visible,
+.sobre-foto :focus-visible {
+  outline-color: var(--color-texto-claro);
+}
+
+/* ---------- Diseño ---------- */
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho-max) + 2 * var(--margen-lateral));
+  margin-inline: auto;
+  padding-inline: var(--margen-lateral);
+}
+.contenedor--estrecho {
+  max-width: calc(var(--ancho-estrecho) + 2 * var(--margen-lateral));
+}
+.seccion {
+  padding-block: var(--esp-seccion);
+}
+.fondo-crema {
+  background: var(--color-crema);
+}
+.fondo-beige {
+  background: var(--color-beige);
+}
+.fondo-oscuro {
+  background: var(--color-pie);
+  color: var(--color-texto-claro);
+}
+.centrado {
+  text-align: center;
+}
+.centrado .entradilla,
+.centrado .prosa {
+  margin-inline: auto;
+}
+/* Cabecera de bloque: rótulo + titular + entradilla */
+.encabezado-bloque {
+  display: grid;
+  gap: var(--esp-4);
+  margin-bottom: clamp(var(--esp-6), 4vw, var(--esp-8));
+}
+.encabezado-bloque.centrado {
+  justify-items: center;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: var(--toque-min);
+  padding: 0.8rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-rotulo);
+  font-weight: 500;
+  letter-spacing: var(--tracking-rotulo);
+  text-transform: uppercase;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-rapida) var(--curva),
+    color var(--dur-rapida) var(--curva),
+    border-color var(--dur-rapida) var(--curva);
+}
+.boton--primario {
+  background: var(--color-teja);
+  color: var(--color-blanco);
+}
+.boton--primario:hover {
+  background: var(--color-teja-oscura);
+}
+.boton--secundario {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--color-texto);
+}
+.boton--secundario:hover {
+  background: var(--color-texto);
+  border-color: var(--color-texto);
+  color: var(--color-crema);
+}
+.sobre-foto .boton--secundario,
+.fondo-oscuro .boton--secundario {
+  color: var(--color-texto-claro);
+}
+.sobre-foto .boton--secundario:hover,
+.fondo-oscuro .boton--secundario:hover {
+  background: var(--color-texto-claro);
+  border-color: var(--color-texto-claro);
+  color: var(--color-pie);
+}
+.boton:disabled,
+.boton[aria-disabled='true'] {
+  cursor: not-allowed;
+  background: var(--color-beige-oscuro);
+  border-color: var(--color-beige-oscuro);
+  color: var(--color-texto-suave);
+}
+
+/* ---------- Accesibilidad ---------- */
+.solo-lector {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.saltar-contenido {
+  position: absolute;
+  top: var(--esp-2);
+  left: var(--esp-2);
+  z-index: 100;
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--color-texto);
+  color: var(--color-crema);
+  transform: translateY(-200%);
+}
+.saltar-contenido:focus {
+  transform: none;
+}
+
+/* ---------- Movimiento: aparición al bajar ----------
+   Uso: añadir `data-aparecer` a cualquier elemento. Para escalonar varios,
+   `style="--orden: 1"`, `--orden: 2`… (o `data-aparecer-grupo` en el padre: escalona sus hijos solo).
+   Solo se oculta si hay JavaScript (clase .js en <html>) y el visitante no pide reducir movimiento,
+   así el contenido siempre se ve aunque falle el script. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-aparecer]:not(.ha-aparecido),
+  .js [data-aparecer-grupo]:not(.ha-aparecido) > * {
+    opacity: 0;
+    transform: translateY(var(--desplazamiento-aparicion));
+  }
+  .js [data-aparecer],
+  .js [data-aparecer-grupo] > * {
+    transition:
+      opacity var(--dur-lenta) var(--curva),
+      transform var(--dur-lenta) var(--curva);
+    transition-delay: calc(var(--orden, 0) * var(--escalonado));
+  }
+}
+
+/* ---------- Movimiento: zoom lento en fotos ----------
+   Uso: clase `zoom-foto` en el contenedor de la foto (o prop `zoom` de <Imagen>). */
+.zoom-foto {
+  overflow: hidden;
+}
+.zoom-foto img {
+  transition: transform var(--dur-lenta) var(--curva);
+}
+@media (hover: hover) {
+  .zoom-foto:hover img,
+  a:hover .zoom-foto img,
+  button:hover .zoom-foto img {
+    transform: scale(var(--zoom-foto));
+  }
+}
+
+/* ---------- Movimiento: revelado de fotos grandes ----------
+   Uso: clase `revelar-foto` en el contenedor; se anima al cargar la página. */
+@media (prefers-reduced-motion: no-preference) {
+  .revelar-foto img {
+    animation: revelar-foto var(--dur-revelado) var(--curva) both;
+  }
+}
+@keyframes revelar-foto {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Transiciones entre páginas ---------- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+main:focus {
+  outline: none;
+}

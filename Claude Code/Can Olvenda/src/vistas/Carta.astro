@@ -1,0 +1,652 @@
+---
+// Página Carta en los 3 idiomas (PRD 5 «Carta»; textos de CONTENIDO.md, sección 5).
+// - Índice de las 7 categorías: una fila (deslizable en móvil), fija arriba al bajar, con la categoría
+//   que se está viendo subrayada en teja.
+// - Fichas en cuadrícula (1, 2 y 3 columnas). Al pulsar una ficha se abre una ventana de detalle (<dialog>):
+//   se cierra con el botón, con Escape o al hacer clic fuera, y el foco vuelve a la ficha.
+//   La foto «crece» desde la ficha hasta la ventana con View Transitions (si el navegador lo permite
+//   y no se pide reducir movimiento).
+// El detalle de cada plato se pinta en el servidor dentro de un <template>; el script solo lo copia en la ventana.
+import Layout from '@/layouts/Layout.astro'
+import Boton from '@/components/Boton.astro'
+import EncabezadoBloque from '@/components/EncabezadoBloque.astro'
+import Imagen from '@/components/Imagen.astro'
+import { rellenar, textos } from '@/i18n/ui'
+import { textosCarta } from '@/i18n/paginas/carta'
+import { ruta, type Idioma } from '@/i18n/rutas'
+import { cartaPorCategorias } from '@/lib/datos'
+import { formatoPrecio } from '@/lib/formato'
+
+interface Props {
+  lang: Idioma
+}
+const { lang } = Astro.props
+const t = textos(lang)
+const tc = textosCarta[lang]
+const carta = await cartaPorCategorias()
+
+/** «Esta semana: 1. A · 2. B» → { intro: 'Esta semana:', lista: ['A', 'B'] } */
+function partirPases(pases: string) {
+  const m = pases.match(/^(.*?:)?\s*(1\..*)$/)
+  const intro = m?.[1]?.trim()
+  const lista = (m?.[2] ?? pases).split(' · ').map((p) => p.replace(/^\d+\.\s*/, ''))
+  return { intro, lista }
+}
+---
+
+<Layout lang={lang} pagina="carta">
+  <section class="cabecera-pagina fondo-beige">
+    <div class="contenedor">
+      <EncabezadoBloque rotulo={tc.rotulo} titular={tc.titular} entradilla={tc.entradilla} nivel="h1" />
+    </div>
+  </section>
+
+  <nav class="indice" aria-label={tc.indice} data-indice>
+    <div class="contenedor">
+      <ul role="list" class="indice__lista">
+        {
+          carta.map((c) => (
+            <li>
+              <a href={`#${c.id}`} data-indice-enlace={c.id}>
+                {c.nombre[lang]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <div class="carta">
+    {
+      carta.map((c, ic) => (
+        <section class:list={['seccion', 'categoria', { 'fondo-beige': ic % 2 === 1 }]} id={c.id} aria-labelledby={`cat-${c.id}`} data-categoria>
+          <div class="contenedor">
+            <header class="categoria__cabecera" data-aparecer>
+              <h2 id={`cat-${c.id}`}>{c.nombre[lang]}</h2>
+              {c.nota && <p class="categoria__nota">{c.nota[lang]}</p>}
+            </header>
+            <ul role="list" class="fichas">
+              {c.platos.map((p, i) => (
+                <li>
+                  <article class="ficha" data-aparecer style={`--orden: ${i % 3}`}>
+                    <Imagen
+                      src={p.foto}
+                      alt={p.nombre[lang]}
+                      proporcion="4/3"
+                      zoom
+                      sizes="(min-width: 60em) 30vw, (min-width: 40em) 46vw, 100vw"
+                      class="ficha__foto"
+                    />
+                    <div class="ficha__texto">
+                      <h3 class="ficha__nombre">
+                        <button
+                          type="button"
+                          class="ficha__boton"
+                          data-plato={p.id}
+                          aria-haspopup="dialog"
+                          aria-label={rellenar(tc.abrirFicha, { plato: p.nombre[lang] })}
+                        >
+                          {p.nombre[lang]}
+                        </button>
+                      </h3>
+                      <p class="ficha__descripcion">{p.descripcionCorta[lang]}</p>
+                      <p class="ficha__precio">
+                        <span class="solo-lector">{tc.precio}: </span>
+                        {formatoPrecio(p.precio, lang)}
+                      </p>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="seccion final">
+    <div class="contenedor centrado final__contenido" data-aparecer-grupo>
+      <p class="final__aviso">{tc.avisoAlergenos}</p>
+      <div><Boton href={ruta('reservas', lang)}>{t.botonReservar}</Boton></div>
+    </div>
+  </section>
+
+  <!-- Detalle de cada plato (se copia en la ventana al abrirla) -->
+  {
+    carta.flatMap((c) =>
+      c.platos.map((p) => {
+        const pases = p.pases ? partirPases(p.pases[lang]) : undefined
+        return (
+          <template id={`detalle-${p.id}`}>
+            <Imagen src={p.foto} alt={p.nombre[lang]} proporcion="4/3" carga="eager" sizes="(min-width: 60em) 28rem, 100vw" class="detalle__foto" />
+            <div class="detalle__info">
+              <p class="rotulo">{c.nombre[lang]}</p>
+              <h2 class="detalle__nombre" id="detalle-titulo">
+                {p.nombre[lang]}
+              </h2>
+              <p class="detalle__descripcion">{p.descripcion[lang]}</p>
+              <dl class="detalle__datos">
+                {pases && (
+                  <div>
+                    <dt>{tc.pases}</dt>
+                    <dd>
+                      {pases.intro && <p>{pases.intro}</p>}
+                      <ol class="detalle__pases">
+                        {pases.lista.map((x) => (
+                          <li>{x}</li>
+                        ))}
+                      </ol>
+                    </dd>
+                  </div>
+                )}
+                {p.maridaje && (
+                  <div>
+                    <dt>{tc.maridaje}</dt>
+                    <dd>{p.maridaje[lang]}</dd>
+                  </div>
+                )}
+                {p.zonaUva ? (
+                  <div>
+                    <dt>{tc.zonaUva}</dt>
+                    <dd>{p.zonaUva[lang]}</dd>
+                  </div>
+                ) : (
+                  p.ingredientes && (
+                    <div>
+                      <dt>{tc.ingredientes}</dt>
+                      <dd>{p.ingredientes[lang]}</dd>
+                    </div>
+                  )
+                )}
+                <div>
+                  <dt>{tc.alergenos}</dt>
+                  <dd>{p.sinAlergenos ? tc.sinAlergenos : p.alergenos[lang]}</dd>
+                </div>
+                <div class="detalle__precio">
+                  <dt>{tc.precio}</dt>
+                  <dd>{formatoPrecio(p.precio, lang)}</dd>
+                </div>
+              </dl>
+            </div>
+          </template>
+        )
+      }),
+    )
+  }
+
+  <dialog class="detalle" aria-labelledby="detalle-titulo" data-detalle>
+    <div class="detalle__marco">
+      <!-- Barra fija de alto 0: el botón Cerrar sigue a la vista al bajar por una ficha larga. -->
+      <div class="detalle__barra">
+        <button type="button" class="detalle__cerrar" data-cerrar>
+          <span>{tc.cerrar}</span>
+          <span class="detalle__aspa" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="detalle__cuerpo" data-detalle-cuerpo></div>
+    </div>
+  </dialog>
+</Layout>
+
+<style>
+  .cabecera-pagina {
+    padding-block: clamp(var(--esp-7), 6vw, var(--esp-9)) clamp(var(--esp-6), 4vw, var(--esp-7));
+  }
+  .cabecera-pagina :global(.encabezado-bloque) {
+    margin-bottom: 0;
+  }
+
+  /* ---------- Índice de categorías ---------- */
+  .indice {
+    position: sticky;
+    top: var(--alto-cabecera-compacta);
+    z-index: 40;
+    background: var(--color-crema);
+    border-block: 1px solid var(--color-linea);
+  }
+  .indice .contenedor {
+    padding-inline: 0;
+  }
+  .indice__lista {
+    display: flex;
+    gap: var(--esp-5);
+    padding-inline: var(--margen-lateral);
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .indice__lista::-webkit-scrollbar {
+    display: none;
+  }
+  .indice__lista li {
+    flex: none;
+  }
+  .indice__lista a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: var(--tracking-rotulo);
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--color-texto-suave);
+  }
+  .indice__lista a:hover,
+  .indice__lista a[aria-current] {
+    color: var(--color-texto);
+  }
+  .indice__lista a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--color-teja);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-media) var(--curva);
+  }
+  .indice__lista a[aria-current]::after {
+    transform: scaleX(1);
+  }
+  .indice__lista a:focus-visible {
+    outline-offset: -2px;
+  }
+  @media (min-width: 60em) {
+    .indice__lista {
+      justify-content: center;
+      gap: var(--esp-7);
+    }
+  }
+
+  /* ---------- Categorías y fichas ---------- */
+  .categoria {
+    /* Al saltar desde el índice, la categoría queda debajo de la cabecera y del índice. */
+    scroll-margin-top: calc(var(--alto-cabecera-compacta) + 3.25rem);
+  }
+  .categoria__cabecera {
+    display: grid;
+    gap: var(--esp-3);
+    margin-bottom: var(--esp-7);
+  }
+  .categoria__nota {
+    max-width: var(--ancho-texto);
+    color: var(--color-texto-suave);
+  }
+  .fichas {
+    display: grid;
+    gap: var(--esp-7) var(--esp-5);
+  }
+  @media (min-width: 40em) {
+    .fichas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60em) {
+    .fichas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .ficha {
+    position: relative;
+    display: grid;
+    gap: var(--esp-4);
+    height: 100%;
+    align-content: start;
+  }
+  .ficha__texto {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--esp-2) var(--esp-4);
+  }
+  .ficha__nombre {
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .ficha__boton {
+    padding: 0;
+    background: none;
+    border: 0;
+    text-align: left;
+    font: inherit;
+    line-height: inherit;
+  }
+  /* El botón cubre toda la ficha: se puede pulsar en la foto o en el texto. */
+  .ficha__boton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .ficha__boton:focus-visible {
+    outline: none;
+  }
+  .ficha__boton:focus-visible::after {
+    outline: 2px solid var(--color-foco);
+    outline-offset: 6px;
+    border-radius: var(--radio);
+  }
+  .ficha:hover .ficha__boton {
+    color: var(--color-teja);
+  }
+  @media (hover: hover) {
+    .ficha:hover :global(.zoom-foto img) {
+      transform: scale(var(--zoom-foto));
+    }
+  }
+  .ficha__descripcion {
+    grid-column: 1;
+    font-size: var(--fs-pequeno);
+    color: var(--color-texto-suave);
+  }
+  .ficha__precio {
+    grid-row: 1;
+    grid-column: 2;
+    font-family: var(--fuente-titular);
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-teja);
+    white-space: nowrap;
+  }
+  .fondo-beige .ficha__precio {
+    color: var(--color-teja-oscura);
+  }
+
+  .final__contenido {
+    display: grid;
+    gap: var(--esp-6);
+    justify-items: center;
+  }
+  .final__aviso {
+    max-width: var(--ancho-texto);
+    font-family: var(--fuente-titular);
+    font-size: var(--fs-h4);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* ---------- Ventana de detalle ---------- */
+  .detalle {
+    width: min(100% - 2 * var(--esp-4), 60rem);
+    max-width: none;
+    max-height: min(100% - 2 * var(--esp-4), 46rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radio);
+    background: var(--color-crema);
+    color: var(--color-texto);
+    box-shadow: 0 24px 64px rgb(20 12 8 / 0.35);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .detalle::backdrop {
+    background: rgb(30 18 12 / 0.6);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .detalle[open] {
+      animation: abrir-detalle var(--dur-media) var(--curva);
+    }
+    .detalle[open]::backdrop {
+      animation: fundido var(--dur-media) var(--curva);
+    }
+  }
+  @keyframes abrir-detalle {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  @keyframes fundido {
+    from {
+      opacity: 0;
+    }
+  }
+  .detalle__marco {
+    position: relative;
+  }
+  .detalle__barra {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    height: 0;
+  }
+  .detalle__cerrar {
+    flex: none;
+    margin: var(--esp-3) var(--esp-3) 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    min-height: var(--toque-min);
+    padding: 0 var(--esp-4);
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio-redondo);
+    background: var(--color-crema);
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: var(--tracking-rotulo);
+    text-transform: uppercase;
+  }
+  .detalle__cerrar:hover {
+    background: var(--color-texto);
+    border-color: var(--color-texto);
+    color: var(--color-crema);
+  }
+  .detalle__aspa {
+    position: relative;
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+  .detalle__aspa::before,
+  .detalle__aspa::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+  .detalle__aspa::after {
+    transform: rotate(-45deg);
+  }
+  .detalle__cuerpo {
+    display: grid;
+  }
+  .detalle__cuerpo :global(.detalle__foto) {
+    width: 100%;
+  }
+  .detalle__info {
+    display: grid;
+    align-content: start;
+    gap: var(--esp-4);
+    padding: var(--esp-6) var(--esp-5) var(--esp-6);
+  }
+  .detalle__nombre {
+    font-size: var(--fs-h3);
+  }
+  .detalle__descripcion {
+    color: var(--color-texto-suave);
+  }
+  .detalle__datos {
+    display: grid;
+    gap: var(--esp-4);
+    margin-top: var(--esp-2);
+  }
+  .detalle__datos > div {
+    display: grid;
+    gap: var(--esp-1);
+    padding-top: var(--esp-3);
+    border-top: 1px solid var(--color-linea);
+  }
+  .detalle__datos dt {
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: var(--tracking-rotulo);
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+  }
+  .detalle__datos dd {
+    margin: 0;
+  }
+  .detalle__pases {
+    display: grid;
+    gap: var(--esp-1);
+    margin-top: var(--esp-1);
+    padding-left: 1.4em;
+  }
+  .detalle__precio dd {
+    font-family: var(--fuente-titular);
+    font-size: var(--fs-h3);
+    line-height: 1.1;
+    color: var(--color-teja);
+  }
+  @media (min-width: 48em) {
+    .detalle__cuerpo {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+    .detalle__cuerpo :global(.detalle__foto) {
+      position: sticky;
+      top: 0;
+      aspect-ratio: 4 / 5;
+    }
+    .detalle__info {
+      padding: var(--esp-8) var(--esp-6) var(--esp-6);
+    }
+  }
+</style>
+
+<script>
+  let control: AbortController | undefined
+
+  function iniciar() {
+    control?.abort()
+    control = new AbortController()
+    const { signal } = control
+    const dialogo = document.querySelector<HTMLDialogElement>('[data-detalle]')
+    const indice = document.querySelector<HTMLElement>('[data-indice]')
+    if (!dialogo || !indice) return
+    const cuerpo = dialogo.querySelector<HTMLElement>('[data-detalle-cuerpo]')!
+    let origen: HTMLButtonElement | null = null
+
+    /* ---------- Ventana de detalle ---------- */
+    const reducir = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+    const NOMBRE = 'foto-plato'
+    const fotoDeFicha = (boton: HTMLElement) => boton.closest('.ficha')?.querySelector<HTMLElement>('.imagen') ?? null
+    const fotoDeVentana = () => cuerpo.querySelector<HTMLElement>('.imagen')
+
+    // Ejecuta un cambio con View Transition si se puede; si no, directamente.
+    const conTransicion = (antes: () => void, cambio: () => void, despues: () => void) => {
+      if (reducir() || !('startViewTransition' in document)) {
+        cambio()
+        despues()
+        return
+      }
+      antes()
+      const vt = document.startViewTransition(cambio)
+      // Si se encadenan dos transiciones (p. ej. Escape dos veces), la primera se salta: no es un error.
+      vt.ready.catch(() => {})
+      vt.finished.finally(despues)
+    }
+
+    const abrir = (boton: HTMLButtonElement) => {
+      const plantilla = document.getElementById(`detalle-${boton.dataset.plato}`) as HTMLTemplateElement | null
+      if (!plantilla || dialogo.open) return
+      origen = boton
+      const desde = fotoDeFicha(boton)
+      conTransicion(
+        () => desde?.style.setProperty('view-transition-name', NOMBRE),
+        () => {
+          desde?.style.removeProperty('view-transition-name')
+          cuerpo.replaceChildren(plantilla.content.cloneNode(true))
+          fotoDeVentana()?.style.setProperty('view-transition-name', NOMBRE)
+          dialogo.showModal()
+          dialogo.scrollTop = 0
+          document.documentElement.style.overflow = 'hidden'
+        },
+        () => fotoDeVentana()?.style.removeProperty('view-transition-name'),
+      )
+    }
+
+    const cerrar = () => {
+      if (!dialogo.open) return
+      const hacia = origen ? fotoDeFicha(origen) : null
+      // Si la ficha no está en pantalla, se cierra sin hacer volar la foto.
+      const visible = hacia ? hacia.getBoundingClientRect().bottom > 0 && hacia.getBoundingClientRect().top < innerHeight : false
+      conTransicion(
+        () => visible && fotoDeVentana()?.style.setProperty('view-transition-name', NOMBRE),
+        () => {
+          fotoDeVentana()?.style.removeProperty('view-transition-name')
+          dialogo.close()
+          if (visible) hacia?.style.setProperty('view-transition-name', NOMBRE)
+        },
+        () => {
+          hacia?.style.removeProperty('view-transition-name')
+          cuerpo.replaceChildren()
+        },
+      )
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.ficha__boton').forEach((b) =>
+      b.addEventListener('click', () => abrir(b), { signal }),
+    )
+    dialogo.querySelector('[data-cerrar]')!.addEventListener('click', cerrar, { signal })
+    // Escape: lo gestionamos nosotros para animar el cierre.
+    dialogo.addEventListener('cancel', (e) => {
+      e.preventDefault()
+      cerrar()
+    }, { signal })
+    // Clic fuera de la ventana (en el fondo oscuro).
+    dialogo.addEventListener('click', (e) => {
+      if (e.target !== dialogo) return
+      const r = dialogo.getBoundingClientRect()
+      const dentro = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+      if (!dentro) cerrar()
+    }, { signal })
+    dialogo.addEventListener('close', () => {
+      document.documentElement.style.overflow = ''
+      origen?.focus({ preventScroll: true })
+    }, { signal })
+
+    /* ---------- Índice: categoría que se está viendo ---------- */
+    const enlaces = Array.from(indice.querySelectorAll<HTMLAnchorElement>('[data-indice-enlace]'))
+    const lista = indice.querySelector<HTMLElement>('.indice__lista')!
+    const marcar = (id: string) => {
+      enlaces.forEach((a) => {
+        const activo = a.dataset.indiceEnlace === id
+        if (activo) {
+          a.setAttribute('aria-current', 'location')
+          // En el móvil, el índice se desliza para que se vea la categoría actual (sin mover la página).
+          const izq = a.offsetLeft - lista.clientWidth / 2 + a.offsetWidth / 2
+          lista.scrollTo({ left: izq, behavior: reducir() ? 'auto' : 'smooth' })
+        } else a.removeAttribute('aria-current')
+      })
+    }
+    const secciones = Array.from(document.querySelectorAll<HTMLElement>('[data-categoria]'))
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) if (e.isIntersecting) marcar(e.target.id)
+      },
+      { rootMargin: '-35% 0px -60% 0px' },
+    )
+    secciones.forEach((s) => observador.observe(s))
+    signal.addEventListener('abort', () => observador.disconnect())
+  }
+
+  document.addEventListener('astro:page-load', iniciar)
+  document.addEventListener('astro:before-swap', () => {
+    document.documentElement.style.overflow = ''
+  })
+</script>

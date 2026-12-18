@@ -1,0 +1,106 @@
+/* Sistema visual de Can Olvenda (PRD, apartado 6). Todos los valores comunes viven aquí.
+   Contrastes comprobados (WCAG): texto/crema 14,8 · texto-suave/crema 7,1 · teja/crema 5,1 ·
+   teja/beige 4,6 · blanco/teja 5,5 · texto-claro/pie 12,6 · teja-clara/pie 7,1 · inactivo/crema 5,3.
+
+   Breakpoints (no se pueden usar variables en @media; usar estos valores siempre):
+     tableta  ≥ 40em  (640 px)
+     ordenador ≥ 60em (960 px)
+     ancho    ≥ 80em  (1280 px)
+*/
+:root {
+  /* Colores */
+  --color-crema: #faf6ef; /* fondo general */
+  --color-beige: #f1e8db; /* secciones alternas */
+  --color-beige-oscuro: #e6dac8; /* tarjetas sobre beige, marcadores de foto */
+  --color-teja: #a84e2c; /* acento: botones, rótulos, subrayados */
+  --color-teja-oscura: #8e3f22; /* hover y pulsado */
+  --color-teja-clara: #e09a74; /* acento sobre fondo oscuro */
+  --color-texto: #2a201b;
+  --color-texto-suave: #5f5049;
+  --color-inactivo: #6e5f55; /* días y horas no disponibles (AA sobre crema y beige) */
+  --color-linea: #d8c9b6; /* separadores decorativos (no para bordes de campos) */
+  --color-borde-campo: #8a7868; /* bordes de campos y controles (≥ 3:1) */
+  --color-pie: #2b1b15; /* marrón muy oscuro */
+  --color-texto-claro: #e9dfd2; /* texto sobre el pie o sobre fotos */
+  --color-texto-claro-suave: #bfae9c;
+  --color-blanco: #ffffff;
+  --color-error: #a3261b; /* 6,4:1 sobre crema */
+  --color-foco: #a84e2c;
+  --velo-foto: rgb(30 18 12 / 0.48); /* capa lisa para leer texto sobre fotos */
+
+  /* Tipografía */
+  --fuente-titular: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --fuente-texto: 'Jost', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+
+  /* Escala fluida de titulares (móvil → ordenador) */
+  --fs-portada: clamp(2.75rem, 1.6rem + 5.2vw, 5.75rem);
+  --fs-h1: clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);
+  --fs-h2: clamp(2.125rem, 1.55rem + 2.6vw, 3.5rem);
+  --fs-h3: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  --fs-h4: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  /* Texto */
+  --fs-entradilla: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-base: 1.0625rem; /* 17 px */
+  --fs-pequeno: 0.9375rem; /* 15 px */
+  --fs-rotulo: 0.8125rem; /* 13 px, mayúsculas espaciadas */
+  --lh-titular: 1.08;
+  --lh-texto: 1.65;
+  --tracking-rotulo: 0.18em;
+
+  /* Espaciado (escala de 4 px) */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+  --esp-9: 6rem;
+  --esp-seccion: clamp(4rem, 2.8rem + 5vw, 8rem); /* relleno vertical de cada bloque */
+  --margen-lateral: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+
+  /* Anchos */
+  --ancho-max: 76rem; /* 1216 px */
+  --ancho-texto: 38rem; /* columna de lectura */
+  --ancho-estrecho: 52rem;
+
+  /* Formas */
+  --radio: 2px; /* esquinas casi rectas, como la referencia */
+  --radio-redondo: 999px;
+  --sombra-suave: 0 1px 2px rgb(43 27 21 / 0.06), 0 8px 24px rgb(43 27 21 / 0.08);
+  --toque-min: 44px; /* tamaño mínimo de zona táctil */
+
+  /* Cabecera */
+  --alto-cabecera: 5.5rem;
+  --alto-cabecera-compacta: 4.25rem;
+
+  /* Movimiento (PRD, «Movimiento»): una sola curva, duraciones 200–700 ms,
+     solo transform y opacity. Con prefers-reduced-motion todo pasa a 0. */
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-rapida: 200ms; /* detalles de interfaz: botones, días del calendario */
+  --dur-media: 280ms; /* cambio de página, menús, ventana de detalle */
+  --dur-lenta: 600ms; /* zoom de fotos, aparición al bajar */
+  --dur-revelado: 700ms; /* revelado de fotos grandes y titular de portada */
+  --desplazamiento-aparicion: 14px;
+  --escalonado: 90ms; /* retraso entre elementos que aparecen juntos */
+  --zoom-foto: 1.03;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-rapida: 0ms;
+    --dur-media: 0ms;
+    --dur-lenta: 0ms;
+    --dur-revelado: 0ms;
+    --desplazamiento-aparicion: 0px;
+    --escalonado: 0ms;
+    --zoom-foto: 1;
+  }
+}
+
+@media (min-width: 60em) {
+  :root {
+    --alto-cabecera: 6rem;
+  }
+}

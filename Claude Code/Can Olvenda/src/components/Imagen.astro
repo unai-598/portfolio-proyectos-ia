@@ -1,0 +1,134 @@
+---
+// Foto de public/media/. Si el archivo no existe, muestra un marcador neutro con el nombre
+// esperado y la misma proporción (nunca una imagen rota).
+//
+// Uso:
+//   <Imagen src="carta/arroz-negro.webp" alt={plato.nombre[lang]} />
+//   <Imagen src="home/hero.webp" alt={t.alt.portada} carga="eager" proporcion="16/9" />
+//
+// Props:
+//   src        Ruta dentro de public/media/ (sin «/media/» delante).
+//   alt        Obligatorio y descriptivo (textos de CONTENIDO.md, sección 10). Usar "" solo si es decorativa.
+//   carga      'lazy' (por defecto) o 'eager' para la foto visible al abrir la página.
+//   proporcion Recorte opcional, p. ej. "4/3", "3/2", "4/5", "16/9". Sin ella se usa la del archivo.
+//   sizes      Atributo sizes (por defecto 100vw).
+//   zoom       Zoom lento al pasar el ratón (PRD, «Movimiento» 3).
+//   revelar    Revelado suave al cargar (fotos grandes de portada).
+//   enfoque    object-position (por defecto "center").
+//   class      Clases extra para el <figure> contenedor.
+//   transicion Nombre de view-transition para animar la foto entre ficha y ventana (opcional).
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import sharp from 'sharp'
+import { textos } from '@/i18n/ui'
+import { idiomaDeRuta } from '@/i18n/rutas'
+
+interface Props {
+  src: string
+  alt: string
+  carga?: 'lazy' | 'eager'
+  proporcion?: string
+  sizes?: string
+  zoom?: boolean
+  revelar?: boolean
+  enfoque?: string
+  class?: string
+  transicion?: string
+}
+
+const {
+  src,
+  alt,
+  carga = 'lazy',
+  proporcion,
+  sizes = '100vw',
+  zoom = false,
+  revelar = false,
+  enfoque = 'center',
+  class: clase,
+  transicion,
+} = Astro.props
+
+const relativa = src.replace(/^\/?(media\/)?/, '')
+const archivo = join(process.cwd(), 'public', 'media', relativa)
+const existe = existsSync(archivo)
+
+// Versiones más pequeñas creadas por scripts/variantes-imagenes.mjs (mismos anchos que ANCHOS allí).
+// El navegador elige con srcset + sizes la que necesita; la foto original es la más grande.
+const ANCHOS = [480, 800, 1200, 1600]
+const sinExtension = relativa.replace(/\.[^.]+$/, '')
+
+let ancho: number | undefined
+let alto: number | undefined
+if (existe) {
+  const meta = await sharp(archivo).metadata()
+  ancho = meta.width
+  alto = meta.height
+}
+const srcset = existe && ancho
+  ? [
+      ...ANCHOS.filter((a) => a < ancho! && existsSync(join(process.cwd(), 'public', 'media', '_variantes', `${sinExtension}-${a}.webp`))).map(
+        (a) => `/media/_variantes/${sinExtension}-${a}.webp ${a}w`,
+      ),
+      `/media/${relativa} ${ancho}w`,
+    ].join(', ')
+  : undefined
+
+// Proporción final: la pedida o la del archivo; si falta el archivo y no se pidió, 4/3.
+const ratio = proporcion ?? (ancho && alto ? `${ancho}/${alto}` : '4/3')
+const t = textos(idiomaDeRuta(Astro.url.pathname))
+const estilo = [`--proporcion: ${ratio}`, `--enfoque: ${enfoque}`, transicion ? `view-transition-name: ${transicion}` : '']
+  .filter(Boolean)
+  .join('; ')
+---
+
+<figure class:list={['imagen', clase, { 'zoom-foto': zoom, 'revelar-foto': revelar }]} style={estilo}>
+  {
+    existe ? (
+      <img
+        src={`/media/${relativa}`}
+        srcset={srcset}
+        alt={alt}
+        width={ancho}
+        height={alto}
+        loading={carga}
+        decoding={carga === 'eager' ? 'sync' : 'async'}
+        fetchpriority={carga === 'eager' ? 'high' : undefined}
+        sizes={sizes}
+      />
+    ) : (
+      <div class="imagen__marcador" role="img" aria-label={alt ? `${t.accesible.fotoPendiente}: ${alt}` : t.accesible.fotoPendiente}>
+        <span aria-hidden="true">{relativa}</span>
+      </div>
+    )
+  }
+  <slot />
+</figure>
+
+<style>
+  .imagen {
+    position: relative;
+    aspect-ratio: var(--proporcion);
+    overflow: hidden;
+    background: var(--color-beige-oscuro);
+  }
+  .imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--enfoque);
+  }
+  .imagen__marcador {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--esp-4);
+    background: var(--color-beige-oscuro);
+    border: 1px dashed var(--color-borde-campo);
+    color: var(--color-texto-suave);
+    font-size: var(--fs-pequeno);
+    text-align: center;
+    word-break: break-all;
+  }
+</style>

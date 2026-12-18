@@ -1,0 +1,82 @@
+[
+  {
+    "id": "aina-olvenda",
+    "orden": 1,
+    "nombre": "Aina Olvenda",
+    "cargo": {
+      "es": "Chef y directora",
+      "ca": "Xef i directora",
+      "en": "Chef and director"
+    },
+    "biografia": {
+      "es": "Nieta de los fundadores, creció entre la cocina y el jardín de la casa. Trabajó 6 años en San Sebastián y Lyon y en 2015 volvió para hacerse cargo de la cocina. Compra cada mañana en el mercado de Sarrià.",
+      "ca": "Néta dels fundadors, va créixer entre la cuina i el jardí de la casa. Va treballar 6 anys a Sant Sebastià i Lió i el 2015 va tornar per fer-se càrrec de la cuina. Compra cada matí al mercat de Sarrià.",
+      "en": "Granddaughter of the founders, she grew up between the kitchen and the garden. She worked for 6 years in San Sebastián and Lyon and came back in 2015 to run the kitchen. She shops at the Sarrià market every morning."
+    },
+    "foto": "equipo/aina-olvenda.webp"
+  },
+  {
+    "id": "pau-tolvesa",
+    "orden": 2,
+    "nombre": "Pau Tolvesa",
+    "cargo": {
+      "es": "Segundo de cocina",
+      "ca": "Segon de cuina",
+      "en": "Sous-chef"
+    },
+    "biografia": {
+      "es": "Lleva la brasa desde 2017. Llegó de un asador de Lleida y se encarga de las carnes, de la cámara de maduración y de que el fuego esté listo a las 11:00h.",
+      "ca": "Porta la brasa des del 2017. Va arribar d'un rostidor de Lleida i s'encarrega de les carns, de la cambra de maduració i que el foc estigui a punt a les 11:00h.",
+      "en": "He has run the grill since 2017. He came from a grill house in Lleida and is in charge of the meat, the ageing chamber and having the fire ready by 11:00h."
+    },
+    "foto": "equipo/pau-tolvesa.webp"
+  },
+  {
+    "id": "tomas-bellprat",
+    "orden": 3,
+    "nombre": "Tomàs Bellprat",
+    "cargo": {
+      "es": "Jefe de sala",
+      "ca": "Cap de sala",
+      "en": "Restaurant manager"
+    },
+    "biografia": {
+      "es": "Entró en Can Olvenda en 1994 como camarero, con Lluís Olvenda. Conoce a muchos clientes por su nombre y es quien reparte las mesas del jardín.",
+      "ca": "Va entrar a Can Olvenda el 1994 com a cambrer, amb en Lluís Olvenda. Coneix molts clients pel nom i és qui reparteix les taules del jardí.",
+      "en": "He joined Can Olvenda in 1994 as a waiter, under Lluís Olvenda. He knows many guests by name and is the one who assigns the garden tables."
+    },
+    "foto": "equipo/tomas-bellprat.webp"
+  },
+  {
+    "id": "helena-brucanell",
+    "orden": 4,
+    "nombre": "Helena Brucanell",
+    "cargo": {
+      "es": "Sumiller",
+      "ca": "Sommelier",
+      "en": "Sommelier"
+    },
+    "biografia": {
+      "es": "Sumiller desde 2019. La bodega tiene 180 referencias, casi todas de Cataluña, y ella elige cada semana los vinos por copa.",
+      "ca": "Sommelier des del 2019. El celler té 180 referències, gairebé totes de Catalunya, i ella tria cada setmana els vins per copa.",
+      "en": "Our sommelier since 2019. The cellar holds 180 wines, almost all from Catalonia, and she chooses the wines by the glass every week."
+    },
+    "foto": "equipo/helena-brucanell.webp"
+  },
+  {
+    "id": "julia-orvellet",
+    "orden": 5,
+    "nombre": "Júlia Orvellet",
+    "cargo": {
+      "es": "Repostera",
+      "ca": "Rebostera",
+      "en": "Pastry chef"
+    },
+    "biografia": {
+      "es": "Hace los postres y el pan de la casa. Suya es la tarta de queso a la brasa; la crema catalana sigue la receta de Montserrat Sorvanell.",
+      "ca": "Fa les postres i el pa de la casa. Seu és el pastís de formatge a la brasa; la crema catalana segueix la recepta de la Montserrat Sorvanell.",
+      "en": "She makes the desserts and the house bread. The ember-baked cheesecake is hers; the crema catalana follows Montserrat Sorvanell's recipe."
+    },
+    "foto": "equipo/julia-orvellet.webp"
+  }
+]

@@ -1,0 +1,963 @@
+---
+// Página Reservas en los 3 idiomas (PRD 5 «Reservas»; textos de CONTENIDO.md, sección 7).
+// Reserva SIMULADA en 3 pasos: 1. comensales, día y hora · 2. datos · 3. resumen. No envía ni guarda nada.
+// Referencias: design-templates/calendario-1.webp (disposición), calendario-2.webp (barra de progreso y resumen
+// en lista) y guest-selector-screenshoot.png (selector de comensales).
+// Las reglas (cierre lunes y martes, franjas, completas simuladas, plazo) son las mismas que usa el chat Caliu:
+// src/lib/reservas.ts → supabase/functions/_shared/restaurante.ts.
+import Layout from '@/layouts/Layout.astro'
+import Boton from '@/components/Boton.astro'
+import EncabezadoBloque from '@/components/EncabezadoBloque.astro'
+import TextoRico from '@/components/TextoRico.astro'
+import { textosReservas } from '@/i18n/paginas/reservas'
+import { textosLegales } from '@/i18n/paginas/legales'
+import { ruta, type Idioma } from '@/i18n/rutas'
+
+interface Props {
+  lang: Idioma
+}
+const { lang } = Astro.props
+const tr = textosReservas[lang]
+const datosCliente = JSON.stringify({ lang, t: tr })
+const asterisco = '<span class="campo__obligatorio" aria-hidden="true"> *</span>'
+---
+
+<Layout lang={lang} pagina="reservas">
+  <section class="cabecera-pagina fondo-beige">
+    <div class="contenedor">
+      <EncabezadoBloque rotulo={tr.rotulo} titular={tr.titular} entradilla={tr.entradilla} nivel="h1" />
+    </div>
+  </section>
+
+  <section class="seccion reserva" data-reservas data-datos={datosCliente}>
+    <div class="contenedor">
+      <!-- Barra de progreso -->
+      <ol role="list" class="progreso" data-progreso>
+        {
+          tr.pasos.map((paso, i) => (
+            <li class="progreso__paso" data-paso-indicador={i + 1} aria-current={i === 0 ? 'step' : undefined}>
+              <span class="progreso__barra" aria-hidden="true" />
+              <span class="progreso__texto">{paso}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <!-- Paso 1: comensales, día y hora -->
+      <div class="paso" data-paso="1" aria-labelledby="paso1-titulo">
+        <h2 class="solo-lector" id="paso1-titulo" tabindex="-1">{tr.pasos[0]}</h2>
+
+        <div class="comensales">
+          <div class="comensales__texto">
+            <p class="comensales__rotulo" id="comensales-rotulo">{tr.comensales.rotulo}</p>
+            <p class="comensales__subtitulo">{tr.comensales.subtitulo}</p>
+          </div>
+          <div class="comensales__control" role="group" aria-labelledby="comensales-rotulo">
+            <button type="button" class="comensales__boton" data-comensales-menos aria-label={tr.comensales.quitar}>
+              <span aria-hidden="true" class="comensales__signo comensales__signo--menos"></span>
+            </button>
+            <output class="comensales__numero" data-comensales-numero aria-hidden="true">2</output>
+            <button type="button" class="comensales__boton" data-comensales-mas aria-label={tr.comensales.anadir}>
+              <span aria-hidden="true" class="comensales__signo comensales__signo--mas"></span>
+            </button>
+          </div>
+          <p class="solo-lector" aria-live="polite" data-comensales-anuncio></p>
+        </div>
+        <div class="aviso-grupo" data-aviso-grupo role="status" hidden>
+          <p>{tr.comensales.grupoGrande}</p>
+          <a class="enlace" href={ruta('contacto', lang)}>{tr.comensales.enlaceGrupo}</a>
+        </div>
+
+        <div class="eleccion">
+          <div class="calendario" data-calendario>
+            <h3 class="eleccion__rotulo" id="calendario-rotulo">{tr.calendario.rotulo}</h3>
+            <div class="calendario__mes">
+              <button type="button" class="calendario__flecha" data-mes-anterior aria-label={tr.calendario.mesAnterior}>
+                <span aria-hidden="true" class="flecha flecha--izq"></span>
+              </button>
+              <p class="calendario__titulo" data-mes-titulo aria-live="polite"></p>
+              <button type="button" class="calendario__flecha" data-mes-siguiente aria-label={tr.calendario.mesSiguiente}>
+                <span aria-hidden="true" class="flecha flecha--der"></span>
+              </button>
+            </div>
+            <table class="calendario__tabla" role="grid" aria-labelledby="calendario-rotulo">
+              <thead>
+                <tr>
+                  {tr.calendario.dias.map((d) => <th scope="col" abbr={d}>{d}</th>)}
+                </tr>
+              </thead>
+              <tbody data-dias></tbody>
+            </table>
+            <p class="calendario__leyenda">{tr.calendario.leyenda}</p>
+          </div>
+
+          <div class="horas" data-horas>
+            <h3 class="eleccion__rotulo" id="horas-rotulo">{tr.horas.rotulo}</h3>
+            <p class="horas__fecha" data-horas-fecha aria-live="polite"></p>
+            <p class="horas__aviso" data-horas-sin-dia>{tr.horas.sinDia}</p>
+            <p class="horas__aviso horas__aviso--fuerte" data-horas-sin-mesas hidden>{tr.horas.sinMesas}</p>
+            <div class="horas__grupos" data-horas-grupos hidden>
+              <div class="horas__grupo" data-grupo="comida">
+                <h4 class="horas__grupo-titulo" id="horas-comida">{tr.horas.comida}</h4>
+                <ul role="list" class="horas__lista" aria-labelledby="horas-comida"></ul>
+              </div>
+              <div class="horas__grupo" data-grupo="cena">
+                <h4 class="horas__grupo-titulo" id="horas-cena">{tr.horas.cena}</h4>
+                <ul role="list" class="horas__lista" aria-labelledby="horas-cena"></ul>
+                <p class="horas__aviso" data-horas-domingo hidden>{tr.horas.domingo}</p>
+              </div>
+              <p class="horas__leyenda">{tr.horas.leyenda}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="paso__pie">
+          <div class="paso__errores" data-errores-paso1 role="alert"></div>
+          <Boton tipo="button" data-continuar>{tr.continuar}</Boton>
+        </div>
+      </div>
+
+      <!-- Paso 2: sus datos -->
+      <form class="paso formulario" data-paso="2" aria-labelledby="paso2-titulo" novalidate hidden>
+        <h2 class="paso__titulo" id="paso2-titulo" tabindex="-1">{tr.pasos[1]}</h2>
+        <p class="paso__eleccion" data-eleccion></p>
+        <p class="formulario__indicacion">{tr.campos.indicacion}</p>
+        <div class="formulario__errores" data-errores-paso2 role="alert" hidden></div>
+
+        <div class="formulario__rejilla">
+          <div class="campo campo--ancho">
+            <label class="campo__etiqueta" for="r-nombre"><Fragment set:html={tr.campos.nombre + asterisco} /></label>
+            <input class="campo__control" id="r-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="r-nombre-error" />
+            <p class="campo__error" id="r-nombre-error" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="r-telefono"><Fragment set:html={tr.campos.telefono + asterisco} /></label>
+            <input class="campo__control" id="r-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="r-telefono-error" />
+            <p class="campo__error" id="r-telefono-error" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="r-correo"><Fragment set:html={tr.campos.correo + asterisco} /></label>
+            <input class="campo__control" id="r-correo" name="correo" type="email" autocomplete="email" required aria-describedby="r-correo-error" />
+            <p class="campo__error" id="r-correo-error" hidden></p>
+          </div>
+          <div class="campo campo--ancho">
+            <label class="campo__etiqueta" for="r-observaciones">{tr.campos.observaciones}</label>
+            <textarea class="campo__control" id="r-observaciones" name="observaciones" rows="4" aria-describedby="r-observaciones-ayuda"></textarea>
+            <p class="campo__ayuda" id="r-observaciones-ayuda">{tr.campos.ayudaObservaciones}</p>
+          </div>
+          <div class="casilla campo--ancho">
+            <input id="r-privacidad" name="privacidad" type="checkbox" required aria-describedby="r-privacidad-error" />
+            <label for="r-privacidad"><TextoRico texto={tr.campos.privacidad} /><span class="campo__obligatorio" aria-hidden="true"> *</span></label>
+            <p class="campo__error" id="r-privacidad-error" hidden></p>
+          </div>
+          <p class="campo__ayuda">{textosLegales[lang].notaFormulario}</p>
+        </div>
+
+        <div class="paso__botones">
+          <Boton variante="secundario" tipo="button" data-volver>{tr.campos.volver}</Boton>
+          <Boton tipo="submit">{tr.campos.confirmar}</Boton>
+        </div>
+      </form>
+
+      <!-- Paso 3: resumen -->
+      <div class="paso resumen" data-paso="3" aria-labelledby="paso3-titulo" hidden>
+        <h2 class="titular titular--h2 resumen__titular" id="paso3-titulo" tabindex="-1" data-resumen-titular></h2>
+        <dl class="resumen__lista">
+          <div><dt>{tr.resumen.dia}</dt><dd data-resumen="dia"></dd></div>
+          <div><dt>{tr.resumen.hora}</dt><dd data-resumen="hora"></dd></div>
+          <div><dt>{tr.resumen.comensales}</dt><dd data-resumen="comensales"></dd></div>
+          <div><dt>{tr.resumen.nombre}</dt><dd data-resumen="nombre"></dd></div>
+          <div data-resumen-obs-fila hidden><dt>{tr.resumen.observaciones}</dt><dd data-resumen="observaciones"></dd></div>
+        </dl>
+        <p class="aviso-demo">{tr.resumen.avisoDemo}</p>
+        <div class="paso__botones">
+          <Boton tipo="button" data-otra>{tr.resumen.otra}</Boton>
+          <a class="enlace resumen__inicio" href={ruta('inicio', lang)}>{tr.resumen.inicio}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cabecera-pagina {
+    padding-block: clamp(var(--esp-7), 6vw, var(--esp-9)) clamp(var(--esp-6), 4vw, var(--esp-8));
+  }
+  .cabecera-pagina :global(.encabezado-bloque) {
+    margin-bottom: 0;
+  }
+  .reserva {
+    padding-top: clamp(var(--esp-6), 4vw, var(--esp-8));
+    scroll-margin-top: var(--alto-cabecera-compacta);
+  }
+  .reserva .contenedor {
+    max-width: calc(64rem + 2 * var(--margen-lateral));
+  }
+
+  /* ---------- Barra de progreso (3 pasos) ---------- */
+  .progreso {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--esp-2);
+    margin-bottom: var(--esp-7);
+  }
+  .progreso__paso {
+    display: grid;
+    gap: var(--esp-2);
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+  }
+  .progreso__barra {
+    height: 3px;
+    background: var(--color-linea);
+    overflow: hidden;
+  }
+  .progreso__barra::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--color-teja);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-lenta) var(--curva);
+  }
+  .progreso__paso[aria-current] .progreso__barra::after,
+  .progreso__paso[data-hecho] .progreso__barra::after {
+    transform: scaleX(1);
+  }
+  .progreso__paso[aria-current] {
+    color: var(--color-texto);
+  }
+  @media (max-width: 29.99em) {
+    .progreso__texto {
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+  }
+
+  .paso {
+    display: grid;
+    gap: var(--esp-6);
+  }
+  .paso[hidden] {
+    display: none;
+  }
+  .paso__titulo {
+    font-size: var(--fs-h3);
+  }
+  .paso__titulo:focus,
+  .resumen__titular:focus,
+  #paso1-titulo:focus {
+    outline: none;
+  }
+
+  /* ---------- Comensales (referencia guest-selector) ---------- */
+  .comensales {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    padding: var(--esp-5);
+    background: var(--color-beige);
+    border-radius: var(--radio);
+  }
+  .comensales__rotulo {
+    font-weight: 500;
+    font-size: 1.125rem;
+  }
+  .comensales__subtitulo {
+    font-size: var(--fs-pequeno);
+    color: var(--color-texto-suave);
+  }
+  .comensales__control {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-4);
+  }
+  .comensales__boton {
+    display: grid;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border: 1px solid var(--color-texto);
+    border-radius: var(--radio-redondo);
+    background: var(--color-crema);
+    transition:
+      background-color var(--dur-rapida) var(--curva),
+      color var(--dur-rapida) var(--curva);
+  }
+  .comensales__boton:hover:not(:disabled) {
+    background: var(--color-texto);
+    color: var(--color-crema);
+  }
+  .comensales__boton:disabled {
+    cursor: not-allowed;
+    border-color: var(--color-inactivo);
+    border-style: dashed;
+    color: var(--color-inactivo);
+  }
+  .comensales__signo {
+    position: relative;
+    width: 0.875rem;
+    height: 1.5px;
+    background: currentColor;
+  }
+  .comensales__signo--mas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    transform: rotate(90deg);
+  }
+  .comensales__numero {
+    min-width: 2ch;
+    font-family: var(--fuente-titular);
+    font-size: 2.25rem;
+    line-height: 1;
+    text-align: center;
+  }
+  .aviso-grupo {
+    display: grid;
+    gap: var(--esp-2);
+    justify-items: start;
+    padding: var(--esp-4) var(--esp-5);
+    border-left: 3px solid var(--color-teja);
+    background: var(--color-beige);
+  }
+  .aviso-grupo[hidden] {
+    display: none;
+  }
+
+  /* ---------- Calendario y horas ---------- */
+  .eleccion {
+    display: grid;
+    gap: var(--esp-7);
+  }
+  @media (min-width: 52em) {
+    .eleccion {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--esp-8);
+      align-items: start;
+    }
+  }
+  .eleccion__rotulo {
+    margin-bottom: var(--esp-4);
+    font-size: var(--fs-h4);
+  }
+  .calendario__mes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-2);
+    margin-bottom: var(--esp-3);
+  }
+  .calendario__titulo {
+    font-family: var(--fuente-titular);
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  .calendario__flecha {
+    display: grid;
+    place-items: center;
+    width: var(--toque-min);
+    height: var(--toque-min);
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio-redondo);
+    background: none;
+  }
+  .calendario__flecha:hover:not(:disabled) {
+    background: var(--color-beige);
+  }
+  .calendario__flecha:disabled {
+    cursor: not-allowed;
+    border-style: dashed;
+    color: var(--color-inactivo);
+  }
+  .flecha {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-left: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+  }
+  .flecha--izq {
+    transform: translateX(2px) rotate(45deg);
+  }
+  .flecha--der {
+    transform: translateX(-2px) rotate(-135deg);
+  }
+  .calendario__tabla {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .calendario__tabla th {
+    padding-bottom: var(--esp-2);
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--color-texto-suave);
+  }
+  .calendario__tabla td {
+    padding: 2px;
+    text-align: center;
+  }
+  .calendario__tabla :global(.dia) {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 3.25rem;
+    aspect-ratio: 1;
+    min-height: var(--toque-min);
+    margin-inline: auto;
+    border: 1px solid transparent;
+    border-radius: var(--radio-redondo);
+    background: none;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color var(--dur-rapida) var(--curva),
+      transform var(--dur-rapida) var(--curva);
+  }
+  .calendario__tabla :global(.dia--disponible),
+  .calendario__tabla :global(.dia--completo) {
+    border-color: var(--color-borde-campo);
+    font-weight: 500;
+  }
+  .calendario__tabla :global(.dia--disponible:hover),
+  .calendario__tabla :global(.dia--completo:hover) {
+    background: var(--color-beige);
+  }
+  .calendario__tabla :global(.dia:active:not([aria-disabled])) {
+    transform: scale(0.94);
+  }
+  .calendario__tabla :global(.dia[aria-disabled='true']) {
+    cursor: not-allowed;
+    color: var(--color-inactivo);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+  .calendario__tabla :global(.dia[aria-pressed='true']) {
+    background: var(--color-teja);
+    border-color: var(--color-teja);
+    color: var(--color-blanco);
+  }
+  .calendario__tabla :global(.dia) {
+    position: relative;
+  }
+  .calendario__tabla :global(.dia--hoy)::after {
+    content: '';
+    position: absolute;
+    bottom: 0.3rem;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .calendario__leyenda,
+  .horas__leyenda {
+    margin-top: var(--esp-3);
+    font-size: var(--fs-pequeno);
+    color: var(--color-texto-suave);
+  }
+
+  .horas__fecha {
+    margin-bottom: var(--esp-4);
+    font-family: var(--fuente-titular);
+    font-size: 1.375rem;
+    font-style: italic;
+  }
+  .horas__fecha:empty {
+    display: none;
+  }
+  .horas__aviso {
+    color: var(--color-texto-suave);
+  }
+  .horas__aviso--fuerte {
+    padding: var(--esp-4);
+    border-left: 3px solid var(--color-teja);
+    background: var(--color-beige);
+    color: var(--color-texto);
+  }
+  .horas__grupos {
+    display: grid;
+    gap: var(--esp-5);
+  }
+  .horas__grupos[hidden],
+  .horas__aviso[hidden] {
+    display: none;
+  }
+  .horas__grupo-titulo {
+    margin-bottom: var(--esp-3);
+    font-family: var(--fuente-texto);
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: var(--tracking-rotulo);
+    text-transform: uppercase;
+    color: var(--color-teja);
+  }
+  .horas__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--esp-2);
+  }
+  .horas__lista:empty {
+    display: none;
+  }
+  .horas__lista :global(.hora) {
+    width: 100%;
+    min-height: var(--toque-min);
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio);
+    background: var(--color-blanco);
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color var(--dur-rapida) var(--curva),
+      transform var(--dur-rapida) var(--curva);
+  }
+  .horas__lista :global(.hora:hover:not(:disabled)) {
+    border-color: var(--color-texto);
+  }
+  .horas__lista :global(.hora:active:not(:disabled)) {
+    transform: scale(0.96);
+  }
+  .horas__lista :global(.hora[aria-pressed='true']) {
+    background: var(--color-teja);
+    border-color: var(--color-teja);
+    color: var(--color-blanco);
+  }
+  .horas__lista :global(.hora:disabled) {
+    cursor: not-allowed;
+    background: var(--color-beige);
+    border-style: dashed;
+    border-color: var(--color-inactivo);
+    color: var(--color-inactivo);
+    text-decoration: line-through;
+  }
+
+  .paso__pie {
+    display: grid;
+    gap: var(--esp-4);
+    justify-items: start;
+    padding-top: var(--esp-5);
+    border-top: 1px solid var(--color-linea);
+  }
+  .paso__errores:empty {
+    display: none;
+  }
+  .paso__errores {
+    display: grid;
+    gap: var(--esp-1);
+    color: var(--color-error);
+    font-weight: 500;
+  }
+  @media (min-width: 40em) {
+    .paso__pie {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+    .paso__pie :global(.boton) {
+      grid-column: 2;
+    }
+  }
+
+  /* ---------- Paso 2 ---------- */
+  .paso__eleccion {
+    font-family: var(--fuente-titular);
+    font-size: 1.375rem;
+    font-style: italic;
+    color: var(--color-texto-suave);
+  }
+  .formulario__rejilla {
+    display: grid;
+    gap: var(--esp-5);
+  }
+  @media (min-width: 40em) {
+    .formulario__rejilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .campo--ancho {
+      grid-column: 1 / -1;
+    }
+  }
+  .paso__botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-3) var(--esp-5);
+  }
+
+  /* ---------- Paso 3: resumen en lista ---------- */
+  .resumen {
+    max-width: 40rem;
+  }
+  .resumen__lista {
+    display: grid;
+    border-top: 1px solid var(--color-linea);
+  }
+  .resumen__lista > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1fr) 2fr;
+    gap: var(--esp-4);
+    padding-block: var(--esp-3);
+    border-bottom: 1px solid var(--color-linea);
+  }
+  .resumen__lista > div[hidden] {
+    display: none;
+  }
+  .resumen__lista dt {
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: var(--tracking-rotulo);
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+    padding-top: 0.2em;
+  }
+  .resumen__lista dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .resumen__inicio {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-min);
+  }
+</style>
+
+<script>
+  import { estadoDia, hoyBarcelona, horasDelDia, ultimoDiaReservable, MAX_COMENSALES, MIN_COMENSALES } from '@/lib/reservas'
+  import { formatoFecha, formatoHora, formatoMes } from '@/lib/formato'
+  import { textoRico } from '@/lib/texto-rico'
+  import { correoValido, prepararValidacion, reiniciar, telefonoValido, type Regla } from '@/scripts/formulario'
+  import type { TextosReservas } from '@/i18n/paginas/reservas'
+  import type { Idioma } from '@/i18n/rutas'
+
+  let control: AbortController | undefined
+
+  const rellenar = (texto: string, valores: Record<string, string | number>) =>
+    texto.replace(/\{(\w+)\}/g, (m, k: string) => (k in valores ? String(valores[k]) : m))
+  const mayuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+  const iso = (a: number, m0: number, d: number) => new Date(Date.UTC(a, m0, d)).toISOString().slice(0, 10)
+
+  function iniciar() {
+    control?.abort()
+    control = new AbortController()
+    const { signal } = control
+    const raiz = document.querySelector<HTMLElement>('[data-reservas]')
+    if (!raiz) return
+    const { lang, t } = JSON.parse(raiz.dataset.datos!) as { lang: Idioma; t: TextosReservas }
+    const $ = <T extends Element = HTMLElement>(sel: string) => raiz.querySelector<T>(sel)!
+
+    const hoy = hoyBarcelona()
+    const ultimo = ultimoDiaReservable(hoy)
+    const [anioHoy, mesHoy] = hoy.split('-').map(Number)
+
+    const estado = {
+      comensales: 2,
+      fecha: null as string | null,
+      hora: null as string | null,
+      mes: { a: anioHoy, m0: mesHoy - 1 },
+      foco: null as string | null, // día con tabindex=0 en la rejilla
+    }
+
+    /* ---------- Pasos ---------- */
+    const pasos = Array.from(raiz.querySelectorAll<HTMLElement>('[data-paso]'))
+    const indicadores = Array.from(raiz.querySelectorAll<HTMLElement>('[data-paso-indicador]'))
+    const irAPaso = (n: number) => {
+      pasos.forEach((p) => (p.hidden = p.dataset.paso !== String(n)))
+      indicadores.forEach((li) => {
+        const i = Number(li.dataset.pasoIndicador)
+        if (i === n) li.setAttribute('aria-current', 'step')
+        else li.removeAttribute('aria-current')
+        li.toggleAttribute('data-hecho', i < n)
+      })
+      raiz.scrollIntoView({ block: 'start' })
+      pasos.find((p) => p.dataset.paso === String(n))?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
+    }
+
+    /* ---------- Comensales ---------- */
+    const menos = $<HTMLButtonElement>('[data-comensales-menos]')
+    const mas = $<HTMLButtonElement>('[data-comensales-mas]')
+    const numero = $('[data-comensales-numero]')
+    const anuncio = $('[data-comensales-anuncio]')
+    const avisoGrupo = $('[data-aviso-grupo]')
+    const pintarComensales = (anunciar: boolean) => {
+      numero.textContent = String(estado.comensales)
+      menos.disabled = estado.comensales <= MIN_COMENSALES
+      if (anunciar)
+        anuncio.textContent = estado.comensales === 1 ? t.comensales.anuncio1 : rellenar(t.comensales.anuncio, { n: estado.comensales })
+      if (estado.comensales < MAX_COMENSALES) avisoGrupo.hidden = true
+    }
+    menos.addEventListener('click', () => {
+      if (estado.comensales > MIN_COMENSALES) estado.comensales--
+      pintarComensales(true)
+    }, { signal })
+    mas.addEventListener('click', () => {
+      // Con 8, el + no suma: muestra el aviso que invita a escribir desde Contacto.
+      if (estado.comensales >= MAX_COMENSALES) avisoGrupo.hidden = false
+      else estado.comensales++
+      pintarComensales(true)
+    }, { signal })
+    pintarComensales(false)
+
+    /* ---------- Calendario ---------- */
+    const cuerpo = $('[data-dias]')
+    const titulo = $('[data-mes-titulo]')
+    const anterior = $<HTMLButtonElement>('[data-mes-anterior]')
+    const siguiente = $<HTMLButtonElement>('[data-mes-siguiente]')
+    const [anioUlt, mesUlt] = ultimo.split('-').map(Number)
+    const esPrimerMes = () => estado.mes.a === anioHoy && estado.mes.m0 === mesHoy - 1
+    const esUltimoMes = () => estado.mes.a === anioUlt && estado.mes.m0 === mesUlt - 1
+
+    const pintarCalendario = (enfocar = false) => {
+      const { a, m0 } = estado.mes
+      titulo.textContent = mayuscula(formatoMes(a, m0, lang))
+      anterior.disabled = esPrimerMes()
+      siguiente.disabled = esUltimoMes()
+      const diasMes = new Date(Date.UTC(a, m0 + 1, 0)).getUTCDate()
+      const hueco = (new Date(Date.UTC(a, m0, 1)).getUTCDay() + 6) % 7 // semana desde el lunes
+      // Día que recibe el foco con el tabulador: el elegido, o el primero disponible del mes.
+      const delMes = (f: string | null) => f && f.startsWith(iso(a, m0, 1).slice(0, 7))
+      if (!delMes(estado.foco)) {
+        estado.foco = delMes(estado.fecha) ? estado.fecha : null
+        for (let d = 1; d <= diasMes && !estado.foco; d++) {
+          const f = iso(a, m0, d)
+          if (['disponible', 'completo'].includes(estadoDia(f, hoy))) estado.foco = f
+        }
+        estado.foco ??= iso(a, m0, 1)
+      }
+      const filas: HTMLTableRowElement[] = []
+      let fila = document.createElement('tr')
+      for (let i = 0; i < hueco; i++) fila.append(document.createElement('td'))
+      for (let d = 1; d <= diasMes; d++) {
+        const f = iso(a, m0, d)
+        const e = estadoDia(f, hoy)
+        const b = document.createElement('button')
+        b.type = 'button'
+        b.className = `dia dia--${e}${f === hoy ? ' dia--hoy' : ''}`
+        b.textContent = String(d)
+        b.dataset.fecha = f
+        b.tabIndex = f === estado.foco ? 0 : -1
+        const fechaTexto = formatoFecha(f, lang)
+        if (e === 'cerrado') {
+          b.setAttribute('aria-disabled', 'true')
+          b.setAttribute('aria-label', rellenar(t.calendario.diaCerrado, { fecha: fechaTexto }))
+        } else if (e === 'pasado' || e === 'fuera') {
+          b.setAttribute('aria-disabled', 'true')
+          b.setAttribute('aria-label', rellenar(t.calendario.diaPasado, { fecha: fechaTexto }))
+        } else {
+          b.setAttribute('aria-label', fechaTexto)
+          b.setAttribute('aria-pressed', String(f === estado.fecha))
+        }
+        const td = document.createElement('td')
+        td.append(b)
+        fila.append(td)
+        if ((hueco + d) % 7 === 0) {
+          filas.push(fila)
+          fila = document.createElement('tr')
+        }
+      }
+      if (fila.children.length) {
+        while (fila.children.length < 7) fila.append(document.createElement('td'))
+        filas.push(fila)
+      }
+      cuerpo.replaceChildren(...filas)
+      if (enfocar) cuerpo.querySelector<HTMLButtonElement>(`[data-fecha="${estado.foco}"]`)?.focus()
+    }
+
+    const cambiarMes = (paso: number, fechaFoco?: string) => {
+      const d = new Date(Date.UTC(estado.mes.a, estado.mes.m0 + paso, 1))
+      estado.mes = { a: d.getUTCFullYear(), m0: d.getUTCMonth() }
+      estado.foco = fechaFoco ?? null
+      pintarCalendario(Boolean(fechaFoco))
+    }
+    anterior.addEventListener('click', () => cambiarMes(-1), { signal })
+    siguiente.addEventListener('click', () => cambiarMes(1), { signal })
+
+    cuerpo.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.dia')
+      if (!b || b.getAttribute('aria-disabled') === 'true') return
+      elegirDia(b.dataset.fecha!)
+    }, { signal })
+
+    // Teclado: flechas por días y semanas, Inicio/Fin de la semana, RePág/AvPág de mes.
+    cuerpo.addEventListener('keydown', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.dia')
+      if (!b) return
+      const desplazamientos: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }
+      const actual = new Date(`${b.dataset.fecha}T12:00:00Z`)
+      let destino: Date | null = null
+      if (e.key in desplazamientos) destino = new Date(actual.getTime() + desplazamientos[e.key] * 864e5)
+      else if (e.key === 'Home') destino = new Date(actual.getTime() - ((actual.getUTCDay() + 6) % 7) * 864e5)
+      else if (e.key === 'End') destino = new Date(actual.getTime() + (6 - ((actual.getUTCDay() + 6) % 7)) * 864e5)
+      else if (e.key === 'PageUp' || e.key === 'PageDown') {
+        e.preventDefault()
+        const paso = e.key === 'PageUp' ? -1 : 1
+        if ((paso < 0 && esPrimerMes()) || (paso > 0 && esUltimoMes())) return
+        const d = new Date(Date.UTC(estado.mes.a, estado.mes.m0 + paso, 1))
+        const dias = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()
+        cambiarMes(paso, iso(d.getUTCFullYear(), d.getUTCMonth(), Math.min(actual.getUTCDate(), dias)))
+        return
+      } else return
+      e.preventDefault()
+      const f = destino.toISOString().slice(0, 10)
+      const mismoMes = destino.getUTCMonth() === estado.mes.m0
+      if (mismoMes) {
+        estado.foco = f
+        cuerpo.querySelectorAll<HTMLButtonElement>('.dia').forEach((x) => (x.tabIndex = x.dataset.fecha === f ? 0 : -1))
+        cuerpo.querySelector<HTMLButtonElement>(`[data-fecha="${f}"]`)?.focus()
+      } else {
+        const paso = destino < actual ? -1 : 1
+        if ((paso < 0 && esPrimerMes()) || (paso > 0 && esUltimoMes())) return
+        cambiarMes(paso, f)
+      }
+    }, { signal })
+
+    /* ---------- Horas ---------- */
+    const horasFecha = $('[data-horas-fecha]')
+    const sinDia = $('[data-horas-sin-dia]')
+    const sinMesas = $('[data-horas-sin-mesas]')
+    const grupos = $('[data-horas-grupos]')
+    const domingo = $('[data-horas-domingo]')
+    const listaComida = $('[data-grupo="comida"] ul')
+    const listaCena = $('[data-grupo="cena"] ul')
+    const grupoCena = $('[data-grupo="cena"]')
+
+    const pintarHoras = () => {
+      sinDia.hidden = Boolean(estado.fecha)
+      if (!estado.fecha) {
+        grupos.hidden = true
+        sinMesas.hidden = true
+        horasFecha.textContent = ''
+        return
+      }
+      horasFecha.textContent = mayuscula(formatoFecha(estado.fecha, lang))
+      const { comida, cena } = horasDelDia(estado.fecha)
+      const libres = [...comida, ...cena].filter((h) => !h.completa)
+      sinMesas.hidden = libres.length > 0
+      grupos.hidden = libres.length === 0
+      const boton = (h: { hora: string; completa: boolean }) => {
+        const li = document.createElement('li')
+        const b = document.createElement('button')
+        b.type = 'button'
+        b.className = 'hora'
+        b.textContent = formatoHora(h.hora)
+        b.dataset.hora = h.hora
+        if (h.completa) {
+          b.disabled = true
+          b.setAttribute('aria-label', rellenar(t.horas.completa, { hora: formatoHora(h.hora) }))
+        } else b.setAttribute('aria-pressed', String(h.hora === estado.hora))
+        li.append(b)
+        return li
+      }
+      listaComida.replaceChildren(...comida.map(boton))
+      listaCena.replaceChildren(...cena.map(boton))
+      const esDomingo = new Date(`${estado.fecha}T12:00:00Z`).getUTCDay() === 0
+      domingo.hidden = !esDomingo
+      grupoCena.querySelector('h4')!.hidden = esDomingo
+    }
+
+    grupos.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.hora')
+      if (!b || b.disabled) return
+      estado.hora = b.dataset.hora!
+      grupos.querySelectorAll<HTMLButtonElement>('.hora:not(:disabled)').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+      erroresPaso1.replaceChildren()
+    }, { signal })
+
+    const elegirDia = (f: string) => {
+      if (estado.fecha !== f) estado.hora = null
+      estado.fecha = f
+      estado.foco = f
+      cuerpo.querySelectorAll<HTMLButtonElement>('.dia:not([aria-disabled])').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fecha === f)))
+      cuerpo.querySelectorAll<HTMLButtonElement>('.dia').forEach((x) => (x.tabIndex = x.dataset.fecha === f ? 0 : -1))
+      pintarHoras()
+      erroresPaso1.replaceChildren()
+    }
+
+    /* ---------- Paso 1 → 2 ---------- */
+    const erroresPaso1 = $('[data-errores-paso1]')
+    const eleccion = $('[data-eleccion]')
+    $('[data-continuar]').addEventListener('click', () => {
+      const faltan: string[] = []
+      if (!estado.comensales) faltan.push(t.errores.faltaComensales)
+      if (!estado.fecha) faltan.push(t.errores.faltaDia)
+      else if (!estado.hora) faltan.push(t.errores.faltaHora)
+      erroresPaso1.replaceChildren(...faltan.map((m) => Object.assign(document.createElement('p'), { textContent: m })))
+      if (faltan.length) return
+      eleccion.textContent = `${mayuscula(formatoFecha(estado.fecha!, lang))} · ${formatoHora(estado.hora!)} · ${
+        estado.comensales === 1 ? t.comensales.anuncio1 : rellenar(t.comensales.anuncio, { n: estado.comensales })
+      }`
+      irAPaso(2)
+    }, { signal })
+
+    /* ---------- Paso 2: datos ---------- */
+    const form = $<HTMLFormElement>('form[data-paso="2"]')
+    const campo = <T extends HTMLElement>(id: string) => form.querySelector<T>(`#${id}`)!
+    const nombre = campo<HTMLInputElement>('r-nombre')
+    const telefono = campo<HTMLInputElement>('r-telefono')
+    const correo = campo<HTMLInputElement>('r-correo')
+    const observaciones = campo<HTMLTextAreaElement>('r-observaciones')
+    const privacidad = campo<HTMLInputElement>('r-privacidad')
+    const reglas: Regla[] = [
+      { control: nombre, validar: () => (nombre.value.trim() ? null : t.errores.nombreVacio) },
+      {
+        control: telefono,
+        validar: () => (!telefono.value.trim() ? t.errores.telefonoVacio : telefonoValido(telefono.value) ? null : t.errores.telefonoMal),
+      },
+      {
+        control: correo,
+        validar: () => (!correo.value.trim() ? t.errores.correoVacio : correoValido(correo.value) ? null : t.errores.correoMal),
+      },
+      { control: privacidad, validar: () => (privacidad.checked ? null : t.errores.privacidad) },
+    ]
+    const validarTodo = prepararValidacion(reglas, signal)
+    const resumenErrores = $('[data-errores-paso2]')
+
+    $('[data-volver]').addEventListener('click', () => irAPaso(1), { signal })
+    form.addEventListener('submit', (e) => {
+      e.preventDefault() // Demo: no se envía nada.
+      const n = validarTodo()
+      resumenErrores.hidden = n === 0
+      resumenErrores.textContent = n ? rellenar(t.errores.resumen, { n }) : ''
+      if (n) return
+      pintarResumen()
+      irAPaso(3)
+    }, { signal })
+
+    /* ---------- Paso 3: resumen ---------- */
+    const pintarResumen = () => {
+      const nombreLimpio = nombre.value.trim()
+      $('[data-resumen-titular]').innerHTML = textoRico(rellenar(t.resumen.titular, { nombre: nombreLimpio.replace(/[*[\]]/g, '') }))
+      $('[data-resumen="dia"]').textContent = mayuscula(formatoFecha(estado.fecha!, lang))
+      $('[data-resumen="hora"]').textContent = formatoHora(estado.hora!)
+      $('[data-resumen="comensales"]').textContent = String(estado.comensales)
+      $('[data-resumen="nombre"]').textContent = nombreLimpio
+      const obs = observaciones.value.trim()
+      $('[data-resumen-obs-fila]').hidden = !obs
+      $('[data-resumen="observaciones"]').textContent = obs
+    }
+    $('[data-otra]').addEventListener('click', () => {
+      reiniciar(form, reglas)
+      resumenErrores.hidden = true
+      estado.fecha = null
+      estado.hora = null
+      estado.comensales = 2
+      pintarComensales(false)
+      pintarCalendario()
+      pintarHoras()
+      irAPaso(1)
+    }, { signal })
+
+    pintarCalendario()
+    pintarHoras()
+  }
+
+  document.addEventListener('astro:page-load', iniciar)
+</script>

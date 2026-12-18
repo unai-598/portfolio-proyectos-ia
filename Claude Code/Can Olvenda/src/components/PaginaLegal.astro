@@ -1,0 +1,65 @@
+---
+// Página legal común (aviso legal, privacidad y cookies): cabecera, apartados en una columna y fecha.
+// Textos: src/i18n/paginas/legales.ts. Lo que quede como [PENDIENTE: …] sale resaltado para no publicarlo sin querer.
+import Layout from '@/layouts/Layout.astro'
+import EncabezadoBloque from '@/components/EncabezadoBloque.astro'
+import { RESPONSABLE } from '@/data/negocio'
+import { textosLegales, type PaginaLegal } from '@/i18n/paginas/legales'
+import { textos } from '@/i18n/ui'
+import { textoRico } from '@/lib/texto-rico'
+import type { Idioma } from '@/i18n/rutas'
+
+interface Props {
+  lang: Idioma
+  pagina: PaginaLegal
+}
+const { lang, pagina } = Astro.props
+const tl = textosLegales[lang]
+const contenido = tl[pagina]
+
+const html = (parrafo: string) =>
+  textoRico(parrafo.replaceAll('{responsable}', RESPONSABLE.nombre).replaceAll('{correo}', RESPONSABLE.correo)).replace(
+    /\[PENDIENTE:[^\]]*\]/g,
+    (marca) => `<mark>${marca}</mark>`,
+  )
+---
+
+<Layout lang={lang} pagina={pagina} descripcion={contenido.descripcion}>
+  <section class="cabecera-pagina fondo-beige">
+    <div class="contenedor">
+      <EncabezadoBloque titular={textos(lang).legales[pagina]} entradilla={contenido.entradilla} nivel="h1" />
+    </div>
+  </section>
+
+  <div class="seccion">
+    <div class="contenedor legal">
+      {
+        contenido.apartados.map((apartado) => (
+          <section class="prosa">
+            <h2 class="titular titular--h3">{apartado.titulo}</h2>
+            {apartado.parrafos.map((parrafo) => (
+              <p set:html={html(parrafo)} />
+            ))}
+          </section>
+        ))
+      }
+      <p class="texto-suave texto-pequeno">{tl.actualizado}</p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .cabecera-pagina {
+    padding-block: clamp(var(--esp-7), 6vw, var(--esp-9)) clamp(var(--esp-6), 4vw, var(--esp-7));
+  }
+  .cabecera-pagina :global(.encabezado-bloque) {
+    margin-bottom: 0;
+  }
+  .legal {
+    display: grid;
+    gap: var(--esp-7);
+  }
+  .legal p {
+    overflow-wrap: anywhere;
+  }
+</style>

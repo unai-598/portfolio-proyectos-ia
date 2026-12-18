@@ -1,0 +1,447 @@
+---
+// Cabecera común (PRD 4 y 6): logotipo en texto, menú, selector de idioma y «Reservar mesa» siempre a la vista.
+// En ordenador: enlaces a la izquierda, logotipo en el centro, Contacto + idioma + botón + hamburguesa a la derecha.
+// En móvil: logotipo, botón y hamburguesa.
+// La hamburguesa abre las 6 páginas: a pantalla completa en el móvil y en un desplegable bajo el icono en ordenador.
+// Escape la cierra; en ordenador también un clic fuera o salir con el tabulador.
+// Al bajar, la cabecera se compacta y gana fondo. Con `sobreFoto`, empieza transparente sobre la foto de portada.
+import { ruta, alternativas, type Idioma, type Pagina } from '@/i18n/rutas'
+import { textos } from '@/i18n/ui'
+import SelectorIdioma from './SelectorIdioma.astro'
+
+interface Props {
+  lang: Idioma
+  pagina: Pagina
+  sobreFoto?: boolean
+}
+const { lang, pagina, sobreFoto = false } = Astro.props
+const t = textos(lang)
+
+const izquierda: Pagina[] = ['nosotros', 'carta', 'equipo']
+const derecha: Pagina[] = ['contacto']
+const movil: Pagina[] = ['inicio', 'nosotros', 'carta', 'equipo', 'reservas', 'contacto']
+type PaginaNav = keyof typeof t.nav
+const actual = (p: Pagina) => (p === pagina ? 'page' : undefined)
+---
+
+<header class="cabecera" data-cabecera data-sobre-foto={sobreFoto ? '' : undefined}>
+  <div class="cabecera__barra contenedor">
+    <nav class="cabecera__nav cabecera__nav--izq" aria-label={t.accesible.navPrincipal}>
+      <ul role="list">
+        {
+          izquierda.map((p) => (
+            <li>
+              <a class="subrayado-crece" href={ruta(p, lang)} aria-current={actual(p)}>
+                {t.nav[p as PaginaNav]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="cabecera__logo" href={ruta('inicio', lang)} aria-current={actual('inicio')}>{t.marca}</a>
+
+    <div class="cabecera__derecha">
+      <div class="cabecera__nav cabecera__nav--der">
+        <ul role="list">
+          {
+            derecha.map((p) => (
+              <li>
+                <a class="subrayado-crece" href={ruta(p, lang)} aria-current={actual(p)}>
+                  {t.nav[p as PaginaNav]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="cabecera__idioma">
+        <SelectorIdioma lang={lang} pagina={pagina} />
+      </div>
+      <a class="boton boton--primario cabecera__reservar" href={ruta('reservas', lang)} aria-current={actual('reservas')}>
+        {t.botonReservar}
+      </a>
+      <button
+        type="button"
+        class="cabecera__hamburguesa"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        data-texto-abrir={t.accesible.abrirMenu}
+        data-texto-cerrar={t.accesible.cerrarMenu}
+        aria-label={t.accesible.abrirMenu}
+      >
+        <span class="cabecera__lineas" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu-movil" id="menu-movil" data-abierto="false">
+    <nav aria-label={t.accesible.navPrincipal}>
+      <ul role="list" class="menu-movil__lista">
+        {
+          movil.map((p, i) => (
+            <li style={`--orden: ${i}`}>
+              <a href={ruta(p, lang)} aria-current={actual(p)}>
+                {t.nav[p as PaginaNav]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <ul role="list" class="menu-movil__idiomas" aria-label={t.accesible.selectorIdioma}>
+      {
+        alternativas(pagina).map(({ idioma, href }) => (
+          <li>
+            <a href={href} hreflang={idioma} lang={idioma} aria-current={idioma === lang ? 'page' : undefined}>
+              {t.idiomas[idioma]}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    color: var(--color-texto);
+    background: var(--color-crema);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--dur-media) var(--curva),
+      border-color var(--dur-media) var(--curva),
+      color var(--dur-media) var(--curva);
+  }
+  .cabecera[data-sobre-foto] {
+    position: fixed;
+    inset: 0 0 auto;
+    background: transparent;
+    color: var(--color-texto-claro);
+  }
+  .cabecera[data-compacta],
+  .cabecera[data-menu-abierto] {
+    background: var(--color-crema);
+    color: var(--color-texto);
+    border-bottom-color: var(--color-linea);
+  }
+
+  .cabecera[data-sobre-foto]:not([data-compacta]):not([data-menu-abierto]) :focus-visible {
+    outline-color: var(--color-texto-claro);
+  }
+
+  .cabecera__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-3);
+    height: var(--alto-cabecera);
+    transition: height var(--dur-media) var(--curva);
+  }
+  .cabecera[data-compacta] .cabecera__barra {
+    height: var(--alto-cabecera-compacta);
+  }
+
+  .cabecera__logo {
+    font-family: var(--fuente-titular);
+    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cabecera__nav ul {
+    display: flex;
+    gap: clamp(var(--esp-4), 2vw, var(--esp-6));
+    list-style: none;
+    padding: 0;
+  }
+  .cabecera__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-min);
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: var(--tracking-rotulo);
+    text-transform: uppercase;
+  }
+  .cabecera__nav a::after {
+    bottom: 0.7rem;
+  }
+
+  .cabecera__derecha {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+  }
+  .cabecera__reservar {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  /* Móvil: sin enlaces sueltos ni desplegable; menú plegable */
+  .cabecera__nav,
+  .cabecera__idioma {
+    display: none;
+  }
+
+  .cabecera__hamburguesa {
+    display: grid;
+    place-items: center;
+    width: var(--toque-min);
+    height: var(--toque-min);
+    margin-right: calc(-1 * var(--esp-2));
+    background: none;
+    border: 0;
+  }
+  .cabecera__lineas,
+  .cabecera__lineas::before,
+  .cabecera__lineas::after {
+    display: block;
+    width: 1.375rem;
+    height: 1.5px;
+    background: currentColor;
+    transition:
+      transform var(--dur-media) var(--curva),
+      opacity var(--dur-rapida) var(--curva);
+  }
+  .cabecera__lineas {
+    position: relative;
+  }
+  .cabecera__lineas::before,
+  .cabecera__lineas::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .cabecera__lineas::before {
+    transform: translateY(-7px);
+  }
+  .cabecera__lineas::after {
+    transform: translateY(7px);
+  }
+  [aria-expanded='true'] .cabecera__lineas {
+    background: transparent;
+  }
+  [aria-expanded='true'] .cabecera__lineas::before {
+    transform: rotate(45deg);
+  }
+  [aria-expanded='true'] .cabecera__lineas::after {
+    transform: rotate(-45deg);
+  }
+
+  /* Panel del menú móvil: se despliega (opacidad y desplazamiento) */
+  .menu-movil {
+    position: fixed;
+    inset: var(--alto-cabecera) 0 0;
+    z-index: 49;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--esp-6);
+    padding: var(--esp-6) var(--margen-lateral) var(--esp-7);
+    overflow-y: auto;
+    background: var(--color-crema);
+    color: var(--color-texto);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--dur-media) var(--curva),
+      transform var(--dur-media) var(--curva),
+      visibility 0s linear var(--dur-media);
+  }
+  .cabecera[data-compacta] .menu-movil {
+    top: var(--alto-cabecera-compacta);
+  }
+  .menu-movil[data-abierto='true'] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-media) var(--curva),
+      transform var(--dur-media) var(--curva),
+      visibility 0s;
+  }
+  .menu-movil__lista {
+    display: grid;
+    gap: var(--esp-1);
+  }
+  .menu-movil__lista a {
+    display: block;
+    padding: var(--esp-2) 0;
+    font-family: var(--fuente-titular);
+    font-size: clamp(2rem, 1.6rem + 2vw, 2.75rem);
+    line-height: 1.15;
+    text-decoration: none;
+  }
+  .menu-movil__lista a[aria-current='page'] {
+    font-style: italic;
+    color: var(--color-teja);
+  }
+  .menu-movil__idiomas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2) var(--esp-5);
+    padding-top: var(--esp-5);
+    border-top: 1px solid var(--color-linea);
+  }
+  .menu-movil__idiomas a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-min);
+    font-size: var(--fs-pequeno);
+    text-decoration: none;
+  }
+  .menu-movil__idiomas a[aria-current='page'] {
+    color: var(--color-teja);
+    font-weight: 500;
+    text-decoration: underline;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-movil__lista li {
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity var(--dur-media) var(--curva),
+        transform var(--dur-media) var(--curva);
+      transition-delay: calc(var(--orden) * 40ms);
+    }
+    .menu-movil[data-abierto='true'] .menu-movil__lista li {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (min-width: 30em) {
+    .cabecera__reservar {
+      padding: 0.7rem 1.1rem;
+      letter-spacing: 0.12em;
+    }
+  }
+
+  /* Ordenador: enlaces visibles, logotipo centrado */
+  @media (min-width: 60em) {
+    .cabecera__barra {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+    .cabecera__nav,
+    .cabecera__idioma {
+      display: block;
+    }
+    .cabecera__derecha {
+      justify-content: flex-end;
+      gap: clamp(var(--esp-1), 4vw - 2.2rem, var(--esp-4));
+    }
+    .cabecera__reservar {
+      padding: 0.8rem 1.4rem;
+      font-size: var(--fs-rotulo);
+      letter-spacing: var(--tracking-rotulo);
+    }
+
+    /* El menú es un desplegable bajo la hamburguesa, alineado con el borde del contenido */
+    .menu-movil,
+    .cabecera[data-compacta] .menu-movil {
+      position: absolute;
+      inset: calc(100% + 1px) max(var(--margen-lateral), calc((100% - var(--ancho-max)) / 2)) auto auto;
+      min-width: 15rem;
+      max-height: calc(100vh - var(--alto-cabecera) - var(--esp-4));
+      padding: var(--esp-3) 0;
+      border: 1px solid var(--color-linea);
+      border-top: 0;
+      border-radius: 0 0 var(--radio) var(--radio);
+      box-shadow: var(--sombra-suave);
+    }
+    .menu-movil__lista {
+      gap: 0;
+    }
+    .menu-movil__lista a {
+      display: flex;
+      align-items: center;
+      min-height: var(--toque-min);
+      padding: var(--esp-1) var(--esp-5);
+      font-size: var(--fs-h4);
+    }
+    .menu-movil__lista a:hover,
+    .menu-movil__lista a:focus-visible {
+      background: var(--color-beige);
+      outline-offset: -2px;
+    }
+    /* El idioma ya tiene su propio desplegable en la barra */
+    .menu-movil__idiomas {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  let control: AbortController | undefined
+
+  function iniciar() {
+    control?.abort()
+    control = new AbortController()
+    const { signal } = control
+    const cabecera = document.querySelector<HTMLElement>('[data-cabecera]')
+    if (!cabecera) return
+    const boton = cabecera.querySelector<HTMLButtonElement>('.cabecera__hamburguesa')!
+    const panel = cabecera.querySelector<HTMLElement>('#menu-movil')!
+    const fuera = () => document.querySelectorAll<HTMLElement>('body > :not(header):not(script), .cabecera__barra > :not(.cabecera__derecha), .cabecera__derecha > :not(.cabecera__hamburguesa)')
+
+    // Cabecera compacta al bajar
+    const compactar = () => cabecera.toggleAttribute('data-compacta', window.scrollY > 24)
+    compactar()
+    window.addEventListener('scroll', compactar, { passive: true, signal })
+
+    // Menú de páginas: en móvil ocupa la pantalla y bloquea el resto; en ordenador es un desplegable.
+    const ordenador = matchMedia('(min-width: 60em)')
+    const abierto = () => boton.getAttribute('aria-expanded') === 'true'
+    const poner = (abrir: boolean, devolverFoco = false) => {
+      boton.setAttribute('aria-expanded', String(abrir))
+      boton.setAttribute('aria-label', (abrir ? boton.dataset.textoCerrar : boton.dataset.textoAbrir) ?? '')
+      panel.dataset.abierto = String(abrir)
+      cabecera.toggleAttribute('data-menu-abierto', abrir)
+      const bloquear = abrir && !ordenador.matches
+      document.documentElement.style.overflow = bloquear ? 'hidden' : ''
+      // En móvil, mientras está abierto, el resto de la página no se puede alcanzar con el teclado.
+      fuera().forEach((el) => (el.inert = bloquear))
+      if (bloquear) panel.querySelector<HTMLAnchorElement>('a')?.focus()
+      else if (devolverFoco) boton.focus()
+    }
+    poner(false)
+
+    boton.addEventListener('click', () => poner(!abierto()), { signal })
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && abierto()) poner(false, true)
+      },
+      { signal },
+    )
+    // En ordenador se cierra al hacer clic fuera o al salir con el tabulador.
+    const dentro = (n: EventTarget | null) => n instanceof Node && (boton.contains(n) || panel.contains(n))
+    document.addEventListener('click', (e) => ordenador.matches && abierto() && !dentro(e.target) && poner(false), { signal })
+    cabecera.addEventListener(
+      'focusout',
+      (e) => {
+        if (ordenador.matches && abierto() && e.relatedTarget && dentro(e.target) && !dentro(e.relatedTarget)) poner(false)
+      },
+      { signal },
+    )
+    // Al pasar de móvil a ordenador (o al revés) con el menú abierto, se cierra.
+    ordenador.addEventListener('change', () => abierto() && poner(false), { signal })
+  }
+
+  document.addEventListener('astro:page-load', iniciar)
+  document.addEventListener('astro:before-swap', () => {
+    document.documentElement.style.overflow = ''
+  })
+</script>

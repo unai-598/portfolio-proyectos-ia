@@ -1,0 +1,21 @@
+# dependencias y compilación
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# claves (nunca a git)
+.env
+.env.*
+!.env.example
+
+# imágenes con IA: masters y registro de generaciones
+scripts/output/
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# datos locales del CLI de Supabase
+supabase/.temp/
+supabase/.branches/

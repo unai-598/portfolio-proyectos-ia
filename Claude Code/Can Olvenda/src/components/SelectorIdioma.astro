@@ -1,0 +1,189 @@
+---
+// Selector de idioma ES/CA/EN en forma de menú desplegable (PRD, «Selector de idioma»).
+// Lleva a la MISMA página en el otro idioma (tabla de rutas de src/i18n/rutas.ts).
+// Es un botón que muestra u oculta una lista de enlaces: Escape lo cierra y devuelve el foco,
+// las flechas arriba y abajo recorren las opciones y se cierra al salir con el tabulador.
+import { alternativas, type Idioma, type Pagina } from '@/i18n/rutas'
+import { textos } from '@/i18n/ui'
+
+interface Props {
+  lang: Idioma
+  pagina: Pagina
+}
+const { lang, pagina } = Astro.props
+const t = textos(lang)
+const id = 'idiomas-lista'
+---
+
+<div class="selector-idioma" data-selector-idioma>
+  <button
+    type="button"
+    class="selector-idioma__boton"
+    aria-expanded="false"
+    aria-controls={id}
+    aria-label={`${lang.toUpperCase()} · ${t.accesible.selectorIdioma}`}
+  >
+    <span aria-hidden="true">{lang.toUpperCase()}</span>
+    <span class="selector-idioma__flecha" aria-hidden="true"></span>
+  </button>
+  <ul class="selector-idioma__lista" id={id} role="list" hidden>
+    {
+      alternativas(pagina).map(({ idioma, href }) => (
+        <li>
+          <a
+            href={href}
+            hreflang={idioma}
+            lang={idioma}
+            aria-current={idioma === lang ? 'page' : undefined}
+          >
+            {t.idiomas[idioma]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .selector-idioma {
+    position: relative;
+  }
+  .selector-idioma__boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: var(--toque-min);
+    min-width: var(--toque-min);
+    padding: 0 var(--esp-2);
+    background: none;
+    border: 0;
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: var(--tracking-rotulo);
+    color: inherit;
+  }
+  .selector-idioma__flecha {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--dur-rapida) var(--curva);
+  }
+  [aria-expanded='true'] .selector-idioma__flecha {
+    transform: translateY(1px) rotate(-135deg);
+  }
+  .selector-idioma__lista {
+    position: absolute;
+    top: calc(100% + var(--esp-1));
+    right: 0;
+    z-index: 60;
+    min-width: 11rem;
+    padding: var(--esp-2) 0;
+    background: var(--color-crema);
+    color: var(--color-texto);
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
+    transform-origin: top right;
+    animation: desplegar var(--dur-media) var(--curva);
+  }
+  .selector-idioma__lista a {
+    display: flex;
+    align-items: center;
+    min-height: var(--toque-min);
+    padding: 0 var(--esp-4);
+    font-size: var(--fs-pequeno);
+    text-decoration: none;
+  }
+  .selector-idioma__lista a:hover,
+  .selector-idioma__lista a:focus-visible {
+    background: var(--color-beige);
+    outline-offset: -2px;
+  }
+  .selector-idioma__lista a[aria-current='page'] {
+    color: var(--color-teja);
+    font-weight: 500;
+  }
+  @keyframes desplegar {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+</style>
+
+<script>
+  let control: AbortController | undefined
+
+  function iniciar() {
+    control?.abort()
+    control = new AbortController()
+    const { signal } = control
+
+    document.querySelectorAll<HTMLElement>('[data-selector-idioma]').forEach((raiz) => {
+      const boton = raiz.querySelector<HTMLButtonElement>('button')!
+      const lista = raiz.querySelector<HTMLElement>('ul')!
+      const enlaces = () => Array.from(lista.querySelectorAll<HTMLAnchorElement>('a'))
+
+      const abrir = (enfocar: 'primero' | 'actual' | null) => {
+        lista.hidden = false
+        boton.setAttribute('aria-expanded', 'true')
+        const objetivo =
+          enfocar === 'primero' ? enlaces()[0] : enfocar === 'actual' ? lista.querySelector<HTMLAnchorElement>('[aria-current]') : null
+        objetivo?.focus()
+      }
+      const cerrar = (devolverFoco = false) => {
+        if (lista.hidden) return
+        lista.hidden = true
+        boton.setAttribute('aria-expanded', 'false')
+        if (devolverFoco) boton.focus()
+      }
+
+      boton.addEventListener('click', () => (lista.hidden ? abrir(null) : cerrar()), { signal })
+      boton.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault()
+            abrir('primero')
+          }
+        },
+        { signal },
+      )
+      raiz.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'Escape') {
+            e.stopPropagation()
+            cerrar(true)
+          }
+          if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !lista.hidden && e.target !== boton) {
+            e.preventDefault()
+            const lista_ = enlaces()
+            const i = lista_.indexOf(document.activeElement as HTMLAnchorElement)
+            const siguiente = e.key === 'ArrowDown' ? (i + 1) % lista_.length : (i - 1 + lista_.length) % lista_.length
+            lista_[siguiente].focus()
+          }
+        },
+        { signal },
+      )
+      raiz.addEventListener(
+        'focusout',
+        (e) => {
+          if (!raiz.contains(e.relatedTarget as Node | null)) cerrar()
+        },
+        { signal },
+      )
+      document.addEventListener(
+        'click',
+        (e) => {
+          if (!raiz.contains(e.target as Node)) cerrar()
+        },
+        { signal },
+      )
+    })
+  }
+
+  document.addEventListener('astro:page-load', iniciar)
+</script>

@@ -1,0 +1,307 @@
+[
+  {
+    "categoria": "Entrantes",
+    "platos": [
+      {
+        "nombre": "Croquetas de rustido",
+        "nombreCa": "Croquetes de rostit",
+        "nombreEn": "Roast-meat croquettes",
+        "descripcion": "6 croquetas cremosas con la carne del rustido de los domingos.",
+        "ingredientes": "Pollo, cerdo, ternera, leche, harina, huevo, pan rallado",
+        "alergenos": "Gluten, huevo, lácteos",
+        "precioEuros": 14
+      },
+      {
+        "nombre": "Alcachofas a la brasa",
+        "nombreCa": "Carxofes a la brasa",
+        "nombreEn": "Ember-roasted artichokes",
+        "descripcion": "Alcachofas del Prat asadas enteras sobre encina, con romesco.",
+        "ingredientes": "Alcachofa del Prat, aceite de oliva, ñora, avellana, almendra, ajo, pan tostado",
+        "alergenos": "Gluten, frutos de cáscara",
+        "precioEuros": 16
+      },
+      {
+        "nombre": "Coca de recapte",
+        "nombreCa": "Coca de recapte",
+        "nombreEn": "Coca de recapte flatbread",
+        "descripcion": "Coca fina con escalivada, anchoas de L'Escala y butifarra negra.",
+        "ingredientes": "Harina, pimiento rojo, berenjena, cebolla, anchoa, butifarra negra, aceite de oliva",
+        "alergenos": "Gluten, pescado",
+        "precioEuros": 15
+      },
+      {
+        "nombre": "Canelones de la abuela Montserrat",
+        "nombreCa": "Canelons de l'àvia Montserrat",
+        "nombreEn": "Grandmother Montserrat's cannelloni",
+        "descripcion": "La receta de 1968: 3 canelones de carne con bechamel gratinada.",
+        "ingredientes": "Pasta fresca de trigo y huevo, ternera, cerdo, pollo, foie gras de pato, apio, vino rancio, leche, queso parmesano, nuez moscada",
+        "alergenos": "Gluten, huevo, lácteos, apio, sulfitos",
+        "precioEuros": 19
+      },
+      {
+        "nombre": "Ensalada de tomate de temporada",
+        "nombreCa": "Amanida de tomàquet de temporada",
+        "nombreEn": "Seasonal tomato salad",
+        "descripcion": "Tomates del Maresme con cebolla tierna, olivas arbequinas y ventresca.",
+        "ingredientes": "Tomate, cebolla tierna, oliva arbequina, ventresca de bonito, aceite de oliva",
+        "alergenos": "Pescado",
+        "precioEuros": 14
+      }
+    ]
+  },
+  {
+    "categoria": "Arroces",
+    "nota": "Solo domingos a mediodía. Precio por persona, mínimo 2 personas.",
+    "platos": [
+      {
+        "nombre": "Arroz de montaña",
+        "nombreCa": "Arròs de muntanya",
+        "nombreEn": "Mountain rice",
+        "descripcion": "Arroz seco con costilla de cerdo, conejo, setas y alcachofa.",
+        "ingredientes": "Arroz bomba, costilla de cerdo, conejo, setas, alcachofa, tomate, cebolla, ajo",
+        "alergenos": "Apio",
+        "precioEuros": 28
+      },
+      {
+        "nombre": "Arroz negro de sepia",
+        "nombreCa": "Arròs negre de sípia",
+        "nombreEn": "Black rice with cuttlefish",
+        "descripcion": "Con su tinta, sepia de la lonja y alioli suave.",
+        "ingredientes": "Arroz bomba, sepia, tinta de sepia, pescado de roca, cangrejo, ajo, aceite de oliva, huevo",
+        "alergenos": "Moluscos, pescado, huevo, crustáceos, apio",
+        "precioEuros": 27
+      },
+      {
+        "nombre": "Arroz de pato y setas",
+        "nombreCa": "Arròs d'ànec i bolets",
+        "nombreEn": "Duck and mushroom rice",
+        "descripcion": "Arroz meloso con magret de pato a la brasa y rovellones.",
+        "ingredientes": "Arroz bomba, pato, rovellones, cebolla, vino rancio, tomillo",
+        "alergenos": "Apio, sulfitos",
+        "precioEuros": 29
+      },
+      {
+        "nombre": "Arroz de bogavante",
+        "nombreCa": "Arròs de llamàntol",
+        "nombreEn": "Lobster rice",
+        "descripcion": "Arroz caldoso con medio bogavante por persona.",
+        "ingredientes": "Arroz bomba, bogavante, pescado de roca, ñora, tomate, ajo, brandy",
+        "alergenos": "Crustáceos, pescado, apio, sulfitos",
+        "precioEuros": 38
+      }
+    ]
+  },
+  {
+    "categoria": "Pescados",
+    "platos": [
+      {
+        "nombre": "Rodaballo a la brasa",
+        "nombreCa": "Rèmol a la brasa",
+        "nombreEn": "Grilled turbot",
+        "descripcion": "Rodaballo salvaje con refrito de ajo y guindilla.",
+        "ingredientes": "Rodaballo, ajo, guindilla, aceite de oliva, vinagre de Jerez",
+        "alergenos": "Pescado, sulfitos",
+        "precioEuros": 34
+      },
+      {
+        "nombre": "Bacalao con samfaina",
+        "nombreCa": "Bacallà amb samfaina",
+        "nombreEn": "Salt cod with samfaina",
+        "descripcion": "Lomo de bacalao confitado sobre samfaina de verduras asadas.",
+        "ingredientes": "Bacalao, pimiento, berenjena, calabacín, tomate, cebolla, aceite de oliva",
+        "alergenos": "Pescado",
+        "precioEuros": 28
+      },
+      {
+        "nombre": "Calamar de potera a la brasa",
+        "nombreCa": "Calamar de potera a la brasa",
+        "nombreEn": "Line-caught grilled squid",
+        "descripcion": "Calamar pescado con potera, con cebolla confitada y su tinta.",
+        "ingredientes": "Calamar, cebolla, tinta de calamar, aceite de oliva, perejil",
+        "alergenos": "Moluscos",
+        "precioEuros": 26
+      },
+      {
+        "nombre": "Suquet de rape",
+        "nombreCa": "Suquet de rap",
+        "nombreEn": "Monkfish suquet",
+        "descripcion": "Guiso marinero de rape, patata y picada de almendra.",
+        "ingredientes": "Rape, gamba, patata, almendra, ajo, pan, tomate, pescado de roca",
+        "alergenos": "Pescado, crustáceos, frutos de cáscara, gluten",
+        "precioEuros": 32
+      }
+    ]
+  },
+  {
+    "categoria": "Carnes",
+    "platos": [
+      {
+        "nombre": "Chuletón de vaca vieja",
+        "nombreCa": "Txuletó de vaca vella",
+        "nombreEn": "Aged beef rib steak",
+        "descripcion": "1 kg de vaca gallega madurada 45 días, para 2 personas.",
+        "ingredientes": "Vaca gallega, pimiento del piquillo, patata, aceite de oliva, sal en escamas",
+        "alergenos": "Ninguno",
+        "precioEuros": 62
+      },
+      {
+        "nombre": "Paletilla de cordero",
+        "nombreCa": "Espatlla de xai",
+        "nombreEn": "Lamb shoulder",
+        "descripcion": "Cordero del Ripollès asado 5 horas y terminado en la brasa.",
+        "ingredientes": "Cordero, romero, ajo, patata, cebolla, vino blanco",
+        "alergenos": "Sulfitos",
+        "precioEuros": 32
+      },
+      {
+        "nombre": "Pollo de payés con ciruelas",
+        "nombreCa": "Pollastre de pagès amb prunes",
+        "nombreEn": "Free-range chicken with prunes",
+        "descripcion": "Guisado a la catalana con ciruelas, piñones y vino rancio.",
+        "ingredientes": "Pollo de payés, ciruela pasa, piñón, cebolla, vino rancio, canela",
+        "alergenos": "Frutos de cáscara, sulfitos",
+        "precioEuros": 24
+      },
+      {
+        "nombre": "Presa ibérica a la brasa",
+        "nombreCa": "Presa ibèrica a la brasa",
+        "nombreEn": "Grilled Iberian pork presa",
+        "descripcion": "Presa de cerdo ibérico con escalivada y salsa de mostaza antigua.",
+        "ingredientes": "Cerdo ibérico, pimiento, berenjena, cebolla, mostaza, miel",
+        "alergenos": "Mostaza",
+        "precioEuros": 27
+      }
+    ]
+  },
+  {
+    "categoria": "Postres",
+    "platos": [
+      {
+        "nombre": "Crema catalana",
+        "nombreCa": "Crema catalana",
+        "nombreEn": "Crema catalana",
+        "descripcion": "Con piel de limón y canela, quemada al momento.",
+        "ingredientes": "Leche, yema de huevo, azúcar, maicena, limón, canela",
+        "alergenos": "Huevo, lácteos",
+        "precioEuros": 8
+      },
+      {
+        "nombre": "Tarta de queso a la brasa",
+        "nombreCa": "Pastís de formatge a la brasa",
+        "nombreEn": "Ember-baked cheesecake",
+        "descripcion": "Cremosa por dentro y tostada al fuego de encina.",
+        "ingredientes": "Queso de vaca, queso de cabra, nata, huevo, azúcar, harina",
+        "alergenos": "Lácteos, huevo, gluten",
+        "precioEuros": 10
+      },
+      {
+        "nombre": "Peras al vino",
+        "nombreCa": "Peres al vi",
+        "nombreEn": "Pears poached in wine",
+        "descripcion": "Peras de Lleida cocidas en vino tinto con especias y helado de vainilla.",
+        "ingredientes": "Pera, vino tinto, azúcar, canela, clavo, naranja, leche, nata, vainilla, huevo",
+        "alergenos": "Sulfitos, lácteos, huevo",
+        "precioEuros": 9
+      },
+      {
+        "nombre": "Mel i mató con nueces",
+        "nombreCa": "Mel i mató amb nous",
+        "nombreEn": "Mató cheese with honey and walnuts",
+        "descripcion": "Requesón fresco con miel de romero y nueces tostadas.",
+        "ingredientes": "Mató de cabra, miel de romero, nueces",
+        "alergenos": "Lácteos, frutos de cáscara",
+        "precioEuros": 9
+      }
+    ]
+  },
+  {
+    "categoria": "Menús degustación",
+    "nota": "Para toda la mesa. Precio por persona, sin bebida salvo que se indique.",
+    "platos": [
+      {
+        "nombre": "Menú de mercado",
+        "nombreCa": "Menú de mercat",
+        "nombreEn": "Market menu",
+        "descripcion": "5 pases con lo mejor del mercado de la semana.",
+        "ingredientes": "Los de cada pase (ver sus fichas)",
+        "pases": "Esta semana: 1. Ensalada de tomate de temporada · 2. Alcachofas a la brasa · 3. Calamar de potera a la brasa · 4. Pollo de payés con ciruelas · 5. Crema catalana",
+        "maridaje": "Opcional, 3 copas: 28 € por persona",
+        "alergenos": "Gluten, huevo, lácteos, pescado, moluscos, frutos de cáscara, sulfitos. Adaptamos los pases si nos avisa al reservar.",
+        "precioEuros": 68
+      },
+      {
+        "nombre": "Menú de la brasa",
+        "nombreCa": "Menú de la brasa",
+        "nombreEn": "Embers menu",
+        "descripcion": "7 pases, todos con paso por el fuego de encina.",
+        "ingredientes": "Los de cada pase (ver sus fichas)",
+        "pases": "1. Coca de recapte · 2. Alcachofas a la brasa · 3. Calamar de potera a la brasa · 4. Rodaballo a la brasa · 5. Presa ibérica a la brasa · 6. Chuletón de vaca vieja (ración) · 7. Tarta de queso a la brasa",
+        "maridaje": "Opcional, 5 copas elegidas por Helena Brucanell: 42 € por persona",
+        "alergenos": "Gluten, huevo, lácteos, pescado, moluscos, frutos de cáscara, mostaza, sulfitos. Adaptamos los pases si nos avisa al reservar.",
+        "precioEuros": 85
+      },
+      {
+        "nombre": "Menú de domingo",
+        "nombreCa": "Menú de diumenge",
+        "nombreEn": "Sunday menu",
+        "descripcion": "4 pases con arroz en paella de hierro, para compartir.",
+        "ingredientes": "Los de cada pase (ver sus fichas)",
+        "pases": "1. Croquetas de rustido · 2. Canelones de la abuela Montserrat · 3. Arroz a elegir (montaña, negro o pato y setas) · 4. Mel i mató con nueces",
+        "maridaje": "Incluye 1 copa de vino o cava",
+        "alergenos": "Gluten, huevo, lácteos, apio, frutos de cáscara, sulfitos; moluscos, pescado y crustáceos si se elige arroz negro.",
+        "precioEuros": 58
+      }
+    ]
+  },
+  {
+    "categoria": "Vinos",
+    "nota": "Precio por botella. Pregunte a Helena por los vinos por copa del día.",
+    "platos": [
+      {
+        "nombre": "Clos Avellar 2022 · blanco",
+        "nombreCa": "Clos Avellar 2022 · blanc",
+        "nombreEn": "Clos Avellar 2022 · white",
+        "descripcion": "Xarel·lo del Penedès con 6 meses sobre lías.",
+        "zonaUva": "D.O. Penedès · Xarel·lo",
+        "alergenos": "Sulfitos",
+        "precioEuros": 34
+      },
+      {
+        "nombre": "Mas d'Ormenta 2021 · tinto",
+        "nombreCa": "Mas d'Ormenta 2021 · negre",
+        "nombreEn": "Mas d'Ormenta 2021 · red",
+        "descripcion": "Garnacha y cariñena de Montsant, 12 meses en barrica.",
+        "zonaUva": "D.O. Montsant · Garnacha, cariñena",
+        "alergenos": "Sulfitos",
+        "precioEuros": 42
+      },
+      {
+        "nombre": "Vinyes de Coll Sec 2019 · tinto",
+        "nombreCa": "Vinyes de Coll Sec 2019 · negre",
+        "nombreEn": "Vinyes de Coll Sec 2019 · red",
+        "descripcion": "Garnacha de viñas viejas del Priorat, 18 meses en barrica.",
+        "zonaUva": "D.O.Q. Priorat · Garnacha",
+        "alergenos": "Sulfitos",
+        "precioEuros": 68
+      },
+      {
+        "nombre": "Rosat de Turons 2024 · rosado",
+        "nombreCa": "Rosat de Turons 2024 · rosat",
+        "nombreEn": "Rosat de Turons 2024 · rosé",
+        "descripcion": "Rosado pálido de garnacha del Empordà.",
+        "zonaUva": "D.O. Empordà · Garnacha",
+        "alergenos": "Sulfitos",
+        "precioEuros": 29
+      },
+      {
+        "nombre": "Brut Nature Can Rubial · espumoso",
+        "nombreCa": "Brut Nature Can Rubial · escumós",
+        "nombreEn": "Brut Nature Can Rubial · sparkling",
+        "descripcion": "Espumoso de Sant Sadurní con 30 meses de crianza.",
+        "zonaUva": "Cava · Macabeo, xarel·lo, parellada",
+        "alergenos": "Sulfitos",
+        "precioEuros": 38
+      }
+    ]
+  }
+]

@@ -1,0 +1,588 @@
+---
+// Página Inicio en los 3 idiomas (PRD 5 «Inicio»; textos de CONTENIDO.md, sección 3).
+// Orden de bloques (referencia Amphora): portada → historia → carta en zigzag → opiniones →
+// bloque grande de reservas → jardín → galería del ambiente.
+import Layout from '@/layouts/Layout.astro'
+import Boton from '@/components/Boton.astro'
+import EncabezadoBloque from '@/components/EncabezadoBloque.astro'
+import Imagen from '@/components/Imagen.astro'
+import TextoRico from '@/components/TextoRico.astro'
+import { textos } from '@/i18n/ui'
+import { textosInicio, FILAS_ZIGZAG } from '@/i18n/paginas/inicio'
+import { ruta, type Idioma } from '@/i18n/rutas'
+import { categorias, platos, opiniones } from '@/lib/datos'
+import { formatoPrecio } from '@/lib/formato'
+
+interface Props {
+  lang: Idioma
+}
+const { lang } = Astro.props
+const t = textos(lang)
+const ti = textosInicio[lang]
+
+const todasCategorias = await categorias()
+const todosPlatos = await platos()
+const filas = FILAS_ZIGZAG.map((fila) => ({
+  ...fila,
+  nombre: todasCategorias.find((c) => c.id === fila.categoria)!.nombre[lang],
+  platos: fila.platos.map((id) => todosPlatos.find((p) => p.id === id)!),
+  foto: todosPlatos.find((p) => p.id === fila.foto)!,
+}))
+const lasOpiniones = await opiniones()
+
+// Titular de portada palabra a palabra: cada palabra en su <span>, con su orden; la parte *marcada* va en cursiva.
+const palabrasTitular = ti.portada.titular
+  .split(/(\*[^*]+\*)/)
+  .filter(Boolean)
+  .flatMap((trozo) => {
+    const cursiva = trozo.startsWith('*')
+    return trozo
+      .replace(/\*/g, '')
+      .split(' ')
+      .filter(Boolean)
+      .map((palabra) => ({ palabra, cursiva }))
+  })
+
+const galeria = [
+  { src: 'home/ambiente/comedor.webp', alt: t.alt.galeriaComedor, area: 'comedor' },
+  { src: 'home/ambiente/brasa.webp', alt: t.alt.galeriaBrasa, area: 'brasa' },
+  { src: 'home/ambiente/servicio-sala.webp', alt: t.alt.galeriaServicio, area: 'servicio' },
+  { src: 'home/ambiente/detalle-mesa.webp', alt: t.alt.galeriaDetalle, area: 'detalle' },
+  { src: 'home/ambiente/salon-privado.webp', alt: t.alt.galeriaSalon, area: 'salon' },
+  { src: 'carta/chuleton-vaca.webp', alt: t.alt.galeriaPlato, area: 'plato' },
+]
+---
+
+<Layout lang={lang} pagina="inicio" cabeceraSobreFoto>
+  <!-- Portada -->
+  <section class="portada sobre-foto" aria-labelledby="portada-titular">
+    <Imagen src="home/hero.webp" alt={t.alt.portada} carga="eager" revelar class="portada__foto" />
+    <div class="portada__velo" aria-hidden="true"></div>
+    <div class="portada__contenido contenedor">
+      <p class="rotulo portada__linea">{ti.portada.linea}</p>
+      <h1 class="titular titular--portada portada__titular" id="portada-titular">
+        {
+          palabrasTitular.map(({ palabra, cursiva }, i) => (
+            <>
+              {i > 0 && ' '}
+              {cursiva ? (
+                <em class="palabra" style={`--i: ${i}`}>{palabra}</em>
+              ) : (
+                <span class="palabra" style={`--i: ${i}`}>{palabra}</span>
+              )}
+            </>
+          ))
+        }
+      </h1>
+      <p class="portada__entradilla">{ti.portada.entradilla}</p>
+      <div class="portada__botones">
+        <Boton href={ruta('reservas', lang)}>{t.botonReservar}</Boton>
+        <Boton variante="secundario" href={ruta('carta', lang)}>{t.verCarta}</Boton>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nuestra historia -->
+  <section class="seccion historia" aria-labelledby="historia-titular">
+    <div class="contenedor historia__rejilla">
+      <div class="historia__texto">
+        <EncabezadoBloque rotulo={ti.historia.rotulo} titular={ti.historia.titular} id="historia-titular" />
+        <p class="historia__parrafo" data-aparecer>{ti.historia.texto}</p>
+        <a class="enlace-flecha subrayado-crece" href={ruta('nosotros', lang)} data-aparecer>{ti.historia.enlace}</a>
+      </div>
+      <div class="historia__collage" data-aparecer-grupo>
+        <Imagen src="home/historia-fachada.webp" alt={t.alt.historiaFachada} proporcion="4/5" zoom sizes="(min-width: 60em) 24vw, 50vw" class="historia__f1" />
+        <Imagen src="home/historia-comedor.webp" alt={t.alt.historiaComedor} proporcion="4/5" zoom sizes="(min-width: 60em) 24vw, 50vw" class="historia__f2" />
+        <Imagen src="carta/canelones-montserrat.webp" alt={t.alt.historiaPlato} proporcion="4/3" zoom sizes="(min-width: 60em) 30vw, 70vw" class="historia__f3" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Nuestra carta: zigzag -->
+  <section class="seccion fondo-beige carta-muestra" aria-labelledby="carta-titular">
+    <div class="contenedor">
+      <EncabezadoBloque rotulo={ti.carta.rotulo} titular={ti.carta.titular} entradilla={ti.carta.entradilla} id="carta-titular" centrado />
+      <div class="zigzag">
+        {
+          filas.map((fila) => (
+            <article class:list={['zigzag__fila', `zigzag__fila--foto-${fila.lado}`]} aria-labelledby={`zz-${fila.categoria}`}>
+              <Imagen
+                src={fila.foto.foto}
+                alt={fila.foto.nombre[lang]}
+                proporcion="4/3"
+                zoom
+                sizes="(min-width: 60em) 46vw, 100vw"
+                class="zigzag__foto"
+              />
+              <div class="zigzag__tarjeta" data-aparecer>
+                <h3 class="zigzag__categoria" id={`zz-${fila.categoria}`}>
+                  <a href={ruta('carta', lang, fila.categoria)}>{fila.nombre}</a>
+                </h3>
+                <ul role="list" class="zigzag__platos">
+                  {fila.platos.map((p) => (
+                    <li class="zigzag__plato">
+                      <p class="zigzag__linea">
+                        <span class="zigzag__nombre">{p.nombre[lang]}</span>
+                        <span class="zigzag__puntos" aria-hidden="true" />
+                        <span class="zigzag__precio">{formatoPrecio(p.precio, lang)}</span>
+                      </p>
+                      {p.ingredientes && <p class="zigzag__ingredientes">{p.ingredientes[lang]}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="centrado carta-muestra__final">
+        <Boton variante="secundario" href={ruta('carta', lang)}>{ti.carta.enlace}</Boton>
+      </p>
+    </div>
+  </section>
+
+  <!-- Opiniones, pegadas al bloque grande con foto (como «See Customer Experiences» en Amphora) -->
+  <section class="seccion opiniones" aria-labelledby="opiniones-titular">
+    <div class="contenedor">
+      <EncabezadoBloque rotulo={ti.opiniones.rotulo} titular={ti.opiniones.titular} entradilla={ti.opiniones.entradilla} id="opiniones-titular" centrado />
+      <ul role="list" class="opiniones__lista" data-aparecer-grupo>
+        {
+          lasOpiniones.map((o) => (
+            <li>
+              <figure class="opinion">
+                <blockquote class="opinion__cita">
+                  <p>«{o.cita[lang]}»</p>
+                </blockquote>
+                <figcaption class="opinion__firma">
+                  <span class="opinion__autor">{o.autor}</span>
+                  <span class="opinion__ocasion">{o.ocasion[lang]}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Bloque grande con foto e invitación a reservar -->
+  <section class="reservar-bloque sobre-foto" aria-labelledby="reservar-titular">
+    <Imagen src="home/reservas-mesa.webp" alt={t.alt.reservasBloque} class="reservar-bloque__foto" sizes="100vw" />
+    <div class="reservar-bloque__velo" aria-hidden="true"></div>
+    <div class="contenedor reservar-bloque__contenido" data-aparecer-grupo>
+      <p class="rotulo">{ti.reservar.rotulo}</p>
+      <TextoRico as="h2" class="titular titular--h2" id="reservar-titular" texto={ti.reservar.titular} />
+      <p class="reservar-bloque__texto">{ti.reservar.texto}</p>
+      <div><Boton href={ruta('reservas', lang)}>{t.botonReservar}</Boton></div>
+    </div>
+  </section>
+
+  <!-- El jardín -->
+  <section class="seccion jardin" aria-labelledby="jardin-titular">
+    <div class="contenedor jardin__rejilla">
+      <div class="jardin__texto">
+        <EncabezadoBloque rotulo={ti.jardin.rotulo} titular={ti.jardin.titular} id="jardin-titular" />
+        <p class="jardin__parrafo" data-aparecer>{ti.jardin.texto}</p>
+        <a class="enlace-flecha subrayado-crece" href={ruta('reservas', lang)} data-aparecer>{ti.jardin.enlace}</a>
+      </div>
+      <div class="jardin__fotos">
+        <Imagen src="home/jardin/jardin-mesas.webp" alt={t.alt.jardinGrande} proporcion="3/2" zoom sizes="(min-width: 60em) 45vw, 100vw" class="jardin__grande" />
+        <Imagen src="home/jardin/jardin-detalle.webp" alt={t.alt.jardinDetalle} proporcion="4/5" zoom sizes="(min-width: 60em) 20vw, 100vw" class="jardin__detalle" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería del ambiente (como «Atmosphere» en Amphora) -->
+  <section class="seccion fondo-beige galeria" aria-labelledby="galeria-titular">
+    <div class="contenedor">
+      <EncabezadoBloque rotulo={ti.galeria.rotulo} titular={ti.galeria.titular} id="galeria-titular" centrado />
+      <div class="galeria__rejilla" data-aparecer-grupo>
+        {
+          galeria.map((f) => (
+            <Imagen src={f.src} alt={f.alt} zoom sizes="(min-width: 60em) 33vw, 100vw" class={`galeria__foto galeria__foto--${f.area}`} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---------- Portada ---------- */
+  .portada {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: 100vh;
+    min-height: 100svh;
+    color: var(--color-texto-claro);
+    isolation: isolate;
+  }
+  .portada :global(.portada__foto) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    aspect-ratio: auto;
+  }
+  .portada__velo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--velo-foto);
+  }
+  .portada__contenido {
+    display: grid;
+    justify-items: start;
+    gap: var(--esp-5);
+    padding-top: calc(var(--alto-cabecera) + var(--esp-7));
+    padding-bottom: clamp(var(--esp-8), 10vh, var(--esp-9));
+  }
+  .portada__titular {
+    max-width: 16ch;
+    color: var(--color-blanco);
+  }
+  .portada__titular .palabra {
+    display: inline-block;
+  }
+  .portada__entradilla {
+    max-width: 34rem;
+    font-size: var(--fs-entradilla);
+    line-height: 1.6;
+  }
+  .portada__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-3);
+    margin-top: var(--esp-2);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portada__titular .palabra {
+      animation: palabra var(--dur-revelado) var(--curva) both;
+      animation-delay: calc(200ms + var(--i) * 70ms);
+    }
+    .portada__linea,
+    .portada__entradilla,
+    .portada__botones {
+      animation: palabra var(--dur-revelado) var(--curva) both;
+    }
+    .portada__linea {
+      animation-delay: 100ms;
+    }
+    .portada__entradilla {
+      animation-delay: 750ms;
+    }
+    .portada__botones {
+      animation-delay: 850ms;
+    }
+  }
+  @keyframes palabra {
+    from {
+      opacity: 0;
+      transform: translateY(0.4em);
+    }
+  }
+
+  /* Enlace de texto con subrayado */
+  .enlace-flecha {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-min);
+    font-size: var(--fs-rotulo);
+    font-weight: 500;
+    letter-spacing: var(--tracking-rotulo);
+    text-transform: uppercase;
+    color: var(--color-teja);
+  }
+  .enlace-flecha::after {
+    bottom: 0.6rem;
+    transform: scaleX(1);
+  }
+  .enlace-flecha:hover::after {
+    transform: scaleX(0.4);
+  }
+
+  /* ---------- Historia ---------- */
+  .historia__rejilla {
+    display: grid;
+    gap: var(--esp-7);
+  }
+  .historia__texto {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--esp-4);
+  }
+  .historia__texto :global(.encabezado-bloque) {
+    margin-bottom: var(--esp-2);
+  }
+  .historia__parrafo {
+    max-width: var(--ancho-texto);
+    color: var(--color-texto-suave);
+  }
+  .historia__collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-3);
+  }
+  .historia__collage :global(.historia__f2) {
+    margin-top: var(--esp-7);
+  }
+  .historia__collage :global(.historia__f3) {
+    grid-column: 1 / -1;
+    width: 78%;
+    justify-self: end;
+    margin-top: calc(-1 * var(--esp-6));
+    border: 6px solid var(--color-crema);
+  }
+  @media (min-width: 60em) {
+    .historia__rejilla {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--esp-9);
+      align-items: center;
+    }
+  }
+
+  /* ---------- Carta en zigzag ---------- */
+  .zigzag {
+    display: grid;
+    gap: clamp(var(--esp-7), 6vw, var(--esp-9));
+  }
+  .zigzag__fila {
+    display: grid;
+    gap: 0;
+  }
+  .zigzag__tarjeta {
+    position: relative;
+    display: grid;
+    gap: var(--esp-5);
+    padding: clamp(var(--esp-5), 4vw, var(--esp-7));
+    background: var(--color-crema);
+  }
+  .zigzag__categoria {
+    font-size: var(--fs-h3);
+  }
+  .zigzag__categoria a {
+    text-decoration: none;
+  }
+  .zigzag__categoria a:hover {
+    color: var(--color-teja);
+  }
+  .zigzag__platos {
+    display: grid;
+    gap: var(--esp-4);
+  }
+  .zigzag__plato + .zigzag__plato {
+    padding-top: var(--esp-4);
+    border-top: 1px solid var(--color-linea);
+  }
+  .zigzag__linea {
+    display: flex;
+    align-items: baseline;
+    gap: var(--esp-2);
+  }
+  .zigzag__nombre {
+    font-family: var(--fuente-titular);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .zigzag__puntos {
+    flex: 1;
+    min-width: var(--esp-4);
+    border-bottom: 1px dotted var(--color-borde-campo);
+    transform: translateY(-0.3em);
+  }
+  .zigzag__precio {
+    font-family: var(--fuente-titular);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--color-teja);
+    white-space: nowrap;
+  }
+  .zigzag__ingredientes {
+    margin-top: var(--esp-1);
+    font-size: var(--fs-pequeno);
+    color: var(--color-texto-suave);
+  }
+  .carta-muestra__final {
+    margin-top: clamp(var(--esp-7), 5vw, var(--esp-8));
+  }
+  @media (min-width: 60em) {
+    .zigzag__fila {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+    }
+    .zigzag__fila :global(.zigzag__foto) {
+      grid-row: 1;
+      grid-column: 6 / -1;
+    }
+    .zigzag__tarjeta {
+      grid-row: 1;
+      grid-column: 1 / 7;
+      z-index: 1;
+      box-shadow: var(--sombra-suave);
+    }
+    .zigzag__fila--foto-izquierda :global(.zigzag__foto) {
+      grid-column: 1 / 8;
+    }
+    .zigzag__fila--foto-izquierda .zigzag__tarjeta {
+      grid-column: 7 / -1;
+    }
+  }
+
+  /* ---------- Opiniones ---------- */
+  .opiniones {
+    padding-bottom: calc(var(--esp-seccion) * 0.75);
+  }
+  .opiniones__lista {
+    display: grid;
+    gap: var(--esp-5);
+  }
+  .opinion {
+    display: grid;
+    gap: var(--esp-5);
+    height: 100%;
+    align-content: space-between;
+    padding: var(--esp-6) var(--esp-5);
+    border-top: 2px solid var(--color-teja);
+    background: var(--color-beige);
+  }
+  .opinion__cita {
+    font-family: var(--fuente-titular);
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem);
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .opinion__firma {
+    display: grid;
+    gap: var(--esp-1);
+  }
+  .opinion__autor {
+    font-weight: 500;
+  }
+  .opinion__ocasion {
+    font-size: var(--fs-pequeno);
+    color: var(--color-texto-suave);
+  }
+  @media (min-width: 60em) {
+    .opiniones__lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- Bloque grande de reservas ---------- */
+  .reservar-bloque {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: clamp(30rem, 70vh, 44rem);
+    color: var(--color-texto-claro);
+    isolation: isolate;
+  }
+  .reservar-bloque :global(.reservar-bloque__foto) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    aspect-ratio: auto;
+  }
+  .reservar-bloque__velo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--velo-foto);
+  }
+  .reservar-bloque__contenido {
+    display: grid;
+    justify-items: start;
+    gap: var(--esp-4);
+    padding-block: var(--esp-9);
+  }
+  .reservar-bloque__contenido h2 {
+    max-width: 14ch;
+    color: var(--color-blanco);
+  }
+  .reservar-bloque__texto {
+    max-width: 30rem;
+    font-size: var(--fs-entradilla);
+  }
+
+  /* ---------- Jardín ---------- */
+  .jardin__rejilla {
+    display: grid;
+    gap: var(--esp-7);
+  }
+  .jardin__texto {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--esp-4);
+  }
+  .jardin__texto :global(.encabezado-bloque) {
+    margin-bottom: var(--esp-2);
+  }
+  .jardin__parrafo {
+    max-width: var(--ancho-texto);
+    color: var(--color-texto-suave);
+  }
+  .jardin__fotos {
+    display: grid;
+    gap: var(--esp-4);
+  }
+  @media (min-width: 60em) {
+    .jardin__rejilla {
+      grid-template-columns: 4fr 7fr;
+      gap: var(--esp-8);
+      align-items: center;
+    }
+    .jardin__fotos {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 0;
+      padding-bottom: var(--esp-8);
+    }
+    .jardin__fotos :global(.jardin__grande) {
+      grid-row: 1;
+      grid-column: 1 / 9;
+    }
+    .jardin__fotos :global(.jardin__detalle) {
+      grid-row: 1;
+      grid-column: 7 / -1;
+      align-self: end;
+      transform: translateY(var(--esp-8));
+      border: 6px solid var(--color-crema);
+    }
+  }
+
+  /* ---------- Galería ---------- */
+  .galeria__rejilla {
+    display: grid;
+    gap: var(--esp-3);
+  }
+  @media (min-width: 40em) {
+    .galeria__rejilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .galeria__rejilla :global(.galeria__foto--comedor),
+    .galeria__rejilla :global(.galeria__foto--salon) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 60em) {
+    .galeria__rejilla {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: clamp(17rem, 26vw, 24rem);
+      grid-template-areas:
+        'comedor comedor brasa servicio'
+        'detalle salon salon plato';
+    }
+    .galeria__rejilla :global(.galeria__foto) {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+    .galeria__rejilla :global(.galeria__foto--comedor) { grid-area: comedor; }
+    .galeria__rejilla :global(.galeria__foto--brasa) { grid-area: brasa; }
+    .galeria__rejilla :global(.galeria__foto--servicio) { grid-area: servicio; }
+    .galeria__rejilla :global(.galeria__foto--detalle) { grid-area: detalle; }
+    .galeria__rejilla :global(.galeria__foto--salon) { grid-area: salon; }
+    .galeria__rejilla :global(.galeria__foto--plato) { grid-area: plato; }
+  }
+</style>

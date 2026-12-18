@@ -1,0 +1,175 @@
+---
+// Pie común (CONTENIDO.md, sección 2 «Pie»): frase, dirección, horario, contacto, enlaces legales
+// y, en todas las páginas, el aviso de que Can Olvenda es un restaurante ficticio (modo demo).
+import { ruta, type Idioma } from '@/i18n/rutas'
+import { textos } from '@/i18n/ui'
+import { NEGOCIO } from '@/data/negocio'
+
+interface Props {
+  lang: Idioma
+}
+const { lang } = Astro.props
+const t = textos(lang)
+const legales = ['avisoLegal', 'privacidad', 'cookies'] as const
+---
+
+<footer class="pie fondo-oscuro">
+  <div class="contenedor">
+    <div class="pie__columnas">
+      <div class="pie__marca">
+        <a class="pie__logo" href={ruta('inicio', lang)}>{t.marca}</a>
+        <p class="pie__frase">{t.pie.frase}</p>
+        <a class="boton boton--primario" href={ruta('reservas', lang)}>{t.botonReservar}</a>
+      </div>
+
+      <section class="pie__bloque" aria-labelledby="pie-direccion">
+        <h2 class="rotulo" id="pie-direccion">{t.pie.rotuloDireccion}</h2>
+        <address>
+          {NEGOCIO.direccion.calle}<br />
+          {NEGOCIO.direccion.barrio}<br />
+          {NEGOCIO.direccion.cp} {NEGOCIO.direccion.ciudad}
+        </address>
+      </section>
+
+      <section class="pie__bloque" aria-labelledby="pie-horario">
+        <h2 class="rotulo" id="pie-horario">{t.pie.rotuloHorario}</h2>
+        <ul role="list" class="pie__horario">
+          {t.pie.horarioResumido.map((linea) => <li>{linea}</li>)}
+        </ul>
+      </section>
+
+      <section class="pie__bloque" aria-labelledby="pie-contacto">
+        <h2 class="rotulo" id="pie-contacto">{t.pie.rotuloContacto}</h2>
+        <ul role="list">
+          <li><a href={NEGOCIO.telefono.href}>{NEGOCIO.telefono.visible}</a></li>
+          <li><a href={`mailto:${NEGOCIO.correoReservas}`}>{NEGOCIO.correoReservas}</a></li>
+          <li><a href={`mailto:${NEGOCIO.correoGeneral}`}>{NEGOCIO.correoGeneral}</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="pie__demo">{t.pie.avisoDemo}</p>
+
+    <div class="pie__final">
+      <p>{t.pie.copyright}</p>
+      <nav aria-label={t.accesible.navLegal}>
+        <ul role="list" class="pie__legales">
+          {
+            legales.map((p) => (
+              <li>
+                <a href={ruta(p, lang)}>{t.pie.legales[p]}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <a class="pie__arriba" href="#arriba">{t.accesible.volverArriba}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    padding-block: var(--esp-8) var(--esp-6);
+    font-size: var(--fs-pequeno);
+    line-height: 1.7;
+  }
+  .pie a {
+    text-decoration-color: rgb(233 223 210 / 0.4);
+  }
+  .pie a:not(.boton):hover {
+    color: var(--color-blanco);
+    text-decoration-color: currentColor;
+  }
+  .pie__columnas {
+    display: grid;
+    gap: var(--esp-7) var(--esp-6);
+  }
+  .pie__marca {
+    display: grid;
+    gap: var(--esp-4);
+    justify-items: start;
+    max-width: 22rem;
+  }
+  .pie__logo {
+    font-family: var(--fuente-titular);
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .pie__frase {
+    font-family: var(--fuente-titular);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--color-texto-claro);
+  }
+  .pie__bloque {
+    display: grid;
+    align-content: start;
+    gap: var(--esp-3);
+  }
+  .pie__bloque .rotulo {
+    font-family: var(--fuente-texto);
+    font-size: var(--fs-rotulo);
+    line-height: 1.4;
+  }
+  .pie address {
+    font-style: normal;
+  }
+  .pie__bloque ul {
+    display: grid;
+    gap: var(--esp-1);
+  }
+  .pie__bloque a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    overflow-wrap: anywhere;
+  }
+  .pie__horario li + li {
+    padding-top: var(--esp-2);
+    border-top: 1px solid rgb(233 223 210 / 0.15);
+  }
+  .pie__demo {
+    margin-top: var(--esp-7);
+    padding: var(--esp-4) var(--esp-5);
+    border: 1px solid rgb(233 223 210 / 0.25);
+    border-radius: var(--radio);
+    color: var(--color-texto-claro);
+    max-width: 52rem;
+  }
+  .pie__final {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-3) var(--esp-6);
+    margin-top: var(--esp-6);
+    padding-top: var(--esp-5);
+    border-top: 1px solid rgb(233 223 210 / 0.15);
+    color: var(--color-texto-claro-suave);
+  }
+  .pie__legales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--esp-5);
+  }
+  .pie__legales a,
+  .pie__arriba {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-min);
+  }
+  @media (min-width: 40em) {
+    .pie__columnas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60em) {
+    .pie__columnas {
+      grid-template-columns: 1.4fr 1fr 1.3fr 1.1fr;
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+/* Campos de formulario comunes (Reservas y Contacto). Etiqueta siempre visible, borde ≥ 3:1,
+   error junto al campo y zona de toque de 44 px. */
+.formulario {
+  display: grid;
+  gap: var(--esp-5);
+}
+.formulario__indicacion {
+  font-size: var(--fs-pequeno);
+  color: var(--color-texto-suave);
+}
+.campo {
+  display: grid;
+  gap: var(--esp-2);
+}
+.campo__etiqueta {
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+}
+.campo__obligatorio {
+  color: var(--color-teja);
+}
+.campo__control {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio);
+  color: var(--color-texto);
+  transition: border-color var(--dur-rapida) var(--curva);
+}
+.campo__control:hover {
+  border-color: var(--color-texto-suave);
+}
+.campo__control:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 1px;
+  border-color: var(--color-foco);
+}
+textarea.campo__control {
+  min-height: 8rem;
+  resize: vertical;
+}
+select.campo__control {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232a201b' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-position: calc(100% - 0.9rem) 50%;
+  background-size: 0.75rem auto;
+  background-repeat: no-repeat;
+}
+.campo__control[aria-invalid='true'] {
+  border-color: var(--color-error);
+  border-width: 2px;
+}
+.campo__ayuda {
+  font-size: var(--fs-pequeno);
+  color: var(--color-texto-suave);
+}
+.campo__error {
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+  color: var(--color-error);
+}
+.campo__error::before {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.5em;
+  background: currentColor;
+  transform: rotate(45deg) translateY(-0.1em);
+}
+
+/* Casilla de privacidad */
+.casilla {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--esp-1) var(--esp-3);
+  align-items: start;
+}
+.casilla input {
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--color-teja);
+}
+.casilla label {
+  font-size: var(--fs-pequeno);
+  cursor: pointer;
+}
+.casilla .campo__error {
+  grid-column: 2;
+}
+.casilla input[aria-invalid='true'] {
+  outline: 2px solid var(--color-error);
+  outline-offset: 2px;
+}
+
+/* Resumen de errores encima del formulario */
+.formulario__errores {
+  padding: var(--esp-3) var(--esp-4);
+  border-left: 3px solid var(--color-error);
+  background: var(--color-blanco);
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+/* Aviso de demo y confirmaciones */
+.aviso-demo {
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio);
+  font-size: var(--fs-pequeno);
+  color: var(--color-texto-suave);
+}
