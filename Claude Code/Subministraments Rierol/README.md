@@ -1,0 +1,53 @@
+# Subministraments Rierol
+
+Caso de estudio **ficticio** de IA: una distribuidora de fontanería y calefacción recibe pedidos por correo, WhatsApp, PDF y fotos de listas escritas a mano, y 2 personas los pasan a mano al programa de gestión. La web explica el caso de principio a fin y deja probar una herramienta que lee esos pedidos con IA y los deja listos para que una persona los revise y los apruebe.
+
+**Demo:** [subministraments-rierol.vercel.app](https://subministraments-rierol.vercel.app/)
+
+> **Aviso:** la empresa, las personas, los clientes, el catálogo, los precios y los pedidos son inventados. La herramienta no guarda ni envía ningún pedido a la empresa. Si pruebas uno propio, se envía a OpenAI para leerlo: no uses datos reales. La web lleva `noindex` para que los buscadores no la muestren.
+
+## Qué incluye
+
+- **El chequeo:** cómo se trabaja hoy, 6 ideas para usar IA, los riesgos y un plan de 3 meses.
+- **La herramienta:** 9 pedidos de ejemplo y la opción de escribir uno propio o subir un PDF o una foto. Cada línea sale en verde (segura), amarillo (hay una duda) o rojo (no está en el catálogo), junto al pedido original y a un borrador de respuesta al cliente. Nada se aprueba hasta que una persona resuelve las dudas.
+- **Resultados:** una prueba con 100 pedidos y 2 modelos, y una calculadora para hacer la cuenta del ahorro con otros números.
+- Accesibilidad AA, navegación con teclado y sin scroll horizontal a 375 px.
+
+## Resultados de la prueba (25-12-2026)
+
+| | `gpt-5.4-mini` | `gpt-5.4` (el de la demo) |
+| --- | --- | --- |
+| Líneas correctas (de 357) | 96,4 % | 97,5 % |
+| Pedidos perfectos (de 100) | 86 | 91 |
+| Errores colados en verde | 7 | 2 |
+| Coste por pedido | 0,0037 € | 0,011 € |
+
+Los pedidos y las fotos se prepararon con IA, y la letra real puede ser más difícil de leer. Los tiempos los midió 1 sola persona con 10 pedidos: 1,7 min de media a mano y 0,7 min revisando con la herramienta. Cómo se hizo y cómo repetirla: [`evaluacion/LEEME.md`](evaluacion/LEEME.md).
+
+## Cómo funciona
+
+- El navegador no habla con OpenAI: envía el pedido a la función `procesar-pedido` de Supabase (`supabase/functions/procesar-pedido/`), la única que tiene la clave.
+- La IA lee el pedido y después elige entre los productos parecidos que encuentra el buscador. **No recibe precios ni hace cuentas:** del catálogo, los colores, los importes y los totales se encarga el código sin IA de `src/lib/reglas/`, que es el mismo en la demo y en la prueba.
+- El registro de uso no guarda ni el pedido ni la IP (solo un código sacado de ella) y se borra a los 7 días. Cada visitante puede probar 8 pedidos por hora y 20 al día.
+- Los 9 ejemplos usan respuestas guardadas de la prueba, así que se abren al momento y sin gastar.
+
+## Tecnologías
+
+Astro 7.5 (web estática, TypeScript estricto), CSS propio, IBM Plex servida desde la propia web, Supabase (función y Postgres) y la API de OpenAI.
+
+## Cómo se hizo
+
+Con Claude Code y un orden fijo, documentado en [`CLAUDE.md`](CLAUDE.md): requisitos en [`PRD.md`](PRD.md), textos en [`CONTENIDO.md`](CONTENIDO.md), imágenes en [`ASSETS.md`](ASSETS.md), construcción, revisión y notas legales en [`LEGAL-NOTAS.md`](LEGAL-NOTAS.md). Para qué sirve cada archivo: [`MAPA-ARCHIVOS.md`](MAPA-ARCHIVOS.md).
+
+## Puesta en marcha
+
+Hace falta Node 23 o más.
+
+```bash
+npm install
+cp .env.example .env   # y rellenar los datos
+npm run dev            # desarrollo
+npm test               # comprobaciones y compilación
+```
+
+Sin `PUBLIC_SUPABASE_FUNCION_URL`, los 9 ejemplos funcionan igual y el pedido propio muestra un mensaje de error.

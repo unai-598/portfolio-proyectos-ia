@@ -1,0 +1,56 @@
+---
+// «Después de aprobar» (CONTENIDO.md 6.6). Una sola columna, en este orden: titular, entradilla, aviso,
+// número provisional y su nota, cliente, tabla, totales, respuesta al cliente (solo lectura) y botón.
+// El script herramienta.ts rellena los datos. No se guarda ni se envía nada.
+import Aviso from '@/components/Aviso.astro'
+import Boton from '@/components/Boton.astro'
+import { T } from '@/data/textos'
+
+const A = T.revision.aprobado
+---
+
+<div class="aprobado tarjeta" data-aprobado>
+  <h3 class="aprobado__titular" id="aprobado-titular" tabindex="-1">{A.titular}</h3>
+  <p class="aprobado__entradilla texto-suave">{A.entradilla}</p>
+  <Aviso tipo="atencion">{A.aviso}</Aviso>
+
+  <div class="aprobado__numero">
+    <p class="aprobado__numero-texto" data-aprobado-numero></p>
+    <p class="campo__ayuda">{A.notaNumero}</p>
+  </div>
+  <p class="aprobado__cliente" data-aprobado-cliente></p>
+
+  {/* Los role hacen falta porque en el móvil la tabla se pinta en bloques y dejaría de leerse como tabla */}
+  <table class="aprobado__tabla" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        {A.columnas.map((c, i) => <th scope="col" role="columnheader" class:list={{ 'a-la-derecha': i >= 2 }}>{c}</th>)}
+      </tr>
+    </thead>
+    <tbody role="rowgroup" data-aprobado-lineas></tbody>
+  </table>
+
+  <dl class="totales__lista aprobado__totales">
+    <div class="totales__fila">
+      <dt>{A.totales[0]}</dt>
+      <dd class="cifras" data-aprobado-total="base"></dd>
+    </div>
+    <div class="totales__fila">
+      <dt>{A.totales[1]}</dt>
+      <dd class="cifras" data-aprobado-total="iva"></dd>
+    </div>
+    <div class="totales__fila totales__fila--total">
+      <dt>{A.totales[2]}</dt>
+      <dd class="cifras" data-aprobado-total="total"></dd>
+    </div>
+  </dl>
+
+  <div class="aprobado__borrador">
+    <h4 class="aprobado__subtitulo">{A.tituloBorrador}</h4>
+    <p class="aprobado__borrador-texto" data-aprobado-borrador></p>
+  </div>
+
+  <div>
+    <Boton data-otro-pedido>{A.boton}</Boton>
+  </div>
+</div>

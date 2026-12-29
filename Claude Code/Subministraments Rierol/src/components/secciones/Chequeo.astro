@@ -1,0 +1,243 @@
+---
+// Sección El chequeo (#chequeo, CONTENIDO.md apartado 4, PRD apartado 5 «El chequeo»).
+// Cada bloque se ve resumido y «Ver más» abre el texto completo (<VerMas>).
+// La tabla de las 6 ideas es una tabla en el ordenador y tarjetas en el móvil (sin scroll horizontal a 375 px).
+// Uso en index.astro: <Chequeo />  (sustituye a la <Seccion id="chequeo"> del esqueleto).
+import Seccion from '@/components/Seccion.astro'
+import VerMas from '@/components/VerMas.astro'
+import Etiqueta from '@/components/Etiqueta.astro'
+import Aviso from '@/components/Aviso.astro'
+import { T } from '@/data/textos'
+
+const C = T.chequeo
+const B = C.bloques
+const I = B.ideas
+const [colN, colIdea, colQueHaria, colAhorro, colCoste, colComo] = I.columnas
+const medido = (como: string) => como === I.filas[0].comoSeSabe
+---
+
+<Seccion id="chequeo" titular={C.titular} entradilla={C.entradilla} fondo="superficie">
+  <div class="chequeo">
+    <VerMas titulo={B.comoSeTrabaja.titulo} resumen={B.comoSeTrabaja.resumen}>
+      <ul>{B.comoSeTrabaja.verMas.map((p) => <li>{p}</li>)}</ul>
+    </VerMas>
+
+    <VerMas titulo={B.dondeSePierden.titulo} resumen={B.dondeSePierden.resumen}>
+      <ul>{B.dondeSePierden.verMas.map((p) => <li>{p}</li>)}</ul>
+    </VerMas>
+
+    <VerMas titulo={I.titulo} resumen={I.resumen} class="chequeo__ancho">
+      <table class="ideas__tabla">
+        <thead>
+          <tr>
+            <th scope="col" class="ideas__n">{colN}</th>
+            <th scope="col">{colIdea}</th>
+            <th scope="col">{colQueHaria}</th>
+            <th scope="col">{colAhorro}</th>
+            <th scope="col">{colCoste}</th>
+            <th scope="col">{colComo}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            I.filas.map((f) => (
+              <tr>
+                <td class="ideas__n cifras">{f.n}</td>
+                <th scope="row">{f.idea}</th>
+                <td>{f.queHaria}</td>
+                <td>{f.ahorro}</td>
+                <td>{f.coste}</td>
+                <td>
+                  <Etiqueta tono={medido(f.comoSeSabe) ? 'acento' : 'neutro'}>{f.comoSeSabe}</Etiqueta>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <ol class="ideas__tarjetas">
+        {
+          I.filas.map((f) => (
+            <li class="ideas__tarjeta">
+              <p class="ideas__tarjeta-titulo">
+                <span class="cifras texto-suave">{f.n}</span> {f.idea}
+              </p>
+              <p>{f.queHaria}</p>
+              <dl class="ideas__puntos">
+                <div>
+                  <dt>{colAhorro}</dt>
+                  <dd>{f.ahorro}</dd>
+                </div>
+                <div>
+                  <dt>{colCoste}</dt>
+                  <dd>{f.coste}</dd>
+                </div>
+                <div>
+                  <dt class="visualmente-oculto">{colComo}</dt>
+                  <dd>
+                    <Etiqueta tono={medido(f.comoSeSabe) ? 'acento' : 'neutro'}>{f.comoSeSabe}</Etiqueta>
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="texto-pequeno texto-suave ideas__nota">{I.nota}</p>
+    </VerMas>
+
+    <VerMas titulo={B.porQuePedidos.titulo} resumen={B.porQuePedidos.resumen}>
+      <ul>{B.porQuePedidos.verMas.map((p) => <li>{p}</li>)}</ul>
+    </VerMas>
+
+    <VerMas titulo={B.riesgos.titulo} resumen={B.riesgos.resumen}>
+      <div class="pila riesgos">
+        <h4>{B.riesgos.rgpd.titulo}</h4>
+        <ul>{B.riesgos.rgpd.puntos.map((p) => <li>{p}</li>)}</ul>
+        <h4>{B.riesgos.leyIA.titulo}</h4>
+        <ul>{B.riesgos.leyIA.puntos.map((p) => <li>{p}</li>)}</ul>
+        <Aviso>{B.riesgos.aviso}</Aviso>
+      </div>
+    </VerMas>
+
+    <VerMas titulo={B.plan.titulo} resumen={B.plan.resumen}>
+      <ol class="plan">
+        {
+          B.plan.filas.map((f) => (
+            <li class="plan__mes">
+              <p class="plan__titulo">
+                <span class="cifras texto-suave">{f.mes}</span>
+                <span>{f.nombre}</span>
+              </p>
+              <p>{f.queSeHace}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </VerMas>
+
+    <VerMas titulo={B.normas.titulo} resumen={B.normas.resumen}>
+      <ol>{B.normas.verMas.map((p) => <li>{p}</li>)}</ol>
+    </VerMas>
+  </div>
+</Seccion>
+
+<style>
+  .chequeo {
+    display: grid;
+    gap: var(--esp-4);
+    align-items: start;
+  }
+  @media (min-width: 60em) {
+    .chequeo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .chequeo > :global(.chequeo__ancho) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* 6 ideas: tabla desde 640 px; tarjetas por debajo */
+  .ideas__tabla {
+    display: none;
+    font-size: var(--fs-pequeno);
+  }
+  .ideas__tabla th,
+  .ideas__tabla td {
+    padding: var(--esp-3) var(--esp-3);
+    border-bottom: 1px solid var(--color-borde);
+    text-align: left;
+    vertical-align: top;
+  }
+  .ideas__tabla thead th {
+    font-size: var(--fs-mini);
+    font-weight: 600;
+    color: var(--color-texto-suave);
+    border-bottom-color: var(--color-borde-fuerte);
+  }
+  .ideas__tabla tbody th {
+    font-weight: 600;
+  }
+  .ideas__n {
+    width: 3em;
+  }
+  .ideas__tarjetas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-3);
+    padding: 0 !important;
+    list-style: none;
+  }
+  .ideas__tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+    padding: var(--esp-4);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-m);
+    font-size: var(--fs-pequeno);
+  }
+  .ideas__tarjeta-titulo {
+    font-weight: 600;
+    font-size: var(--fs-base);
+  }
+  .ideas__puntos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-2) var(--esp-4);
+  }
+  .ideas__puntos div {
+    display: flex;
+    gap: var(--esp-1);
+  }
+  .ideas__puntos dt {
+    color: var(--color-texto-suave);
+  }
+  .ideas__puntos dt:not(.visualmente-oculto)::after {
+    content: ':';
+  }
+  .ideas__puntos dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  .ideas__nota {
+    margin-top: var(--esp-3);
+  }
+  @media (min-width: 40em) {
+    .ideas__tabla {
+      display: table;
+    }
+    /* Doble clase: gana a «.ver-mas__detalle ol { display: flex }» de VerMas */
+    .ideas__tarjetas.ideas__tarjetas {
+      display: none;
+    }
+  }
+
+  .riesgos h4 {
+    font-size: var(--fs-base);
+  }
+
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+    padding: 0 !important;
+    list-style: none;
+  }
+  .plan__mes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-1);
+    padding-left: var(--esp-4);
+    border-left: 2px solid var(--color-borde-fuerte);
+  }
+  .plan__titulo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    font-weight: 600;
+  }
+</style>

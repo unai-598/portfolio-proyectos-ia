@@ -1,0 +1,6 @@
+project_id = "subministraments-rierol"
+
+# La usan visitantes sin cuenta. verify_jwt = false porque las claves públicas nuevas de Supabase no son JWT;
+# la función se protege con sus límites de uso (por visitante y entre todos) y comprobando cada archivo.
+[functions.procesar-pedido]
+verify_jwt = false

@@ -1,0 +1,131 @@
+---
+// Botón o enlace con aspecto de botón. Un solo color destacado: azul petróleo (PRD, apartado 6).
+//
+// Uso:
+//   <Boton href="/#herramienta">{T.resumen.boton}</Boton>
+//   <Boton variante="secundario" type="button" data-accion="ia">{T.herramienta.ejemplos.botonIA}</Boton>
+//   <Boton desactivado>{T.revision.aprobar.unaLinea}</Boton>       ← gris, no se puede pulsar
+//
+// Props:
+//   href         Si se da, es un <a>; si no, un <button>.
+//   variante     'principal' (azul petróleo, por defecto) · 'secundario' (blanco con borde) · 'texto' (solo texto).
+//   tamano       'normal' (por defecto) · 'pequeno' (acciones dentro de una línea).
+//   type         Tipo del <button> (por defecto 'button').
+//   desactivado  Gris y sin poder pulsar. En <button> usa `disabled`; en <a> quita el href y pone aria-disabled.
+//   ancho        true para ocupar todo el ancho (p. ej. «Aprobar pedido» fijo abajo en el móvil).
+//   class        Clases extra. El resto de atributos (id, data-*, aria-*) se pasan tal cual.
+//
+// En scripts del navegador se puede reproducir con las mismas clases:
+//   class="boton boton--principal" (+ boton--pequeno / boton--ancho) y `disabled`.
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = Omit<HTMLAttributes<'button'> & HTMLAttributes<'a'>, 'type'> & {
+  href?: string
+  variante?: 'principal' | 'secundario' | 'texto'
+  tamano?: 'normal' | 'pequeno'
+  type?: 'button' | 'submit' | 'reset'
+  desactivado?: boolean
+  ancho?: boolean
+}
+
+const {
+  href,
+  variante = 'principal',
+  tamano = 'normal',
+  type = 'button',
+  desactivado = false,
+  ancho = false,
+  class: clase,
+  ...resto
+} = Astro.props
+
+const clases = ['boton', `boton--${variante}`, tamano === 'pequeno' && 'boton--pequeno', ancho && 'boton--ancho', clase]
+---
+
+{
+  href !== undefined ? (
+    <a href={desactivado ? undefined : href} aria-disabled={desactivado ? 'true' : undefined} class:list={clases} {...resto}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} disabled={desactivado} class:list={clases} {...resto}>
+      <slot />
+    </button>
+  )
+}
+
+<style is:global>
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-2);
+    min-height: 44px;
+    padding: 0.55rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--radio-pastilla);
+    font-family: var(--fuente-texto);
+    font-size: var(--fs-base);
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duracion) var(--curva),
+      border-color var(--duracion) var(--curva),
+      color var(--duracion) var(--curva);
+  }
+  .boton--principal {
+    background: var(--color-acento);
+    color: var(--color-texto-invertido);
+  }
+  .boton--principal:hover {
+    background: var(--color-acento-hover);
+    color: var(--color-texto-invertido);
+    text-decoration: none;
+  }
+  .boton--secundario {
+    background: var(--color-superficie);
+    border-color: var(--color-borde-fuerte);
+    color: var(--color-texto);
+  }
+  .boton--secundario:hover {
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+    text-decoration: none;
+  }
+  .boton--texto {
+    min-height: 44px;
+    padding-inline: var(--esp-2);
+    background: none;
+    color: var(--color-acento);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .boton--texto:hover {
+    color: var(--color-acento-hover);
+  }
+  .boton--pequeno {
+    min-height: 36px;
+    padding: 0.35rem 0.85rem;
+    font-size: var(--fs-pequeno);
+  }
+  /* Con el dedo, todos los botones miden al menos 44px de alto */
+  @media (pointer: coarse) {
+    .boton--pequeno {
+      min-height: 44px;
+    }
+  }
+  .boton--ancho {
+    width: 100%;
+  }
+  /* Gris mientras no se puede pulsar (PRD: «Aprobar pedido» en gris hasta que no queda nada pendiente) */
+  .boton:disabled,
+  .boton[aria-disabled='true'] {
+    background: var(--color-desactivado-fondo);
+    border-color: transparent;
+    color: var(--color-desactivado-texto);
+    cursor: not-allowed;
+  }
+</style>

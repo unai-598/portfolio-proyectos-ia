@@ -1,0 +1,89 @@
+---
+// «O prueba con tu propio pedido» (CONTENIDO.md 5.3): pestañas Escribir · Subir PDF · Subir foto,
+// aviso, pista del catálogo, límites comprobados antes de enviar y botón «Leer el pedido».
+// La lógica está en herramienta.ts (sección «Pedido propio»).
+import Aviso from '@/components/Aviso.astro'
+import Boton from '@/components/Boton.astro'
+import { RUTAS } from '@/data/negocio'
+import { T, rellenar } from '@/data/textos'
+
+const P = T.herramienta.propio
+const pestanas = [
+  { id: 'escribir', texto: P.pestanas.escribir },
+  { id: 'pdf', texto: P.pestanas.pdf },
+  { id: 'foto', texto: P.pestanas.foto },
+] as const
+---
+
+<form class="propio tarjeta" data-propio novalidate aria-labelledby="propio-titulo">
+  <h3 id="propio-titulo" class="herramienta__subtitulo">{P.subtitulo}</h3>
+
+  <div class="propio__avisos">
+    <Aviso tipo="atencion">
+      {`${P.aviso} ${P.avisoEnvio} ${P.avisoMasInfo} `}<a href={RUTAS.privacidad}>{P.avisoEnlace}</a>.
+    </Aviso>
+    <p class="propio__pista" id="propio-pista">{P.pistaCatalogo}</p>
+  </div>
+
+  <div class="pestanas" role="tablist" aria-labelledby="propio-titulo" data-pestanas-propio>
+    {
+      pestanas.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`propio-pestana-${p.id}`}
+          class="pestanas__boton"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`propio-panel-${p.id}`}
+          tabindex={i === 0 ? 0 : -1}
+          data-pestana={p.id}
+        >
+          {p.texto}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="propio__panel" role="tabpanel" id="propio-panel-escribir" aria-labelledby="propio-pestana-escribir" data-panel-propio="escribir">
+    <label class="campo__etiqueta" for="propio-texto">{P.etiquetaTexto}</label>
+    <textarea
+      id="propio-texto"
+      class="campo__control propio__texto"
+      rows="6"
+      placeholder={P.ejemploTexto}
+      aria-describedby="propio-contador propio-pista"
+      data-propio-texto></textarea>
+    <p class="campo__ayuda" id="propio-contador" data-propio-contador>{rellenar(P.contador, { n: 0 })}</p>
+  </div>
+
+  <div class="propio__panel" role="tabpanel" id="propio-panel-pdf" aria-labelledby="propio-pestana-pdf" data-panel-propio="pdf" hidden>
+    <label class="campo__etiqueta" for="propio-pdf">{P.etiquetaPdf}</label>
+    <input id="propio-pdf" class="campo__archivo" type="file" accept="application/pdf,.pdf" data-propio-archivo="pdf" />
+    <div class="propio__archivo" data-archivo-elegido="pdf" hidden>
+      <span data-archivo-nombre></span>
+      <Boton variante="texto" tamano="pequeno" data-quitar-archivo="pdf">{P.quitarArchivo}</Boton>
+    </div>
+  </div>
+
+  <div class="propio__panel" role="tabpanel" id="propio-panel-foto" aria-labelledby="propio-pestana-foto" data-panel-propio="foto" hidden>
+    <label class="campo__etiqueta" for="propio-foto">{P.etiquetaFoto}</label>
+    <input
+      id="propio-foto"
+      class="campo__archivo"
+      type="file"
+      accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+      data-propio-archivo="foto"
+    />
+    <div class="propio__archivo" data-archivo-elegido="foto" hidden>
+      <span data-archivo-nombre></span>
+      <Boton variante="texto" tamano="pequeno" data-quitar-archivo="foto">{P.quitarArchivo}</Boton>
+    </div>
+  </div>
+
+  <div class="propio__enviar">
+    <Boton type="submit" data-propio-enviar>{P.botonEnviar}</Boton>
+    <p class="campo__ayuda">{P.limiteUso}</p>
+  </div>
+  <p class="propio__estado" role="status" data-propio-estado></p>
+  <div class="propio__error" role="alert" data-propio-error></div>
+</form>

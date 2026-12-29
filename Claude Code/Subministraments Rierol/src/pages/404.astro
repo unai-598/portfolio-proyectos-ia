@@ -1,0 +1,41 @@
+---
+// Página 404 (CONTENIDO.md, apartado 2). No tiene descripción propia: se usa la de la página principal.
+import Layout from '@/layouts/Layout.astro'
+import Boton from '@/components/Boton.astro'
+import { T } from '@/data/textos'
+---
+
+<Layout titulo={T.seo.error404.titulo} descripcion={T.seo.principal.descripcion}>
+  <section class="contenedor no-existe">
+    <div class="no-existe__tarjeta tarjeta">
+      <p class="no-existe__codigo cifras" aria-hidden="true">404</p>
+      <h1>{T.error404.titular}</h1>
+      <p class="entradilla">{T.error404.texto}</p>
+      <Boton href="/">{T.error404.boton}</Boton>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .no-existe {
+    padding-block: var(--esp-seccion) 0;
+  }
+  .no-existe__tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--esp-4);
+    max-width: 40rem;
+    padding: clamp(1.5rem, 1rem + 3vw, 3rem);
+  }
+  .no-existe__codigo {
+    padding: 0.1rem 0.6rem;
+    border-radius: var(--radio-pastilla);
+    background: var(--color-bandeja);
+    color: var(--color-texto-suave);
+    font-size: var(--fs-pequeno);
+  }
+  .no-existe h1 {
+    font-size: var(--fs-h2);
+  }
+</style>

@@ -1,0 +1,322 @@
+[
+  {
+    "codigo": "C001",
+    "tienda": "Fontaneria Ferriolassa",
+    "contacto": "Jaume Ferriolassa",
+    "poblacion": "Sant Boi de Llobregat",
+    "correo": "jaume@ferriolassa.example",
+    "telefono": "+34 600 000 101"
+  },
+  {
+    "codigo": "C002",
+    "tienda": "Lampisteria Coscallendra",
+    "contacto": "Núria Coscallendra",
+    "poblacion": "Esplugues de Llobregat",
+    "correo": "nuria@coscallendra.example",
+    "telefono": "+34 600 000 102"
+  },
+  {
+    "codigo": "C003",
+    "tienda": "Instal·lacions Tossalgrell",
+    "contacto": "Albert Tossalgrell",
+    "poblacion": "El Prat de Llobregat",
+    "correo": "albert@tossalgrell.example",
+    "telefono": "+34 600 000 103"
+  },
+  {
+    "codigo": "C004",
+    "tienda": "Ferreteria Escudallat",
+    "contacto": "Rosa Escudallat",
+    "poblacion": "Viladecans",
+    "correo": "rosa@escudallat.example",
+    "telefono": "+34 600 000 104"
+  },
+  {
+    "codigo": "C005",
+    "tienda": "Clima Morralbet",
+    "contacto": "Pere Morralbet",
+    "poblacion": "Gavà",
+    "correo": "pere@morralbet.example",
+    "telefono": "+34 600 000 105"
+  },
+  {
+    "codigo": "C006",
+    "tienda": "Fontaneria Vilanoguer",
+    "contacto": "Laia Vilanoguer",
+    "poblacion": "Castelldefels",
+    "correo": "laia@vilanoguer.example",
+    "telefono": "+34 600 000 106"
+  },
+  {
+    "codigo": "C007",
+    "tienda": "Instal·lacions Escarré",
+    "contacto": "Toni Torrisquell",
+    "poblacion": "Cornellà de Llobregat",
+    "correo": "toni@escarre.example",
+    "telefono": "+34 600 000 107"
+  },
+  {
+    "codigo": "C008",
+    "tienda": "Calefaccions Rocabrunet",
+    "contacto": "Sergi Rocabrunet",
+    "poblacion": "Sant Feliu de Llobregat",
+    "correo": "sergi@rocabrunet.example",
+    "telefono": "+34 600 000 108"
+  },
+  {
+    "codigo": "C009",
+    "tienda": "Ferreteria Caldersolla",
+    "contacto": "Marta Caldersolla",
+    "poblacion": "Molins de Rei",
+    "correo": "marta@caldersolla.example",
+    "telefono": "+34 600 000 109"
+  },
+  {
+    "codigo": "C010",
+    "tienda": "Instal·lacions Pedrallisa",
+    "contacto": "Arnau Pedrallisa",
+    "poblacion": "Martorell",
+    "correo": "arnau@pedrallisa.example",
+    "telefono": "+34 600 000 110"
+  },
+  {
+    "codigo": "C011",
+    "tienda": "Instal·lacions Rovelló",
+    "contacto": "Quim Ferrandolla",
+    "poblacion": "Sant Cugat del Vallès",
+    "correo": "quim@rovello.example",
+    "telefono": "+34 600 000 111"
+  },
+  {
+    "codigo": "C012",
+    "tienda": "Lampisteria Fargatell",
+    "contacto": "Dolors Fargatell",
+    "poblacion": "Sant Just Desvern",
+    "correo": "dolors@fargatell.example",
+    "telefono": "+34 600 000 112"
+  },
+  {
+    "codigo": "C013",
+    "tienda": "Reformes Bosquerrat",
+    "contacto": "Enric Bosquerrat",
+    "poblacion": "Granollers",
+    "correo": "enric@bosquerrat.example",
+    "telefono": "+34 600 000 113"
+  },
+  {
+    "codigo": "C014",
+    "tienda": "Fontaneria Vallsurtell",
+    "contacto": "Ramon Vallsurtell",
+    "poblacion": "Sabadell",
+    "correo": "ramon@vallsurtell.example",
+    "telefono": "+34 600 000 114"
+  },
+  {
+    "codigo": "C015",
+    "tienda": "Fontaneria Sallavinyet",
+    "contacto": "Glòria Sallavinyet",
+    "poblacion": "Mollet del Vallès",
+    "correo": "gloria@sallavinyet.example",
+    "telefono": "+34 600 000 115"
+  },
+  {
+    "codigo": "C016",
+    "tienda": "Ferreteria Querolgat",
+    "contacto": "David Querolgat",
+    "poblacion": "Cerdanyola del Vallès",
+    "correo": "david@querolgat.example",
+    "telefono": "+34 600 000 116"
+  },
+  {
+    "codigo": "C017",
+    "tienda": "Instal·lacions Mollfarrà",
+    "contacto": "Teresa Mollfarrà",
+    "poblacion": "Ripollet",
+    "correo": "teresa@mollfarra.example",
+    "telefono": "+34 600 000 158"
+  },
+  {
+    "codigo": "C018",
+    "tienda": "Fontaneria Ribafosca",
+    "contacto": "Joan Ribafosca",
+    "poblacion": "Santa Coloma de Gramenet",
+    "correo": "joan@ribafosca.example",
+    "telefono": "+34 600 000 118"
+  },
+  {
+    "codigo": "C019",
+    "tienda": "Calefaccions Brugalla",
+    "contacto": "Pau Brugalla",
+    "poblacion": "Mataró",
+    "correo": "pau@brugalla.example",
+    "telefono": "+34 600 000 119"
+  },
+  {
+    "codigo": "C020",
+    "tienda": "Calefaccions Clotaverd",
+    "contacto": "Anna Clotaverd",
+    "poblacion": "Sant Adrià de Besòs",
+    "correo": "anna@clotaverd.example",
+    "telefono": "+34 600 000 120"
+  },
+  {
+    "codigo": "C021",
+    "tienda": "Lampisteria Masgrallo",
+    "contacto": "Ferran Masgrallo",
+    "poblacion": "Montcada i Reixac",
+    "correo": "ferran@masgrallo.example",
+    "telefono": "+34 600 000 121"
+  },
+  {
+    "codigo": "C022",
+    "tienda": "Ferreteria Malagrida",
+    "contacto": "Carme Ribasquera",
+    "poblacion": "Terrassa",
+    "correo": "carme@ferreteriamalagrida.example",
+    "telefono": "+34 600 000 122"
+  },
+  {
+    "codigo": "C023",
+    "tienda": "Ferreteria Tordallops",
+    "contacto": "Mireia Tordallops",
+    "poblacion": "Barcelona",
+    "correo": "mireia@tordallops.example",
+    "telefono": "+34 600 000 123"
+  },
+  {
+    "codigo": "C024",
+    "tienda": "Instal·lacions Serracalda",
+    "contacto": "Pol Serracalda",
+    "poblacion": "Sant Joan Despí",
+    "correo": "pol@serracalda.example",
+    "telefono": "+34 600 000 124"
+  },
+  {
+    "codigo": "C025",
+    "tienda": "Fontaneria Feixaplana",
+    "contacto": "Imma Feixaplana",
+    "poblacion": "Sant Vicenç dels Horts",
+    "correo": "imma@feixaplana.example",
+    "telefono": "+34 600 000 125"
+  },
+  {
+    "codigo": "C026",
+    "tienda": "Reformes Montfalgà",
+    "contacto": "Sílvia Pratgallo",
+    "poblacion": "L'Hospitalet de Llobregat",
+    "correo": "silvia@reformesmontfalga.example",
+    "telefono": "+34 600 000 126"
+  },
+  {
+    "codigo": "C027",
+    "tienda": "Climatització Batllorell",
+    "contacto": "Roger Batllorell",
+    "poblacion": "Esparreguera",
+    "correo": "roger@batllorell.example",
+    "telefono": "+34 600 000 127"
+  },
+  {
+    "codigo": "C028",
+    "tienda": "Ferreteria Cabrafiga",
+    "contacto": "Neus Cabrafiga",
+    "poblacion": "Olesa de Montserrat",
+    "correo": "neus@cabrafiga.example",
+    "telefono": "+34 600 000 128"
+  },
+  {
+    "codigo": "C029",
+    "tienda": "Lampisteria Olivassec",
+    "contacto": "Manel Olivassec",
+    "poblacion": "Vilanova i la Geltrú",
+    "correo": "manel@olivassec.example",
+    "telefono": "+34 600 000 129"
+  },
+  {
+    "codigo": "C030",
+    "tienda": "Instal·lacions Pallerosa",
+    "contacto": "Judit Pallerosa",
+    "poblacion": "Sitges",
+    "correo": "judit@pallerosa.example",
+    "telefono": "+34 600 000 130"
+  },
+  {
+    "codigo": "C031",
+    "tienda": "Lampisteria Sanromà",
+    "contacto": "Lluís Cardellans",
+    "poblacion": "Badalona",
+    "correo": "lluis@sanroma.example",
+    "telefono": "+34 600 000 131"
+  },
+  {
+    "codigo": "C032",
+    "tienda": "Fontaneria Bruguerall",
+    "contacto": "Àlex Bruguerall",
+    "poblacion": "Badia del Vallès",
+    "correo": "alex@bruguerall.example",
+    "telefono": "+34 600 000 132"
+  },
+  {
+    "codigo": "C033",
+    "tienda": "Ferreteria Arenyolet",
+    "contacto": "Cristina Arenyolet",
+    "poblacion": "Castellbisbal",
+    "correo": "cristina@arenyolet.example",
+    "telefono": "+34 600 000 133"
+  },
+  {
+    "codigo": "C034",
+    "tienda": "Calefaccions Vinyamorta",
+    "contacto": "Òscar Vinyamorta",
+    "poblacion": "Pallejà",
+    "correo": "oscar@vinyamorta.example",
+    "telefono": "+34 600 000 134"
+  },
+  {
+    "codigo": "C035",
+    "tienda": "Fontaneria Masclans",
+    "contacto": "Eva Garrigosta",
+    "poblacion": "Rubí",
+    "correo": "eva@masclans.example",
+    "telefono": "+34 600 000 135"
+  },
+  {
+    "codigo": "C036",
+    "tienda": "Instal·lacions Gorgatell",
+    "contacto": "Elisenda Gorgatell",
+    "poblacion": "Abrera",
+    "correo": "elisenda@gorgatell.example",
+    "telefono": "+34 600 000 136"
+  },
+  {
+    "codigo": "C037",
+    "tienda": "Lampisteria Codinaplana",
+    "contacto": "Lluc Codinaplana",
+    "poblacion": "Barcelona",
+    "correo": "lluc@codinaplana.example",
+    "telefono": "+34 600 000 137"
+  },
+  {
+    "codigo": "C038",
+    "tienda": "Fontaneria Fonollerat",
+    "contacto": "Rut Fonollerat",
+    "poblacion": "Cornellà de Llobregat",
+    "correo": "rut@fonollerat.example",
+    "telefono": "+34 600 000 138"
+  },
+  {
+    "codigo": "C039",
+    "tienda": "Ferreteria Esquellat",
+    "contacto": "Gerard Esquellat",
+    "poblacion": "Badalona",
+    "correo": "gerard@esquellat.example",
+    "telefono": "+34 600 000 139"
+  },
+  {
+    "codigo": "C040",
+    "tienda": "Reformes Trullafort",
+    "contacto": "Berta Trullafort",
+    "poblacion": "Sabadell",
+    "correo": "berta@trullafort.example",
+    "telefono": "+34 600 000 140"
+  }
+]

@@ -1,0 +1,19 @@
+---
+// Página principal: una sola página con 5 secciones en este orden (PRD, apartado 4).
+// Cada sección lleva su propio <Seccion> con su ancla (#resumen, #chequeo, #herramienta, #resultados, #contacto).
+import Layout from '@/layouts/Layout.astro'
+import Resumen from '@/components/secciones/Resumen.astro'
+import Chequeo from '@/components/secciones/Chequeo.astro'
+import Herramienta from '@/components/secciones/Herramienta.astro'
+import Resultados from '@/components/secciones/Resultados.astro'
+import Contacto from '@/components/secciones/Contacto.astro'
+import { T } from '@/data/textos'
+---
+
+<Layout titulo={T.seo.principal.titulo} descripcion={T.seo.principal.descripcion}>
+  <Resumen />
+  <Chequeo />
+  <Herramienta />
+  <Resultados />
+  <Contacto />
+</Layout>

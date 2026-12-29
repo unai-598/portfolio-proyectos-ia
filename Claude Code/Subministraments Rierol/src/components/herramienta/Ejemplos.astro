@@ -1,0 +1,24 @@
+---
+// Tarjetas de los 9 pedidos de ejemplo (CONTENIDO.md 5.1): canal · cliente · qué tiene de especial.
+// El Id (E1…E9) solo va en data-ejemplo, para el script: no se ve ni lo lee el lector de pantalla.
+import Etiqueta from '@/components/Etiqueta.astro'
+import { PEDIDOS_EJEMPLO } from '@/data/pedidos-ejemplo'
+import { T } from '@/data/textos'
+---
+
+<div class="ejemplos">
+  <h3 id="ejemplos-titulo" class="herramienta__subtitulo" tabindex="-1">{T.herramienta.ejemplos.subtitulo}</h3>
+  <ul class="ejemplos__lista" aria-labelledby="ejemplos-titulo">
+    {
+      PEDIDOS_EJEMPLO.map((p) => (
+        <li>
+          <button type="button" class="tarjeta-ejemplo" data-ejemplo={p.id}>
+            <Etiqueta>{T.herramienta.canales[p.canal]}</Etiqueta>
+            <span class="tarjeta-ejemplo__cliente">{p.tarjeta.cliente}</span>
+            <span class="tarjeta-ejemplo__especial">{p.tarjeta.especial}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</div>

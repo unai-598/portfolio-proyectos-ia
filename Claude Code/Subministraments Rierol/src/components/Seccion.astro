@@ -1,0 +1,60 @@
+---
+// Sección de la página principal con su ancla, titular y entradilla.
+//
+// Uso:
+//   <Seccion id="chequeo" titular={T.chequeo.titular} entradilla={T.chequeo.entradilla}>
+//     …contenido…
+//   </Seccion>
+//
+// Props:
+//   id          Ancla de la sección (ver SECCIONES en src/data/negocio.ts).
+//   titular     Texto del titular. Es <h2>, salvo `nivel={1}` (Resumen).
+//   nivel       1 o 2 (por defecto 2).
+//   antetitulo  Etiqueta pequeña encima del titular (opcional).
+//   entradilla  Párrafo bajo el titular (opcional).
+//   fondo       'fondo' (gris claro, por defecto) · 'superficie' (blanco), para alternar secciones.
+//   class       Clases extra para el <section>.
+// Slot «cabecera-extra»: lo que vaya junto al titular (p. ej. un enlace).
+interface Props {
+  id: string
+  titular: string
+  nivel?: 1 | 2
+  antetitulo?: string
+  entradilla?: string
+  fondo?: 'fondo' | 'superficie'
+  class?: string
+}
+
+const { id, titular, nivel = 2, antetitulo, entradilla, fondo = 'fondo', class: clase } = Astro.props
+const Titular = nivel === 1 ? 'h1' : 'h2'
+const idTitular = `${id}-titular`
+---
+
+<section id={id} class:list={['seccion', `seccion--${fondo}`, clase]} aria-labelledby={idTitular}>
+  <div class="contenedor">
+    <header class="seccion__cabecera">
+      {antetitulo && <p class="antetitulo">{antetitulo}</p>}
+      <Titular id={idTitular} class="seccion__titular">{titular}</Titular>
+      {entradilla && <p class="entradilla">{entradilla}</p>}
+      <slot name="cabecera-extra" />
+    </header>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .seccion {
+    padding-block: var(--esp-seccion);
+  }
+  .seccion--superficie {
+    background: var(--color-superficie);
+    border-block: 1px solid var(--color-borde);
+  }
+  .seccion__cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-3);
+    margin-bottom: var(--esp-6);
+    max-width: var(--ancho-texto);
+  }
+</style>

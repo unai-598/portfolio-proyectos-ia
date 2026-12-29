@@ -1,0 +1,188 @@
+---
+// Página del cronómetro (solo en local). Ver integracion.mjs.
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import Herramienta from '@/components/secciones/Herramienta.astro'
+import { MODELO_DEMO } from '@/data/evaluacion'
+import productos from '../../datos/catalogo.json'
+import clientes from '../../datos/clientes.json'
+import { PEDIDOS_CRONOMETRO, PRACTICA } from './pedidos.mjs'
+import '@/styles/global.css'
+
+const carpeta = join(process.cwd(), 'evaluacion')
+const lecturas = JSON.parse(readFileSync(join(carpeta, 'respuestas', `${MODELO_DEMO}.json`), 'utf8')).pedidos
+const pedidos = [PRACTICA, ...PEDIDOS_CRONOMETRO].map((id: string) => {
+  const ruta = (ext: string) => join(carpeta, 'pedidos', `${id}.${ext}`)
+  const ext = ['txt', 'pdf', 'webp'].find((e) => existsSync(ruta(e)))!
+  return { id, ext, texto: ext === 'txt' ? readFileSync(ruta(ext), 'utf8') : null, respuesta: lecturas[id].respuesta }
+})
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>Cronómetro</title>
+  </head>
+  <body>
+    <header class="crono">
+      <strong id="paso"></strong><span id="reloj" aria-live="off"></span>
+      <button type="button" class="boton boton--primario boton--pequeno" id="empezar">Empezar</button>
+      <button type="button" class="boton boton--primario boton--pequeno" id="terminado" hidden>Terminado</button>
+      <button type="button" class="boton boton--secundario boton--pequeno" id="repetir" hidden>Me han interrumpido: repetir</button>
+      <button type="button" class="boton boton--secundario boton--pequeno" id="de-cero">Empezar de cero</button>
+    </header>
+    <main>
+      <section id="aviso" class="crono__caja"></section>
+      <section id="mano" class="crono__mano" hidden>
+        <div class="crono__caja" id="original"></div>
+        <div class="crono__caja">
+          <label for="buscar"><strong>Buscar en el catálogo y en los clientes</strong></label>
+          <input id="buscar" type="search" autocomplete="off" />
+          <ul id="encontrados"></ul>
+        </div>
+      </section>
+      <div id="con-herramienta" hidden><Herramienta /></div>
+    </main>
+    <script type="application/json" id="datos" set:html={JSON.stringify({
+      pedidos,
+      practica: PRACTICA,
+      catalogo: [
+        ...clientes.map((c) => `${c.codigo} · ${c.tienda} · ${c.contacto} · ${c.correo} · ${c.telefono}`),
+        ...productos.map((p) => `${p.referencia} · ${p.nombre}`),
+      ],
+    }).replace(/</g, '\\u003c')} />
+    <script>
+      type Metodo = 'aMano' | 'revisando'
+      type Pedido = { id: string; ext: 'txt' | 'pdf' | 'webp'; texto: string | null; respuesta: unknown }
+      const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E
+      const D = JSON.parse($('datos').textContent!) as { pedidos: Pedido[]; practica: string; catalogo: string[] }
+      const CLAVE = 'cronometro-rierol'
+      const tiempos: Record<string, Partial<Record<Metodo, number>>> = JSON.parse(localStorage.getItem(CLAVE) ?? '{}')
+
+      // 2 vueltas. En la primera, la mitad a mano y la mitad con la herramienta; en la segunda, al revés.
+      // Así, conocer ya el pedido la segunda vez no favorece siempre al mismo lado.
+      const reales = D.pedidos.filter((p) => p.id !== D.practica)
+      const practica = D.pedidos.find((p) => p.id === D.practica)!
+      const lado = (i: number, vuelta: number): Metodo => ((i + vuelta) % 2 === 0 ? 'aMano' : 'revisando')
+      const tareas: { p: Pedido; m: Metodo }[] = [
+        { p: practica, m: 'aMano' },
+        { p: practica, m: 'revisando' },
+        ...[0, 1].flatMap((v) => reales.map((p, i) => ({ p, m: lado(i, v) }))),
+      ]
+      const pendiente = () => tareas.find((t) => tiempos[t.p.id]?.[t.m] === undefined)
+      let inicio: number | null = null
+
+      const url = (p: Pedido) => `/__cronometro/pedido/${p.id}.${p.ext}`
+      function verOriginal(p: Pedido): HTMLElement {
+        const n = document.createElement(p.ext === 'txt' ? 'pre' : p.ext === 'pdf' ? 'iframe' : 'img')
+        if (p.ext === 'txt') n.textContent = p.texto
+        else (n as HTMLImageElement).src = url(p)
+        if (n instanceof HTMLImageElement) n.alt = 'Foto del pedido'
+        if (n instanceof HTMLIFrameElement) n.title = 'PDF del pedido'
+        return n
+      }
+
+      function preparar() {
+        inicio = null
+        const t = pendiente()
+        $('mano').hidden = $('con-herramienta').hidden = $('terminado').hidden = $('repetir').hidden = true
+        $('aviso').hidden = false
+        $('empezar').hidden = !t
+        $('reloj').textContent = ''
+        if (!t) return void guardar()
+        const n = tareas.indexOf(t)
+        $('paso').textContent = n < 2 ? 'Práctica (no cuenta)' : `${n - 1} de ${tareas.length - 2}`
+        $('aviso').innerHTML =
+          t.m === 'aMano'
+            ? '<h1>A mano, en tu hoja</h1><p>Ten abierta una hoja de Excel o Google Sheets con las columnas cliente, referencia, producto y cantidad. Pulsa «Empezar», pasa el pedido entero a la hoja buscando cada referencia en el catálogo de la derecha y pulsa «Terminado». No copies el texto del pedido como producto. Si el cliente no sale en el buscador, escribe «nuevo»; si un producto no está, escribe «no está».</p>'
+            : '<h1>Con la herramienta</h1><p>Pulsa «Empezar», compara el pedido con lo que ha leído la IA, corrige lo que esté mal y pulsa «Aprobar pedido». El reloj se para solo. Si no reconoce al cliente, búscalo en la lista o elige «Cliente nuevo»; si un producto no está en el catálogo, quita la línea; si la IA se ha saltado un producto, pulsa «Añadir línea».</p>'
+      }
+
+      $('empezar').addEventListener('click', () => {
+        const t = pendiente()!
+        $('aviso').hidden = $('empezar').hidden = true
+        $('repetir').hidden = false
+        if (t.m === 'aMano') {
+          $('original').replaceChildren(verOriginal(t.p))
+          $<HTMLInputElement>('buscar').value = ''
+          buscar()
+          $('terminado').hidden = $('mano').hidden = false
+        } else {
+          $('con-herramienta').hidden = false
+          const raiz = document.querySelector('[data-herramienta]')!
+          const original =
+            t.p.ext === 'txt'
+              ? { tipo: 'texto', texto: t.p.texto }
+              : { tipo: 'foto', nombre: `${t.p.id}.${t.p.ext}`, tamano: '', url: t.p.ext === 'webp' ? url(t.p) : '' }
+          raiz.dispatchEvent(new CustomEvent('cronometro:abrir', { detail: { original, respuesta: t.p.respuesta } }))
+          if (t.p.ext === 'pdf') raiz.querySelector('[data-original]')!.replaceChildren(verOriginal(t.p))
+        }
+        inicio = performance.now()
+      })
+
+      function parar() {
+        if (inicio === null) return
+        const t = pendiente()!
+        ;(tiempos[t.p.id] ??= {})[t.m] = (performance.now() - inicio) / 1000
+        localStorage.setItem(CLAVE, JSON.stringify(tiempos))
+        preparar()
+      }
+      $('terminado').addEventListener('click', parar)
+      $('repetir').addEventListener('click', preparar)
+      $('de-cero').addEventListener('click', () => {
+        if (!confirm('Se borran los tiempos medidos en este navegador y vuelves a la práctica. ¿Seguro?')) return
+        localStorage.removeItem(CLAVE)
+        location.reload()
+      })
+      document.querySelector('[data-aprobar]')!.addEventListener('click', () => {
+        if (!document.querySelector<HTMLElement>('[data-vista="aprobado"]')!.hidden) parar()
+      })
+      setInterval(() => {
+        if (inicio !== null) $('reloj').textContent = `${Math.floor((performance.now() - inicio) / 1000)} s`
+      }, 500)
+
+      const limpio = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+      const indice = D.catalogo.map((texto) => ({ texto, clave: limpio(texto) }))
+      function buscar() {
+        const palabras = limpio($<HTMLInputElement>('buscar').value).split(/\s+/).filter(Boolean)
+        const lista = palabras.length ? indice.filter((x) => palabras.every((w) => x.clave.includes(w))).slice(0, 40) : []
+        $('encontrados').replaceChildren(
+          ...lista.map((x) => Object.assign(document.createElement('li'), { textContent: x.texto })),
+        )
+      }
+      $('buscar').addEventListener('input', buscar)
+
+      async function guardar() {
+        $('paso').textContent = 'Terminado'
+        const r = await fetch('/__cronometro/guardar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(tiempos),
+        })
+        const texto = await r.text()
+        $('aviso').textContent = r.ok
+          ? 'Ya está: los 20 tiempos se han guardado en evaluacion/tiempos.json. Puedes cerrar esta página.'
+          : `No se han guardado: ${texto}. Los tiempos siguen en este navegador.`
+      }
+      preparar()
+    </script>
+    <style is:global>
+      .crono { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: 0.75rem 1.5rem; background: #fff; border-bottom: 1px solid var(--color-borde-fuerte); }
+      #empezar, #terminado { background: var(--color-acento); color: #fff; }
+      .crono [hidden], main [hidden] { display: none !important; }
+      #reloj { min-width: 4rem; font-family: monospace; }
+      .crono__caja { margin: 1.5rem; padding: 1.5rem; background: #fff; border: 1px solid var(--color-borde-fuerte); border-radius: 12px; }
+      .crono__mano { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+      .crono__mano > * { min-width: 0; }
+      #original pre { white-space: pre-wrap; }
+      #original img { max-width: 100%; }
+      iframe { width: 100%; height: 70vh; border: 0; }
+      #buscar { width: 100%; padding: 0.6rem; font: inherit; border: 1px solid var(--color-borde-fuerte); border-radius: 8px; }
+      #encontrados { margin: 1rem 0 0; padding: 0; list-style: none; line-height: 1.9; }
+      [data-volver] { display: none !important; }
+    </style>
+  </body>
+</html>

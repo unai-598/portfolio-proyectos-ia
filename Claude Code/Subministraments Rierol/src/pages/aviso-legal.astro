@@ -1,0 +1,11 @@
+---
+// Aviso legal: textos en src/data/textos-legales.ts (CONTENIDO.md, apartado 12).
+import Layout from '@/layouts/Layout.astro'
+import PaginaLegal from '@/components/PaginaLegal.astro'
+import { T } from '@/data/textos'
+import { AVISO_LEGAL } from '@/data/textos-legales'
+---
+
+<Layout titulo={T.seo.avisoLegal.titulo} descripcion={T.seo.avisoLegal.descripcion}>
+  <PaginaLegal titular={T.pie.enlaces.avisoLegal} texto={AVISO_LEGAL} />
+</Layout>

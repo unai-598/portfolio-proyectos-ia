@@ -1,0 +1,114 @@
+---
+// Layout base de todas las páginas. Modo demo (PRD, apartado 3): noindex en todas las páginas,
+// sin datos estructurados del negocio. Una sola lengua: castellano (sin hreflang).
+//
+// Uso:
+//   <Layout titulo={T.seo.principal.titulo} descripcion={T.seo.principal.descripcion}>
+//     …secciones…
+//   </Layout>
+//
+// Props:
+//   titulo       Título de la pestaña (CONTENIDO.md, apartado 2, tabla SEO).
+//   descripcion  Descripción para buscadores y enlaces compartidos.
+//   imagenOg     Ruta dentro de public/media/ de la imagen para compartir (por defecto IMAGEN_OG).
+//                Solo se pone en <head> si el archivo existe.
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import Cabecera from '@/components/Cabecera.astro'
+import Pie from '@/components/Pie.astro'
+import { IMAGEN_OG, NEGOCIO } from '@/data/negocio'
+import { T } from '@/data/textos'
+import '@/styles/global.css'
+
+interface Props {
+  titulo: string
+  descripcion: string
+  imagenOg?: string
+}
+
+const { titulo, descripcion, imagenOg = IMAGEN_OG } = Astro.props
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const rutaOg = imagenOg.replace(/^\/?(media\/)?/, '')
+const urlOg = existsSync(join(process.cwd(), 'public', 'media', rutaOg))
+  ? new URL(`/media/${rutaOg}`, Astro.site).href
+  : null
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f4f3f0" />
+
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={NEGOCIO.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonical} />
+    {urlOg && <meta property="og:image" content={urlOg} />}
+    {urlOg && <meta property="og:image:width" content="1200" />}
+    {urlOg && <meta property="og:image:height" content="630" />}
+    {urlOg && <meta property="og:image:alt" content={titulo} />}
+    <meta name="twitter:card" content={urlOg ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    {urlOg && <meta name="twitter:image" content={urlOg} />}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{T.cabecera.saltarAlContenido}</a>
+    <Cabecera />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie />
+
+    <!-- Regiones vivas para lectores de pantalla: usar anunciar() de src/lib/anunciar.ts -->
+    <div id="anuncios-educado" class="visualmente-oculto" aria-live="polite" aria-atomic="true"></div>
+    <div id="anuncios-urgente" class="visualmente-oculto" aria-live="assertive" aria-atomic="true"></div>
+  </body>
+</html>
+
+<script>
+  // Al moverse con el tabulador, lo que tiene el foco nunca queda debajo de la cabecera ni de la barra de aprobar:
+  // el navegador no mueve la página si el elemento ya «está» en la ventana, aunque algo fijo lo tape.
+  const FIJOS = '[data-cabecera], [data-aprobar-barra], [data-pestanas-revision], .saltar'
+  document.addEventListener('keyup', (e) => {
+    const nodo = document.activeElement
+    if (e.key !== 'Tab' || !nodo || nodo === document.body || nodo.closest(FIJOS)) return
+    nodo.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  })
+</script>
+
+<style>
+  .saltar {
+    position: absolute;
+    top: var(--esp-2);
+    left: var(--esp-2);
+    z-index: 100;
+    padding: var(--esp-2) var(--esp-4);
+    background: var(--color-acento);
+    color: var(--color-texto-invertido);
+    border-radius: var(--radio-s);
+    font-weight: 500;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .saltar:focus {
+    transform: none;
+    color: var(--color-texto-invertido);
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

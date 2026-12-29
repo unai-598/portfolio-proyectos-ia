@@ -1,0 +1,94 @@
+---
+// Bloque resumido con «Ver más» / «Ver menos» (El chequeo, PRD apartado 4).
+// El lector de pantalla oye «Ver más sobre {nombre del bloque}» (CONTENIDO.md, apartado 11).
+//
+// Uso:
+//   <VerMas titulo={b.titulo} resumen={b.resumen}>
+//     <ul>{b.verMas.map((p) => <li>{p}</li>)}</ul>
+//   </VerMas>
+//
+// Props:
+//   titulo   Nombre del bloque (<h3>).
+//   resumen  Texto visible siempre.
+//   nivel    3 o 4 (por defecto 3).
+//   class    Clases extra.
+// Slot por defecto: el texto completo, oculto hasta pulsar «Ver más».
+import { T, rellenar } from '@/data/textos'
+
+interface Props {
+  titulo: string
+  resumen: string
+  nivel?: 3 | 4
+  class?: string
+}
+const { titulo, resumen, nivel = 3, class: clase } = Astro.props
+const Titulo = `h${nivel}` as 'h3' | 'h4'
+const id = `vermas-${titulo.normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase().replace(/^-|-$/g, '')}`
+const etiquetaVerMas = rellenar(T.lectorPantalla.verMasSobre, { 'nombre del bloque': titulo })
+---
+
+<article class:list={['ver-mas tarjeta', clase]} data-ver-mas>
+  <Titulo class="ver-mas__titulo">{titulo}</Titulo>
+  <p class="ver-mas__resumen">{resumen}</p>
+  <div class="ver-mas__detalle" id={id} hidden>
+    <slot />
+  </div>
+  <button
+    type="button"
+    class="boton boton--texto ver-mas__boton"
+    aria-expanded="false"
+    aria-controls={id}
+    aria-label={etiquetaVerMas}
+    data-etiqueta-ver-mas={etiquetaVerMas}
+  >
+    {T.chequeo.verMas}
+  </button>
+</article>
+
+<script>
+  import { T } from '@/data/textos'
+
+  document.querySelectorAll<HTMLElement>('[data-ver-mas]').forEach((bloque) => {
+    const boton = bloque.querySelector<HTMLButtonElement>('.ver-mas__boton')
+    const detalle = bloque.querySelector<HTMLElement>('.ver-mas__detalle')
+    if (!boton || !detalle) return
+    boton.addEventListener('click', () => {
+      const abierto = boton.getAttribute('aria-expanded') !== 'true'
+      boton.setAttribute('aria-expanded', String(abierto))
+      detalle.hidden = !abierto
+      boton.textContent = abierto ? T.chequeo.verMenos : T.chequeo.verMas
+      // Cerrado: «Ver más sobre {bloque}». Abierto: el texto visible («Ver menos») basta.
+      if (abierto) boton.removeAttribute('aria-label')
+      else boton.setAttribute('aria-label', boton.dataset.etiquetaVerMas ?? T.chequeo.verMas)
+    })
+  })
+</script>
+
+<style>
+  .ver-mas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--esp-3);
+    padding: var(--esp-5);
+    min-width: 0;
+  }
+  .ver-mas__resumen {
+    color: var(--color-texto-suave);
+  }
+  .ver-mas__detalle {
+    width: 100%;
+    padding-top: var(--esp-3);
+    border-top: 1px solid var(--color-borde);
+  }
+  .ver-mas__detalle :global(ul),
+  .ver-mas__detalle :global(ol) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+    padding-left: 1.2em;
+  }
+  .ver-mas__boton {
+    margin-left: calc(-1 * var(--esp-2));
+  }
+</style>

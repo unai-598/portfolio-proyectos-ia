@@ -1,0 +1,11 @@
+---
+// Privacidad: textos en src/data/textos-legales.ts (CONTENIDO.md, apartado 12).
+import Layout from '@/layouts/Layout.astro'
+import PaginaLegal from '@/components/PaginaLegal.astro'
+import { T } from '@/data/textos'
+import { PRIVACIDAD } from '@/data/textos-legales'
+---
+
+<Layout titulo={T.seo.privacidad.titulo} descripcion={T.seo.privacidad.descripcion}>
+  <PaginaLegal titular={T.pie.enlaces.privacidad} texto={PRIVACIDAD} />
+</Layout>

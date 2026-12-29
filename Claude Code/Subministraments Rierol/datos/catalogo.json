@@ -1,0 +1,4142 @@
+[
+  {
+    "referencia": "CU-TB-10",
+    "nombre": "Tubo de cobre de Ø10 mm, barra de 5 m",
+    "familia": "Tubo de cobre",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo cu del 10",
+      "tubo de cobre de 10 mm",
+      "barra de cobre del 10",
+      "tub de coure del 10",
+      "tubo cobre 10 barra 5 m"
+    ],
+    "precio": 16.5,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-TB-12",
+    "nombre": "Tubo de cobre de Ø12 mm, barra de 5 m",
+    "familia": "Tubo de cobre",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo cu del 12",
+      "tubo de cobre de 12 mm",
+      "barra de cobre del 12",
+      "tub de coure del 12",
+      "tubo cobre 12 barra 5 m"
+    ],
+    "precio": 20.4,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-TB-15",
+    "nombre": "Tubo de cobre de Ø15 mm, barra de 5 m",
+    "familia": "Tubo de cobre",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo cu del 15",
+      "tubo de cobre de 15 mm",
+      "barra de cobre del 15",
+      "tub de coure del 15",
+      "tubo cobre 15 barra 5 m"
+    ],
+    "precio": 27.9,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-TB-16",
+    "nombre": "Tubo de cobre de Ø16 mm, barra de 5 m",
+    "familia": "Tubo de cobre",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo cu del 16",
+      "tubo de cobre de 16 mm",
+      "barra de cobre del 16",
+      "tub de coure del 16",
+      "tubo cobre 16 barra 5 m"
+    ],
+    "precio": 30.2,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-TB-18",
+    "nombre": "Tubo de cobre de Ø18 mm, barra de 5 m",
+    "familia": "Tubo de cobre",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo cu del 18",
+      "tubo de cobre de 18 mm",
+      "barra de cobre del 18",
+      "tub de coure del 18",
+      "tubo cobre 18 barra 5 m"
+    ],
+    "precio": 35.6,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-TB-22",
+    "nombre": "Tubo de cobre de Ø22 mm, barra de 5 m",
+    "familia": "Tubo de cobre",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo cu del 22",
+      "tubo de cobre de 22 mm",
+      "barra de cobre del 22",
+      "tub de coure del 22",
+      "tubo cobre 22 barra 5 m"
+    ],
+    "precio": 46.8,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-TB-28",
+    "nombre": "Tubo de cobre de Ø28 mm, barra de 5 m",
+    "familia": "Tubo de cobre",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo cu del 28",
+      "tubo de cobre de 28 mm",
+      "barra de cobre del 28",
+      "tub de coure del 28",
+      "tubo cobre 28 barra 5 m"
+    ],
+    "precio": 62.5,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-TB-35",
+    "nombre": "Tubo de cobre de Ø35 mm, barra de 5 m",
+    "familia": "Tubo de cobre",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo cu del 35",
+      "tubo de cobre de 35 mm",
+      "barra de cobre del 35",
+      "tub de coure del 35",
+      "tubo cobre 35 barra 5 m"
+    ],
+    "precio": 89,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CU-TB-42",
+    "nombre": "Tubo de cobre de Ø42 mm, barra de 5 m",
+    "familia": "Tubo de cobre",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo cu del 42",
+      "tubo de cobre de 42 mm",
+      "barra de cobre del 42",
+      "tub de coure del 42",
+      "tubo cobre 42 barra 5 m"
+    ],
+    "precio": 112,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CU-TR-10",
+    "nombre": "Tubo de cobre recocido de Ø10 mm, rollo de 25 m",
+    "familia": "Tubo de cobre",
+    "unidad": "rollo",
+    "otrosNombres": [
+      "rollo de cobre del 10",
+      "cobre recocido 10",
+      "rotllo de coure del 10",
+      "tubo cu en rollo 10"
+    ],
+    "precio": 79,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CU-TR-12",
+    "nombre": "Tubo de cobre recocido de Ø12 mm, rollo de 25 m",
+    "familia": "Tubo de cobre",
+    "unidad": "rollo",
+    "otrosNombres": [
+      "rollo de cobre del 12",
+      "cobre recocido 12",
+      "rotllo de coure del 12",
+      "tubo cu en rollo 12"
+    ],
+    "precio": 96,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CU-TR-15",
+    "nombre": "Tubo de cobre recocido de Ø15 mm, rollo de 25 m",
+    "familia": "Tubo de cobre",
+    "unidad": "rollo",
+    "otrosNombres": [
+      "rollo de cobre del 15",
+      "cobre recocido 15",
+      "rotllo de coure del 15",
+      "tubo cu en rollo 15"
+    ],
+    "precio": 128,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CU-TR-18",
+    "nombre": "Tubo de cobre recocido de Ø18 mm, rollo de 25 m",
+    "familia": "Tubo de cobre",
+    "unidad": "rollo",
+    "otrosNombres": [
+      "rollo de cobre del 18",
+      "cobre recocido 18",
+      "rotllo de coure del 18",
+      "tubo cu en rollo 18"
+    ],
+    "precio": 159,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CU-C90-10",
+    "nombre": "Codo 90° de cobre para soldar de Ø10 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo cu del 10",
+      "codo cobre 10",
+      "codo de cobre del 10",
+      "codo 90 cu 10",
+      "colze de coure del 10",
+      "colze cu 10",
+      "curva de cobre 10"
+    ],
+    "precio": 0.38,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-C90-12",
+    "nombre": "Codo 90° de cobre para soldar de Ø12 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo cu del 12",
+      "codo cobre 12",
+      "codo de cobre del 12",
+      "codo 90 cu 12",
+      "colze de coure del 12",
+      "colze cu 12",
+      "curva de cobre 12"
+    ],
+    "precio": 0.42,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-C90-15",
+    "nombre": "Codo 90° de cobre para soldar de Ø15 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo cu del 15",
+      "codo cobre 15",
+      "codo de cobre del 15",
+      "codo 90 cu 15",
+      "colze de coure del 15",
+      "colze cu 15",
+      "curva de cobre 15"
+    ],
+    "precio": 0.48,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-C90-16",
+    "nombre": "Codo 90° de cobre para soldar de Ø16 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo cu del 16",
+      "codo cobre 16",
+      "codo de cobre del 16",
+      "codo 90 cu 16",
+      "colze de coure del 16",
+      "colze cu 16",
+      "curva de cobre 16"
+    ],
+    "precio": 0.62,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-C90-18",
+    "nombre": "Codo 90° de cobre para soldar de Ø18 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo cu del 18",
+      "codo cobre 18",
+      "codo de cobre del 18",
+      "codo 90 cu 18",
+      "colze de coure del 18",
+      "colze cu 18",
+      "curva de cobre 18"
+    ],
+    "precio": 0.75,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-C90-22",
+    "nombre": "Codo 90° de cobre para soldar de Ø22 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo cu del 22",
+      "codo cobre 22",
+      "codo de cobre del 22",
+      "codo 90 cu 22",
+      "colze de coure del 22",
+      "colze cu 22",
+      "curva de cobre 22"
+    ],
+    "precio": 1.15,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-C90-28",
+    "nombre": "Codo 90° de cobre para soldar de Ø28 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo cu del 28",
+      "codo cobre 28",
+      "codo de cobre del 28",
+      "codo 90 cu 28",
+      "colze de coure del 28",
+      "colze cu 28",
+      "curva de cobre 28"
+    ],
+    "precio": 2.35,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-C90-35",
+    "nombre": "Codo 90° de cobre para soldar de Ø35 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo cu del 35",
+      "codo cobre 35",
+      "codo de cobre del 35",
+      "codo 90 cu 35",
+      "colze de coure del 35",
+      "colze cu 35",
+      "curva de cobre 35"
+    ],
+    "precio": 5.6,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-C90-42",
+    "nombre": "Codo 90° de cobre para soldar de Ø42 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo cu del 42",
+      "codo cobre 42",
+      "codo de cobre del 42",
+      "codo 90 cu 42",
+      "colze de coure del 42",
+      "colze cu 42",
+      "curva de cobre 42"
+    ],
+    "precio": 8.9,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-C45-15",
+    "nombre": "Codo 45° de cobre para soldar de Ø15 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo 45 cu del 15",
+      "codo de 45 de cobre 15",
+      "colze de 45 de coure 15"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-C45-18",
+    "nombre": "Codo 45° de cobre para soldar de Ø18 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo 45 cu del 18",
+      "codo de 45 de cobre 18",
+      "colze de 45 de coure 18"
+    ],
+    "precio": 1.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-C45-22",
+    "nombre": "Codo 45° de cobre para soldar de Ø22 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo 45 cu del 22",
+      "codo de 45 de cobre 22",
+      "colze de 45 de coure 22"
+    ],
+    "precio": 1.85,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-C45-28",
+    "nombre": "Codo 45° de cobre para soldar de Ø28 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo 45 cu del 28",
+      "codo de 45 de cobre 28",
+      "colze de 45 de coure 28"
+    ],
+    "precio": 3.4,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-MG-10",
+    "nombre": "Manguito de cobre para soldar de Ø10 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito cu del 10",
+      "manguito de cobre del 10",
+      "maniguet de coure del 10",
+      "manguito cobre 10"
+    ],
+    "precio": 0.26,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-MG-12",
+    "nombre": "Manguito de cobre para soldar de Ø12 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito cu del 12",
+      "manguito de cobre del 12",
+      "maniguet de coure del 12",
+      "manguito cobre 12"
+    ],
+    "precio": 0.29,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-MG-15",
+    "nombre": "Manguito de cobre para soldar de Ø15 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito cu del 15",
+      "manguito de cobre del 15",
+      "maniguet de coure del 15",
+      "manguito cobre 15"
+    ],
+    "precio": 0.32,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-MG-16",
+    "nombre": "Manguito de cobre para soldar de Ø16 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito cu del 16",
+      "manguito de cobre del 16",
+      "maniguet de coure del 16",
+      "manguito cobre 16"
+    ],
+    "precio": 0.45,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-MG-18",
+    "nombre": "Manguito de cobre para soldar de Ø18 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito cu del 18",
+      "manguito de cobre del 18",
+      "maniguet de coure del 18",
+      "manguito cobre 18"
+    ],
+    "precio": 0.48,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-MG-22",
+    "nombre": "Manguito de cobre para soldar de Ø22 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito cu del 22",
+      "manguito de cobre del 22",
+      "maniguet de coure del 22",
+      "manguito cobre 22"
+    ],
+    "precio": 0.72,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-MG-28",
+    "nombre": "Manguito de cobre para soldar de Ø28 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito cu del 28",
+      "manguito de cobre del 28",
+      "maniguet de coure del 28",
+      "manguito cobre 28"
+    ],
+    "precio": 1.35,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "CU-MG-35",
+    "nombre": "Manguito de cobre para soldar de Ø35 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito cu del 35",
+      "manguito de cobre del 35",
+      "maniguet de coure del 35",
+      "manguito cobre 35"
+    ],
+    "precio": 3.1,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-MG-42",
+    "nombre": "Manguito de cobre para soldar de Ø42 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito cu del 42",
+      "manguito de cobre del 42",
+      "maniguet de coure del 42",
+      "manguito cobre 42"
+    ],
+    "precio": 4.6,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "CU-TE-12",
+    "nombre": "Te de cobre para soldar de Ø12 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te cu del 12",
+      "te de cobre del 12",
+      "t de cobre 12",
+      "te de coure del 12"
+    ],
+    "precio": 0.85,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-TE-15",
+    "nombre": "Te de cobre para soldar de Ø15 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te cu del 15",
+      "te de cobre del 15",
+      "t de cobre 15",
+      "te de coure del 15"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-TE-16",
+    "nombre": "Te de cobre para soldar de Ø16 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te cu del 16",
+      "te de cobre del 16",
+      "t de cobre 16",
+      "te de coure del 16"
+    ],
+    "precio": 1.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-TE-18",
+    "nombre": "Te de cobre para soldar de Ø18 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te cu del 18",
+      "te de cobre del 18",
+      "t de cobre 18",
+      "te de coure del 18"
+    ],
+    "precio": 1.45,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-TE-22",
+    "nombre": "Te de cobre para soldar de Ø22 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te cu del 22",
+      "te de cobre del 22",
+      "t de cobre 22",
+      "te de coure del 22"
+    ],
+    "precio": 2.1,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-TE-28",
+    "nombre": "Te de cobre para soldar de Ø28 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te cu del 28",
+      "te de cobre del 28",
+      "t de cobre 28",
+      "te de coure del 28"
+    ],
+    "precio": 4.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-TE-35",
+    "nombre": "Te de cobre para soldar de Ø35 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te cu del 35",
+      "te de cobre del 35",
+      "t de cobre 35",
+      "te de coure del 35"
+    ],
+    "precio": 9.8,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RD-1815",
+    "nombre": "Reducción de cobre para soldar de Ø18 a Ø15 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion cu 18 15",
+      "reducción de cobre de 18 a 15",
+      "reducció de coure 18 a 15",
+      "reduccion 18x15 cobre"
+    ],
+    "precio": 0.7,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RD-2215",
+    "nombre": "Reducción de cobre para soldar de Ø22 a Ø15 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion cu 22 15",
+      "reducción de cobre de 22 a 15",
+      "reducció de coure 22 a 15",
+      "reduccion 22x15 cobre"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RD-2218",
+    "nombre": "Reducción de cobre para soldar de Ø22 a Ø18 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion cu 22 18",
+      "reducción de cobre de 22 a 18",
+      "reducció de coure 22 a 18",
+      "reduccion 22x18 cobre"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RD-2822",
+    "nombre": "Reducción de cobre para soldar de Ø28 a Ø22 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion cu 28 22",
+      "reducción de cobre de 28 a 22",
+      "reducció de coure 28 a 22",
+      "reduccion 28x22 cobre"
+    ],
+    "precio": 1.8,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RD-3528",
+    "nombre": "Reducción de cobre para soldar de Ø35 a Ø28 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion cu 35 28",
+      "reducción de cobre de 35 a 28",
+      "reducció de coure 35 a 28",
+      "reduccion 35x28 cobre"
+    ],
+    "precio": 4.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-TP-15",
+    "nombre": "Tapón de cobre para soldar de Ø15 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon cu del 15",
+      "tapón de cobre del 15",
+      "tap de coure del 15"
+    ],
+    "precio": 0.4,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-TP-18",
+    "nombre": "Tapón de cobre para soldar de Ø18 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon cu del 18",
+      "tapón de cobre del 18",
+      "tap de coure del 18"
+    ],
+    "precio": 0.55,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-TP-22",
+    "nombre": "Tapón de cobre para soldar de Ø22 mm",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon cu del 22",
+      "tapón de cobre del 22",
+      "tap de coure del 22"
+    ],
+    "precio": 0.8,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RM-1512",
+    "nombre": "Racor de cobre de Ø15 mm a rosca macho de 1/2\"",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor cu 15 macho 1/2",
+      "enlace cobre 15 macho 1/2",
+      "racor de coure 15 mascle 1/2"
+    ],
+    "precio": 1.95,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RH-1512",
+    "nombre": "Racor de cobre de Ø15 mm a rosca hembra de 1/2\"",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor cu 15 hembra 1/2",
+      "enlace cobre 15 hembra 1/2",
+      "racor de coure 15 femella 1/2"
+    ],
+    "precio": 2.1,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RM-1812",
+    "nombre": "Racor de cobre de Ø18 mm a rosca macho de 1/2\"",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor cu 18 macho 1/2",
+      "enlace cobre 18 macho 1/2",
+      "racor de coure 18 mascle 1/2"
+    ],
+    "precio": 2.4,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RH-1812",
+    "nombre": "Racor de cobre de Ø18 mm a rosca hembra de 1/2\"",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor cu 18 hembra 1/2",
+      "enlace cobre 18 hembra 1/2",
+      "racor de coure 18 femella 1/2"
+    ],
+    "precio": 2.55,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RM-2234",
+    "nombre": "Racor de cobre de Ø22 mm a rosca macho de 3/4\"",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor cu 22 macho 3/4",
+      "enlace cobre 22 macho 3/4",
+      "racor de coure 22 mascle 3/4"
+    ],
+    "precio": 3.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RH-2234",
+    "nombre": "Racor de cobre de Ø22 mm a rosca hembra de 3/4\"",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor cu 22 hembra 3/4",
+      "enlace cobre 22 hembra 3/4",
+      "racor de coure 22 femella 3/4"
+    ],
+    "precio": 3.6,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RM-281",
+    "nombre": "Racor de cobre de Ø28 mm a rosca macho de 1\"",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor cu 28 macho 1",
+      "enlace cobre 28 macho 1",
+      "racor de coure 28 mascle 1"
+    ],
+    "precio": 5.8,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "CU-RH-281",
+    "nombre": "Racor de cobre de Ø28 mm a rosca hembra de 1\"",
+    "familia": "Accesorios de cobre",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor cu 28 hembra 1",
+      "enlace cobre 28 hembra 1",
+      "racor de coure 28 femella 1"
+    ],
+    "precio": 6.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-TM-16",
+    "nombre": "Tubo multicapa de Ø16 mm (por metros)",
+    "familia": "Tubo multicapa",
+    "unidad": "metro",
+    "otrosNombres": [
+      "multicapa del 16",
+      "tubo multicapa 16",
+      "tub multicapa del 16",
+      "pex al pex 16"
+    ],
+    "precio": 1.45,
+    "cantidadHabitualMax": 200
+  },
+  {
+    "referencia": "MC-TM-20",
+    "nombre": "Tubo multicapa de Ø20 mm (por metros)",
+    "familia": "Tubo multicapa",
+    "unidad": "metro",
+    "otrosNombres": [
+      "multicapa del 20",
+      "tubo multicapa 20",
+      "tub multicapa del 20",
+      "pex al pex 20"
+    ],
+    "precio": 2.1,
+    "cantidadHabitualMax": 200
+  },
+  {
+    "referencia": "MC-TM-22",
+    "nombre": "Tubo multicapa de Ø22 mm (por metros)",
+    "familia": "Tubo multicapa",
+    "unidad": "metro",
+    "otrosNombres": [
+      "multicapa del 22",
+      "tubo multicapa 22",
+      "tub multicapa del 22",
+      "pex al pex 22"
+    ],
+    "precio": 2.6,
+    "cantidadHabitualMax": 200
+  },
+  {
+    "referencia": "MC-TM-26",
+    "nombre": "Tubo multicapa de Ø26 mm (por metros)",
+    "familia": "Tubo multicapa",
+    "unidad": "metro",
+    "otrosNombres": [
+      "multicapa del 26",
+      "tubo multicapa 26",
+      "tub multicapa del 26",
+      "pex al pex 26"
+    ],
+    "precio": 3.6,
+    "cantidadHabitualMax": 200
+  },
+  {
+    "referencia": "MC-TM-32",
+    "nombre": "Tubo multicapa de Ø32 mm (por metros)",
+    "familia": "Tubo multicapa",
+    "unidad": "metro",
+    "otrosNombres": [
+      "multicapa del 32",
+      "tubo multicapa 32",
+      "tub multicapa del 32",
+      "pex al pex 32"
+    ],
+    "precio": 5.2,
+    "cantidadHabitualMax": 200
+  },
+  {
+    "referencia": "MC-TR-16",
+    "nombre": "Tubo multicapa de Ø16 mm, rollo de 100 m",
+    "familia": "Tubo multicapa",
+    "unidad": "rollo",
+    "otrosNombres": [
+      "rollo multicapa del 16",
+      "rotllo de multicapa del 16",
+      "multicapa 16 rollo 100"
+    ],
+    "precio": 129,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "MC-TR-20",
+    "nombre": "Tubo multicapa de Ø20 mm, rollo de 100 m",
+    "familia": "Tubo multicapa",
+    "unidad": "rollo",
+    "otrosNombres": [
+      "rollo multicapa del 20",
+      "rotllo de multicapa del 20",
+      "multicapa 20 rollo 100"
+    ],
+    "precio": 189,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "MC-C90-16",
+    "nombre": "Codo 90° de multicapa para prensar de Ø16 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo multicapa del 16",
+      "codo de multicapa 16",
+      "codo press 16",
+      "colze de multicapa del 16",
+      "colze multicapa 16"
+    ],
+    "precio": 3.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-MG-16",
+    "nombre": "Manguito de multicapa para prensar de Ø16 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito multicapa del 16",
+      "manguito de multicapa 16",
+      "manguito press 16",
+      "maniguet de multicapa del 16"
+    ],
+    "precio": 2.6,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-TE-16",
+    "nombre": "Te de multicapa para prensar de Ø16 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te multicapa del 16",
+      "te de multicapa 16",
+      "te press 16"
+    ],
+    "precio": 4.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-C90-20",
+    "nombre": "Codo 90° de multicapa para prensar de Ø20 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo multicapa del 20",
+      "codo de multicapa 20",
+      "codo press 20",
+      "colze de multicapa del 20",
+      "colze multicapa 20"
+    ],
+    "precio": 3.9,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-MG-20",
+    "nombre": "Manguito de multicapa para prensar de Ø20 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito multicapa del 20",
+      "manguito de multicapa 20",
+      "manguito press 20",
+      "maniguet de multicapa del 20"
+    ],
+    "precio": 3.1,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-TE-20",
+    "nombre": "Te de multicapa para prensar de Ø20 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te multicapa del 20",
+      "te de multicapa 20",
+      "te press 20"
+    ],
+    "precio": 5.1,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-C90-22",
+    "nombre": "Codo 90° de multicapa para prensar de Ø22 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo multicapa del 22",
+      "codo de multicapa 22",
+      "codo press 22",
+      "colze de multicapa del 22",
+      "colze multicapa 22"
+    ],
+    "precio": 4.6,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-MG-22",
+    "nombre": "Manguito de multicapa para prensar de Ø22 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito multicapa del 22",
+      "manguito de multicapa 22",
+      "manguito press 22",
+      "maniguet de multicapa del 22"
+    ],
+    "precio": 3.7,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-TE-22",
+    "nombre": "Te de multicapa para prensar de Ø22 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te multicapa del 22",
+      "te de multicapa 22",
+      "te press 22"
+    ],
+    "precio": 6.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-C90-26",
+    "nombre": "Codo 90° de multicapa para prensar de Ø26 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo multicapa del 26",
+      "codo de multicapa 26",
+      "codo press 26",
+      "colze de multicapa del 26",
+      "colze multicapa 26"
+    ],
+    "precio": 6.4,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-MG-26",
+    "nombre": "Manguito de multicapa para prensar de Ø26 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito multicapa del 26",
+      "manguito de multicapa 26",
+      "manguito press 26",
+      "maniguet de multicapa del 26"
+    ],
+    "precio": 5.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-TE-26",
+    "nombre": "Te de multicapa para prensar de Ø26 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te multicapa del 26",
+      "te de multicapa 26",
+      "te press 26"
+    ],
+    "precio": 8.6,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-C90-32",
+    "nombre": "Codo 90° de multicapa para prensar de Ø32 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo multicapa del 32",
+      "codo de multicapa 32",
+      "codo press 32",
+      "colze de multicapa del 32",
+      "colze multicapa 32"
+    ],
+    "precio": 9.8,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-MG-32",
+    "nombre": "Manguito de multicapa para prensar de Ø32 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito multicapa del 32",
+      "manguito de multicapa 32",
+      "manguito press 32",
+      "maniguet de multicapa del 32"
+    ],
+    "precio": 7.9,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-TE-32",
+    "nombre": "Te de multicapa para prensar de Ø32 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te multicapa del 32",
+      "te de multicapa 32",
+      "te press 32"
+    ],
+    "precio": 12.9,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-RD-2016",
+    "nombre": "Reducción de multicapa para prensar de Ø20 a Ø16 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion multicapa 20 16",
+      "reducció de multicapa 20 a 16"
+    ],
+    "precio": 3.4,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-RD-2620",
+    "nombre": "Reducción de multicapa para prensar de Ø26 a Ø20 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion multicapa 26 20",
+      "reducció de multicapa 26 a 20"
+    ],
+    "precio": 5.1,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-RD-3226",
+    "nombre": "Reducción de multicapa para prensar de Ø32 a Ø26 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion multicapa 32 26",
+      "reducció de multicapa 32 a 26"
+    ],
+    "precio": 7.8,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-RM-1612",
+    "nombre": "Racor de multicapa de Ø16 mm a rosca macho de 1/2\"",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor multicapa 16 macho 1/2",
+      "racor press 16 x 1/2 macho",
+      "racor de multicapa 16 mascle 1/2"
+    ],
+    "precio": 2.9,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-RM-2012",
+    "nombre": "Racor de multicapa de Ø20 mm a rosca macho de 1/2\"",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor multicapa 20 macho 1/2",
+      "racor press 20 x 1/2 macho",
+      "racor de multicapa 20 mascle 1/2"
+    ],
+    "precio": 3.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-RM-2034",
+    "nombre": "Racor de multicapa de Ø20 mm a rosca macho de 3/4\"",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor multicapa 20 macho 3/4",
+      "racor press 20 x 3/4 macho",
+      "racor de multicapa 20 mascle 3/4"
+    ],
+    "precio": 3.7,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-RM-2634",
+    "nombre": "Racor de multicapa de Ø26 mm a rosca macho de 3/4\"",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor multicapa 26 macho 3/4",
+      "racor press 26 x 3/4 macho",
+      "racor de multicapa 26 mascle 3/4"
+    ],
+    "precio": 5.1,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-RM-321",
+    "nombre": "Racor de multicapa de Ø32 mm a rosca macho de 1\"",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "racor multicapa 32 macho 1",
+      "racor press 32 x 1 macho",
+      "racor de multicapa 32 mascle 1"
+    ],
+    "precio": 7.4,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-CP-1612",
+    "nombre": "Codo de multicapa de Ø16 mm con placa y rosca hembra de 1/2\"",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo placa multicapa 16",
+      "codo de placa 16 x 1/2",
+      "colze amb placa 16"
+    ],
+    "precio": 4.8,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-CP-2012",
+    "nombre": "Codo de multicapa de Ø20 mm con placa y rosca hembra de 1/2\"",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo placa multicapa 20",
+      "codo de placa 20 x 1/2",
+      "colze amb placa 20"
+    ],
+    "precio": 5.4,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-TP-16",
+    "nombre": "Tapón de multicapa para prensar de Ø16 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon multicapa 16",
+      "tap de multicapa del 16"
+    ],
+    "precio": 2.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "MC-TP-20",
+    "nombre": "Tapón de multicapa para prensar de Ø20 mm",
+    "familia": "Accesorios de multicapa",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon multicapa 20",
+      "tap de multicapa del 20"
+    ],
+    "precio": 2.7,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "PP-TB-20",
+    "nombre": "Tubo de polipropileno (PPR) de Ø20 mm, barra de 4 m",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo ppr del 20",
+      "polipropileno 20",
+      "tub de ppr del 20"
+    ],
+    "precio": 3.6,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PP-TB-25",
+    "nombre": "Tubo de polipropileno (PPR) de Ø25 mm, barra de 4 m",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo ppr del 25",
+      "polipropileno 25",
+      "tub de ppr del 25"
+    ],
+    "precio": 5.4,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PP-TB-32",
+    "nombre": "Tubo de polipropileno (PPR) de Ø32 mm, barra de 4 m",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo ppr del 32",
+      "polipropileno 32",
+      "tub de ppr del 32"
+    ],
+    "precio": 8.8,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PP-TB-40",
+    "nombre": "Tubo de polipropileno (PPR) de Ø40 mm, barra de 4 m",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo ppr del 40",
+      "polipropileno 40",
+      "tub de ppr del 40"
+    ],
+    "precio": 13.5,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PP-C90-20",
+    "nombre": "Codo 90° de PPR para termofusión de Ø20 mm",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo ppr del 20",
+      "colze de ppr 20"
+    ],
+    "precio": 0.35,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PP-MG-20",
+    "nombre": "Manguito de PPR para termofusión de Ø20 mm",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito ppr del 20",
+      "maniguet de ppr 20"
+    ],
+    "precio": 0.25,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PP-TE-20",
+    "nombre": "Te de PPR para termofusión de Ø20 mm",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te ppr del 20",
+      "te de ppr 20"
+    ],
+    "precio": 0.45,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PP-C90-25",
+    "nombre": "Codo 90° de PPR para termofusión de Ø25 mm",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo ppr del 25",
+      "colze de ppr 25"
+    ],
+    "precio": 0.55,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PP-MG-25",
+    "nombre": "Manguito de PPR para termofusión de Ø25 mm",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito ppr del 25",
+      "maniguet de ppr 25"
+    ],
+    "precio": 0.38,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PP-TE-25",
+    "nombre": "Te de PPR para termofusión de Ø25 mm",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te ppr del 25",
+      "te de ppr 25"
+    ],
+    "precio": 0.7,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PP-C90-32",
+    "nombre": "Codo 90° de PPR para termofusión de Ø32 mm",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo ppr del 32",
+      "colze de ppr 32"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PP-MG-32",
+    "nombre": "Manguito de PPR para termofusión de Ø32 mm",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito ppr del 32",
+      "maniguet de ppr 32"
+    ],
+    "precio": 0.62,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PP-TE-32",
+    "nombre": "Te de PPR para termofusión de Ø32 mm",
+    "familia": "Tubo y accesorios de PPR",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te ppr del 32",
+      "te de ppr 32"
+    ],
+    "precio": 1.15,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-TB-32",
+    "nombre": "Tubo de PVC de evacuación de Ø32 mm, barra de 3 m",
+    "familia": "Evacuación de PVC",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo pvc del 32",
+      "tubo de desagüe de 32",
+      "tub de pvc del 32",
+      "bajante de 32"
+    ],
+    "precio": 4.2,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PV-TB-40",
+    "nombre": "Tubo de PVC de evacuación de Ø40 mm, barra de 3 m",
+    "familia": "Evacuación de PVC",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo pvc del 40",
+      "tubo de desagüe de 40",
+      "tub de pvc del 40",
+      "bajante de 40"
+    ],
+    "precio": 5.1,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PV-TB-50",
+    "nombre": "Tubo de PVC de evacuación de Ø50 mm, barra de 3 m",
+    "familia": "Evacuación de PVC",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo pvc del 50",
+      "tubo de desagüe de 50",
+      "tub de pvc del 50",
+      "bajante de 50"
+    ],
+    "precio": 6.4,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PV-TB-75",
+    "nombre": "Tubo de PVC de evacuación de Ø75 mm, barra de 3 m",
+    "familia": "Evacuación de PVC",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo pvc del 75",
+      "tubo de desagüe de 75",
+      "tub de pvc del 75",
+      "bajante de 75"
+    ],
+    "precio": 9.8,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PV-TB-90",
+    "nombre": "Tubo de PVC de evacuación de Ø90 mm, barra de 3 m",
+    "familia": "Evacuación de PVC",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo pvc del 90",
+      "tubo de desagüe de 90",
+      "tub de pvc del 90",
+      "bajante de 90"
+    ],
+    "precio": 12.4,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PV-TB-110",
+    "nombre": "Tubo de PVC de evacuación de Ø110 mm, barra de 3 m",
+    "familia": "Evacuación de PVC",
+    "unidad": "barra",
+    "otrosNombres": [
+      "tubo pvc del 110",
+      "tubo de desagüe de 110",
+      "tub de pvc del 110",
+      "bajante de 110"
+    ],
+    "precio": 15.9,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "PV-C87-32",
+    "nombre": "Codo 87° de PVC de evacuación de Ø32 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo pvc del 32",
+      "colze de pvc del 32"
+    ],
+    "precio": 0.55,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-C87-40",
+    "nombre": "Codo 87° de PVC de evacuación de Ø40 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo pvc del 40",
+      "colze de pvc del 40"
+    ],
+    "precio": 0.65,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-C87-50",
+    "nombre": "Codo 87° de PVC de evacuación de Ø50 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo pvc del 50",
+      "colze de pvc del 50"
+    ],
+    "precio": 0.85,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-C87-110",
+    "nombre": "Codo 87° de PVC de evacuación de Ø110 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo pvc del 110",
+      "colze de pvc del 110"
+    ],
+    "precio": 2.9,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-C45-40",
+    "nombre": "Codo 45° de PVC de evacuación de Ø40 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo 45 pvc del 40",
+      "colze de 45 de pvc 40"
+    ],
+    "precio": 0.6,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-C45-50",
+    "nombre": "Codo 45° de PVC de evacuación de Ø50 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo 45 pvc del 50",
+      "colze de 45 de pvc 50"
+    ],
+    "precio": 0.8,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-C45-110",
+    "nombre": "Codo 45° de PVC de evacuación de Ø110 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo 45 pvc del 110",
+      "colze de 45 de pvc 110"
+    ],
+    "precio": 2.7,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-TE-40",
+    "nombre": "Te 87° de PVC de evacuación de Ø40 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te pvc del 40",
+      "injerto pvc 40",
+      "te de pvc 40"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "PV-TE-50",
+    "nombre": "Te 87° de PVC de evacuación de Ø50 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te pvc del 50",
+      "injerto pvc 50",
+      "te de pvc 50"
+    ],
+    "precio": 1.25,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "PV-TE-110",
+    "nombre": "Te 87° de PVC de evacuación de Ø110 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te pvc del 110",
+      "injerto pvc 110",
+      "te de pvc 110"
+    ],
+    "precio": 4.6,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "PV-MG-40",
+    "nombre": "Manguito de PVC de evacuación de Ø40 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito pvc del 40",
+      "maniguet de pvc del 40"
+    ],
+    "precio": 0.5,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-MG-50",
+    "nombre": "Manguito de PVC de evacuación de Ø50 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito pvc del 50",
+      "maniguet de pvc del 50"
+    ],
+    "precio": 0.7,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-MG-110",
+    "nombre": "Manguito de PVC de evacuación de Ø110 mm",
+    "familia": "Evacuación de PVC",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito pvc del 110",
+      "maniguet de pvc del 110"
+    ],
+    "precio": 2.2,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "PV-CL-250",
+    "nombre": "Adhesivo para PVC, bote de 250 ml",
+    "familia": "Evacuación de PVC",
+    "unidad": "bote",
+    "otrosNombres": [
+      "cola pvc 250",
+      "pegamento pvc",
+      "cola de pvc pequeña",
+      "cola per pvc"
+    ],
+    "precio": 6.9,
+    "cantidadHabitualMax": 24
+  },
+  {
+    "referencia": "PV-CL-500",
+    "nombre": "Adhesivo para PVC, bote de 500 ml",
+    "familia": "Evacuación de PVC",
+    "unidad": "bote",
+    "otrosNombres": [
+      "cola pvc 500",
+      "pegamento pvc grande",
+      "cola de pvc grande"
+    ],
+    "precio": 11.8,
+    "cantidadHabitualMax": 24
+  },
+  {
+    "referencia": "PV-LM-1000",
+    "nombre": "Limpiador para PVC, bote de 1 l",
+    "familia": "Evacuación de PVC",
+    "unidad": "bote",
+    "otrosNombres": [
+      "limpiador pvc",
+      "netejador de pvc"
+    ],
+    "precio": 8.5,
+    "cantidadHabitualMax": 12
+  },
+  {
+    "referencia": "LT-CHH-12",
+    "nombre": "Codo de latón rosca hembra-hembra de 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo laton hh 1/2",
+      "codo hembra hembra 1/2",
+      "colze de llautó femella 1/2"
+    ],
+    "precio": 1.65,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-CHH-34",
+    "nombre": "Codo de latón rosca hembra-hembra de 3/4\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo laton hh 3/4",
+      "codo hembra hembra 3/4",
+      "colze de llautó femella 3/4"
+    ],
+    "precio": 2.6,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-CHH-1",
+    "nombre": "Codo de latón rosca hembra-hembra de 1\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo laton hh 1",
+      "codo hembra hembra 1",
+      "colze de llautó femella 1"
+    ],
+    "precio": 4.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-CMH-12",
+    "nombre": "Codo de latón rosca macho-hembra de 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo laton mh 1/2",
+      "codo macho hembra 1/2",
+      "colze de llautó mascle femella 1/2"
+    ],
+    "precio": 1.75,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-CMH-34",
+    "nombre": "Codo de latón rosca macho-hembra de 3/4\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo laton mh 3/4",
+      "codo macho hembra 3/4",
+      "colze de llautó mascle femella 3/4"
+    ],
+    "precio": 2.75,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-CMH-1",
+    "nombre": "Codo de latón rosca macho-hembra de 1\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "codo laton mh 1",
+      "codo macho hembra 1",
+      "colze de llautó mascle femella 1"
+    ],
+    "precio": 4.5,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-TEH-12",
+    "nombre": "Te de latón rosca hembra de 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te laton 1/2",
+      "te de laton hembra 1/2",
+      "te de llautó 1/2"
+    ],
+    "precio": 2.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-TEH-34",
+    "nombre": "Te de latón rosca hembra de 3/4\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te laton 3/4",
+      "te de laton hembra 3/4",
+      "te de llautó 3/4"
+    ],
+    "precio": 3.4,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-TEH-1",
+    "nombre": "Te de latón rosca hembra de 1\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "te laton 1",
+      "te de laton hembra 1",
+      "te de llautó 1"
+    ],
+    "precio": 5.6,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-MHH-12",
+    "nombre": "Manguito de latón rosca hembra-hembra de 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito laton 1/2",
+      "manguito hembra hembra 1/2",
+      "maniguet de llautó 1/2"
+    ],
+    "precio": 1.1,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-MHH-34",
+    "nombre": "Manguito de latón rosca hembra-hembra de 3/4\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito laton 3/4",
+      "manguito hembra hembra 3/4",
+      "maniguet de llautó 3/4"
+    ],
+    "precio": 1.6,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-MHH-1",
+    "nombre": "Manguito de latón rosca hembra-hembra de 1\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manguito laton 1",
+      "manguito hembra hembra 1",
+      "maniguet de llautó 1"
+    ],
+    "precio": 2.7,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-MAD-12",
+    "nombre": "Machón doble de latón de 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "machon 1/2",
+      "machon doble 1/2",
+      "niple 1/2",
+      "doble mascle 1/2"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-MAD-34",
+    "nombre": "Machón doble de latón de 3/4\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "machon 3/4",
+      "machon doble 3/4",
+      "niple 3/4",
+      "doble mascle 3/4"
+    ],
+    "precio": 1.4,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-MAD-1",
+    "nombre": "Machón doble de latón de 1\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "machon 1",
+      "machon doble 1",
+      "niple 1",
+      "doble mascle 1"
+    ],
+    "precio": 2.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-E3P-12",
+    "nombre": "Enlace de 3 piezas de latón hembra-hembra de 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "enlace 3 piezas 1/2",
+      "racor 3 piezas 1/2",
+      "enllaç de 3 peces 1/2"
+    ],
+    "precio": 3.8,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-E3P-34",
+    "nombre": "Enlace de 3 piezas de latón hembra-hembra de 3/4\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "enlace 3 piezas 3/4",
+      "racor 3 piezas 3/4",
+      "enllaç de 3 peces 3/4"
+    ],
+    "precio": 5.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-E3P-1",
+    "nombre": "Enlace de 3 piezas de latón hembra-hembra de 1\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "enlace 3 piezas 1",
+      "racor 3 piezas 1",
+      "enllaç de 3 peces 1"
+    ],
+    "precio": 7.9,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-TPM-12",
+    "nombre": "Tapón macho de latón de 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon macho laton 1/2",
+      "tap mascle 1/2"
+    ],
+    "precio": 0.7,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-TPM-34",
+    "nombre": "Tapón macho de latón de 3/4\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon macho laton 3/4",
+      "tap mascle 3/4"
+    ],
+    "precio": 1.05,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-TPM-1",
+    "nombre": "Tapón macho de latón de 1\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon macho laton 1",
+      "tap mascle 1"
+    ],
+    "precio": 1.7,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-TPH-12",
+    "nombre": "Tapón hembra de latón de 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon hembra laton 1/2",
+      "tap femella 1/2"
+    ],
+    "precio": 0.8,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-TPH-34",
+    "nombre": "Tapón hembra de latón de 3/4\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon hembra laton 3/4",
+      "tap femella 3/4"
+    ],
+    "precio": 1.15,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-TPH-1",
+    "nombre": "Tapón hembra de latón de 1\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon hembra laton 1",
+      "tap femella 1"
+    ],
+    "precio": 1.9,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-RMH-3412",
+    "nombre": "Reducción de latón macho 3/4\" a hembra 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion laton 3/4 1/2",
+      "reducción macho hembra 3/4 a 1/2",
+      "reducció de llautó 3/4 1/2"
+    ],
+    "precio": 1.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-RMH-134",
+    "nombre": "Reducción de latón macho 1\" a hembra 3/4\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion laton 1 3/4",
+      "reducción macho hembra 1 a 3/4",
+      "reducció de llautó 1 3/4"
+    ],
+    "precio": 1.9,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LT-RMH-112",
+    "nombre": "Reducción de latón macho 1\" a hembra 1/2\"",
+    "familia": "Accesorios de latón",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion laton 1 1/2",
+      "reducción macho hembra 1 a 1/2",
+      "reducció de llautó 1 1/2"
+    ],
+    "precio": 2.1,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "LL-ESF-12",
+    "nombre": "Llave de paso de esfera de 1/2\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de paso 1/2",
+      "llave de esfera 1/2",
+      "llave de bola 1/2",
+      "clau de pas de 1/2",
+      "aixeta de pas de 1/2",
+      "llave paso esfera 1/2 rosca"
+    ],
+    "precio": 4.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-ESF-34",
+    "nombre": "Llave de paso de esfera de 3/4\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de paso 3/4",
+      "llave de esfera 3/4",
+      "llave de bola 3/4",
+      "clau de pas de 3/4",
+      "aixeta de pas de 3/4",
+      "llave paso esfera 3/4 rosca"
+    ],
+    "precio": 7.2,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-ESF-1",
+    "nombre": "Llave de paso de esfera de 1\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de paso 1",
+      "llave de esfera 1",
+      "llave de bola 1",
+      "clau de pas de 1",
+      "aixeta de pas de 1",
+      "llave paso esfera 1 rosca"
+    ],
+    "precio": 11.4,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-ESF-114",
+    "nombre": "Llave de paso de esfera de 1 1/4\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de paso 1 1/4",
+      "llave de esfera 1 1/4",
+      "llave de bola 1 1/4",
+      "clau de pas de 1 1/4",
+      "aixeta de pas de 1 1/4",
+      "llave paso esfera 1 1/4 rosca"
+    ],
+    "precio": 17.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "LL-ESS-15",
+    "nombre": "Llave de esfera para soldar cobre de Ø15 mm",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de paso para soldar 15",
+      "llave de esfera de cobre 15",
+      "clau de pas per soldar 15"
+    ],
+    "precio": 6.3,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-ESS-18",
+    "nombre": "Llave de esfera para soldar cobre de Ø18 mm",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de paso para soldar 18",
+      "llave de esfera de cobre 18",
+      "clau de pas per soldar 18"
+    ],
+    "precio": 7.5,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-ESS-22",
+    "nombre": "Llave de esfera para soldar cobre de Ø22 mm",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de paso para soldar 22",
+      "llave de esfera de cobre 22",
+      "clau de pas per soldar 22"
+    ],
+    "precio": 9.8,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-MAR-12",
+    "nombre": "Llave de corte con maneta de mariposa de 1/2\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave mariposa 1/2",
+      "llave de corte 1/2",
+      "clau de tall papallona 1/2"
+    ],
+    "precio": 4.6,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-MAR-34",
+    "nombre": "Llave de corte con maneta de mariposa de 3/4\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave mariposa 3/4",
+      "llave de corte 3/4",
+      "clau de tall papallona 3/4"
+    ],
+    "precio": 6.8,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-EMP-12",
+    "nombre": "Llave de paso de empotrar de 1/2\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de empotrar 1/2",
+      "llave empotrada 1/2",
+      "clau d'encastar 1/2"
+    ],
+    "precio": 9.6,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-EMP-34",
+    "nombre": "Llave de paso de empotrar de 3/4\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de empotrar 3/4",
+      "llave empotrada 3/4",
+      "clau d'encastar 3/4"
+    ],
+    "precio": 11.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "LL-ESC-1238",
+    "nombre": "Llave de escuadra de 1/2\" x 3/8\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de escuadra 1/2 x 3/8",
+      "llave escuadra lavabo",
+      "llave de escuadra para grifo",
+      "clau d'escaire 1/2 3/8"
+    ],
+    "precio": 3.4,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "LL-ESC-1212",
+    "nombre": "Llave de escuadra de 1/2\" x 1/2\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de escuadra 1/2 x 1/2",
+      "llave escuadra cisterna",
+      "clau d'escaire 1/2 1/2"
+    ],
+    "precio": 3.7,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "VL-RET-12",
+    "nombre": "Válvula de retención de 1/2\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "antirretorno 1/2",
+      "valvula antirretorno 1/2",
+      "vàlvula de retenció 1/2"
+    ],
+    "precio": 3.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "VL-RET-34",
+    "nombre": "Válvula de retención de 3/4\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "antirretorno 3/4",
+      "valvula antirretorno 3/4",
+      "vàlvula de retenció 3/4"
+    ],
+    "precio": 5.2,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "VL-RET-1",
+    "nombre": "Válvula de retención de 1\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "antirretorno 1",
+      "valvula antirretorno 1",
+      "vàlvula de retenció 1"
+    ],
+    "precio": 7.8,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "VL-SEG-3B",
+    "nombre": "Válvula de seguridad de 3 bar de 1/2\" para calefacción",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "valvula de seguridad 3 bar",
+      "valvula de seguretat 3 bar",
+      "seguridad caldera"
+    ],
+    "precio": 6.8,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "VL-SEG-6B",
+    "nombre": "Válvula de seguridad de 6 bar de 1/2\" para agua caliente",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "valvula de seguridad 6 bar",
+      "valvula de seguretat 6 bar"
+    ],
+    "precio": 6.8,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "VL-RPR-12",
+    "nombre": "Reductor de presión de 1/2\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reductor presion 1/2",
+      "reductor de pressió 1/2"
+    ],
+    "precio": 24.5,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "VL-RPR-34",
+    "nombre": "Reductor de presión de 3/4\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reductor presion 3/4",
+      "reductor de pressió 3/4"
+    ],
+    "precio": 28.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "VL-FY-12",
+    "nombre": "Filtro de agua en Y de 1/2\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "filtro en y 1/2",
+      "filtre en y 1/2",
+      "filtro de agua 1/2"
+    ],
+    "precio": 4.8,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "VL-FY-34",
+    "nombre": "Filtro de agua en Y de 3/4\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "filtro en y 3/4",
+      "filtre en y 3/4",
+      "filtro de agua 3/4"
+    ],
+    "precio": 6.4,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "VL-MEZ-34",
+    "nombre": "Válvula mezcladora termostática de 3/4\"",
+    "familia": "Llaves y válvulas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "mezcladora termostatica",
+      "valvula mescladora"
+    ],
+    "precio": 39,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "FL-12-20",
+    "nombre": "Latiguillo flexible de acero inoxidable de 1/2\" hembra-hembra de 20 cm",
+    "familia": "Latiguillos",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "latiguillo de 20 cm",
+      "latiguillo 1/2 20 cm",
+      "latiguillo flexible 20",
+      "flexible de 20 cm",
+      "latiguet de 20 cm"
+    ],
+    "precio": 2.9,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "FL-12-30",
+    "nombre": "Latiguillo flexible de acero inoxidable de 1/2\" hembra-hembra de 30 cm",
+    "familia": "Latiguillos",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "latiguillo de 30 cm",
+      "latiguillo 1/2 30 cm",
+      "latiguillo flexible 30",
+      "flexible de 30 cm",
+      "latiguet de 30 cm"
+    ],
+    "precio": 3.2,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "FL-12-40",
+    "nombre": "Latiguillo flexible de acero inoxidable de 1/2\" hembra-hembra de 40 cm",
+    "familia": "Latiguillos",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "latiguillo de 40 cm",
+      "latiguillo 1/2 40 cm",
+      "latiguillo flexible 40",
+      "flexible de 40 cm",
+      "latiguet de 40 cm"
+    ],
+    "precio": 3.6,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "FL-12-50",
+    "nombre": "Latiguillo flexible de acero inoxidable de 1/2\" hembra-hembra de 50 cm",
+    "familia": "Latiguillos",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "latiguillo de 50 cm",
+      "latiguillo 1/2 50 cm",
+      "latiguillo flexible 50",
+      "flexible de 50 cm",
+      "latiguet de 50 cm"
+    ],
+    "precio": 4.1,
+    "cantidadHabitualMax": 30
+  },
+  {
+    "referencia": "FL-34-30",
+    "nombre": "Latiguillo flexible de acero inoxidable de 3/4\" hembra-hembra de 30 cm",
+    "familia": "Latiguillos",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "latiguillo 3/4 30 cm",
+      "latiguillo calentador 30",
+      "latiguet de 3/4 30"
+    ],
+    "precio": 5.2,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "FL-34-50",
+    "nombre": "Latiguillo flexible de acero inoxidable de 3/4\" hembra-hembra de 50 cm",
+    "familia": "Latiguillos",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "latiguillo 3/4 50 cm",
+      "latiguillo calentador 50",
+      "latiguet de 3/4 50"
+    ],
+    "precio": 6.4,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "FL-GR-35",
+    "nombre": "Latiguillos para grifo M10 x 3/8\" de 35 cm (juego de 2)",
+    "familia": "Latiguillos",
+    "unidad": "juego",
+    "otrosNombres": [
+      "latiguillos grifo",
+      "latiguillos monomando",
+      "latiguillos m10",
+      "latiguets d'aixeta"
+    ],
+    "precio": 5.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "GR-JAR-12",
+    "nombre": "Grifo de jardín de 1/2\"",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "grifo jardin 1/2",
+      "aixeta de jardí 1/2",
+      "grifo de riego 1/2",
+      "grifo exterior 1/2"
+    ],
+    "precio": 5.4,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-JAR-34",
+    "nombre": "Grifo de jardín de 3/4\"",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "grifo jardin 3/4",
+      "aixeta de jardí 3/4",
+      "grifo de riego 3/4",
+      "grifo exterior 3/4"
+    ],
+    "precio": 6.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-LAV-12",
+    "nombre": "Grifo de lavadora de 1/2\"",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "grifo lavadora",
+      "aixeta de rentadora",
+      "toma de lavadora"
+    ],
+    "precio": 4.2,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-MLV",
+    "nombre": "Grifo monomando de lavabo",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "monomando lavabo",
+      "aixeta de lavabo",
+      "grifo lavabo"
+    ],
+    "precio": 39,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-MFR",
+    "nombre": "Grifo monomando de fregadero de caño alto",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "monomando fregadero",
+      "grifo cocina",
+      "aixeta de cuina",
+      "grifo fregadera"
+    ],
+    "precio": 54,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-MDU",
+    "nombre": "Grifo monomando de ducha",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "monomando ducha",
+      "grifo ducha",
+      "aixeta de dutxa"
+    ],
+    "precio": 46,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-MBD",
+    "nombre": "Grifo monomando de baño y ducha",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "monomando bañera",
+      "grifo bañera",
+      "aixeta de banyera"
+    ],
+    "precio": 59,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-MBI",
+    "nombre": "Grifo monomando de bidé",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "monomando bide",
+      "grifo bide",
+      "aixeta de bidet"
+    ],
+    "precio": 42,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-TEM",
+    "nombre": "Grifo temporizado de lavabo",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "grifo temporizado",
+      "grifo de pulsador",
+      "aixeta temporitzada"
+    ],
+    "precio": 48,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-TEL-1",
+    "nombre": "Teléfono de ducha de 1 función",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "telefono ducha",
+      "mango de ducha",
+      "telèfon de dutxa",
+      "alcachofa de mano"
+    ],
+    "precio": 6.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "GR-TEL-3",
+    "nombre": "Teléfono de ducha de 3 funciones",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "telefono ducha 3 funciones",
+      "telèfon de dutxa 3 funcions"
+    ],
+    "precio": 11.5,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "GR-FLX-150",
+    "nombre": "Flexo de ducha de 1,50 m",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "flexo ducha 150",
+      "manguera de ducha 1,5",
+      "flexo de dutxa 150"
+    ],
+    "precio": 5.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "GR-FLX-175",
+    "nombre": "Flexo de ducha de 1,75 m",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "flexo ducha 175",
+      "manguera de ducha 1,75",
+      "flexo de dutxa 175"
+    ],
+    "precio": 6.6,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "GR-ROC-20",
+    "nombre": "Rociador de ducha redondo de 20 cm",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "rociador ducha",
+      "alcachofa de techo",
+      "ruixador de dutxa"
+    ],
+    "precio": 19.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-BAR",
+    "nombre": "Barra de ducha con soporte deslizante",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "barra ducha",
+      "barra de dutxa"
+    ],
+    "precio": 24.5,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "GR-COL",
+    "nombre": "Columna de ducha termostática",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "columna ducha",
+      "columna de dutxa"
+    ],
+    "precio": 189,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "GR-AIR-24",
+    "nombre": "Aireador de grifo M24",
+    "familia": "Grifería",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "aireador",
+      "perlizador",
+      "airejador"
+    ],
+    "precio": 1.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "DS-SIF-LVE",
+    "nombre": "Sifón de lavabo extensible",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "sifon lavabo",
+      "sifon extensible",
+      "sifó de lavabo",
+      "sifon tubular"
+    ],
+    "precio": 4.2,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "DS-SIF-LVB",
+    "nombre": "Sifón de botella para lavabo de 1 1/4\"",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "sifon botella",
+      "sifó d'ampolla"
+    ],
+    "precio": 7.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "DS-SIF-FR1",
+    "nombre": "Sifón de fregadero de 1 seno",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "sifon fregadero",
+      "sifon cocina",
+      "sifó de pica"
+    ],
+    "precio": 6.8,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "DS-SIF-FR2",
+    "nombre": "Sifón de fregadero de 2 senos",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "sifon fregadero doble",
+      "sifó de pica doble"
+    ],
+    "precio": 12.5,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "DS-SIF-BAN",
+    "nombre": "Sifón de bañera",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "sifon bañera",
+      "sifó de banyera"
+    ],
+    "precio": 8.4,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "DS-SIF-LAV",
+    "nombre": "Sifón para desagüe de lavadora",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "sifon lavadora",
+      "sifó de rentadora"
+    ],
+    "precio": 6.2,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "DS-BOT-5",
+    "nombre": "Bote sifónico de 5 entradas",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "bote sifonico",
+      "pot sifònic"
+    ],
+    "precio": 9.6,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "DS-VAL-LAV",
+    "nombre": "Válvula de desagüe de lavabo (clic-clac)",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "valvula lavabo",
+      "valvula clic clac",
+      "desague lavabo",
+      "vàlvula de desguàs de lavabo",
+      "tapón clic clac"
+    ],
+    "precio": 9.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "DS-VAL-FR",
+    "nombre": "Válvula de desagüe de fregadero de 70 mm",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "valvula fregadero",
+      "desague fregadero",
+      "vàlvula de pica"
+    ],
+    "precio": 6.4,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "DS-VAL-BAN",
+    "nombre": "Válvula de desagüe de bañera con rebosadero",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "valvula bañera",
+      "desague bañera",
+      "vàlvula de banyera"
+    ],
+    "precio": 14.8,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "DS-VAL-DU",
+    "nombre": "Válvula de desagüe de plato de ducha de 90 mm",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "valvula ducha",
+      "desague ducha",
+      "vàlvula de dutxa"
+    ],
+    "precio": 7.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "DS-VAL-BI",
+    "nombre": "Válvula de desagüe de bidé",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "valvula bide",
+      "desague bide"
+    ],
+    "precio": 9.2,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "DS-MGT-110",
+    "nombre": "Manguetón de inodoro de 110 mm",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "mangueton",
+      "manguito wc",
+      "maniguetó de vàter"
+    ],
+    "precio": 6.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "DS-JMG-110",
+    "nombre": "Junta para manguetón de inodoro de 110 mm",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "junta mangueton",
+      "junta wc",
+      "junta de vàter"
+    ],
+    "precio": 2.4,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "DS-SUM-15",
+    "nombre": "Sumidero sifónico de 15 x 15 cm",
+    "familia": "Sifones y desagües",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "sumidero",
+      "rejilla desague",
+      "embornal"
+    ],
+    "precio": 8.7,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CS-DES-DP",
+    "nombre": "Mecanismo de descarga de cisterna de doble pulsador",
+    "familia": "Cisternas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "mecanismo descarga",
+      "pulsador cisterna",
+      "mecanisme de descàrrega"
+    ],
+    "precio": 19.5,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CS-LLE-LAT",
+    "nombre": "Mecanismo de llenado de cisterna con entrada lateral",
+    "familia": "Cisternas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "grifo flotador lateral",
+      "boya cisterna",
+      "mecanisme d'omplir lateral"
+    ],
+    "precio": 8.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CS-LLE-INF",
+    "nombre": "Mecanismo de llenado de cisterna con entrada inferior",
+    "familia": "Cisternas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "grifo flotador inferior",
+      "boya cisterna inferior",
+      "mecanisme d'omplir inferior"
+    ],
+    "precio": 9.8,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CS-KIT-REP",
+    "nombre": "Kit de reparación de cisterna (descarga y llenado)",
+    "familia": "Cisternas",
+    "unidad": "kit",
+    "otrosNombres": [
+      "kit cisterna",
+      "mecanismo completo cisterna"
+    ],
+    "precio": 24.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CS-FIJ-WC",
+    "nombre": "Kit de fijación de inodoro al suelo",
+    "familia": "Cisternas",
+    "unidad": "kit",
+    "otrosNombres": [
+      "tornillos inodoro",
+      "fijacion wc",
+      "cargols de vàter"
+    ],
+    "precio": 3.2,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-AL-4",
+    "nombre": "Radiador de aluminio de 4 elementos (altura 600 mm)",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "radiador aluminio 4 elementos",
+      "radiador de 4 elementos",
+      "radiador d'alumini de 4 elements",
+      "radiador 4 elementos 600"
+    ],
+    "precio": 38,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "RD-AL-6",
+    "nombre": "Radiador de aluminio de 6 elementos (altura 600 mm)",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "radiador aluminio 6 elementos",
+      "radiador de 6 elementos",
+      "radiador d'alumini de 6 elements",
+      "radiador 6 elementos 600"
+    ],
+    "precio": 57,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "RD-AL-8",
+    "nombre": "Radiador de aluminio de 8 elementos (altura 600 mm)",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "radiador aluminio 8 elementos",
+      "radiador de 8 elementos",
+      "radiador d'alumini de 8 elements",
+      "radiador 8 elementos 600"
+    ],
+    "precio": 76,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "RD-AL-10",
+    "nombre": "Radiador de aluminio de 10 elementos (altura 600 mm)",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "radiador aluminio 10 elementos",
+      "radiador de 10 elementos",
+      "radiador d'alumini de 10 elements",
+      "radiador 10 elementos 600"
+    ],
+    "precio": 95,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "RD-AL-12",
+    "nombre": "Radiador de aluminio de 12 elementos (altura 600 mm)",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "radiador aluminio 12 elementos",
+      "radiador de 12 elementos",
+      "radiador d'alumini de 12 elements",
+      "radiador 12 elementos 600"
+    ],
+    "precio": 114,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "RD-AL-EL",
+    "nombre": "Elemento suelto de radiador de aluminio (altura 600 mm)",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "elemento radiador",
+      "elemento suelto",
+      "element de radiador"
+    ],
+    "precio": 9.5,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "RD-PA-66",
+    "nombre": "Radiador de panel de acero de 600 x 600 mm",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "radiador de panel 600",
+      "radiador acero 600 x 600",
+      "radiador de planxa 600"
+    ],
+    "precio": 79,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "RD-PA-68",
+    "nombre": "Radiador de panel de acero de 600 x 800 mm",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "radiador de panel 800",
+      "radiador acero 600 x 800",
+      "radiador de planxa 800"
+    ],
+    "precio": 96,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "RD-PA-610",
+    "nombre": "Radiador de panel de acero de 600 x 1000 mm",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "radiador de panel 1000",
+      "radiador acero 600 x 1000",
+      "radiador de planxa 1000"
+    ],
+    "precio": 118,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "RD-PA-612",
+    "nombre": "Radiador de panel de acero de 600 x 1200 mm",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "radiador de panel 1200",
+      "radiador acero 600 x 1200",
+      "radiador de planxa 1200"
+    ],
+    "precio": 139,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "RD-TOA-125",
+    "nombre": "Radiador toallero de 1200 x 500 mm",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "toallero",
+      "radiador toallero",
+      "tovalloler"
+    ],
+    "precio": 89,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "RD-TAP-1",
+    "nombre": "Tapón ciego de radiador de 1\"",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tapon de radiador de 1",
+      "tapon radiador 1 pulgada",
+      "tapon ciego radiador",
+      "tap de radiador d'1"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-RED-112D",
+    "nombre": "Reducción de radiador de 1\" a 1/2\", rosca derecha",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion radiador derecha",
+      "reducció de radiador dreta"
+    ],
+    "precio": 1.3,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-RED-112I",
+    "nombre": "Reducción de radiador de 1\" a 1/2\", rosca izquierda",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "reduccion radiador izquierda",
+      "reducció de radiador esquerra"
+    ],
+    "precio": 1.3,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-PUR-MAN",
+    "nombre": "Purgador manual de radiador",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "purgador manual",
+      "purgador radiador",
+      "purgador de radiador manual"
+    ],
+    "precio": 1.1,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-PUR-AUT",
+    "nombre": "Purgador automático de radiador",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "purgador automatico",
+      "purgador automàtic",
+      "purgador auto"
+    ],
+    "precio": 3.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-SOP-PAR",
+    "nombre": "Soportes para radiador (par)",
+    "familia": "Radiadores",
+    "unidad": "par",
+    "otrosNombres": [
+      "soportes radiador",
+      "ganchos radiador",
+      "suports de radiador"
+    ],
+    "precio": 4.6,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-KIT-MON",
+    "nombre": "Kit de montaje de radiador (tapones, reducciones y purgador)",
+    "familia": "Radiadores",
+    "unidad": "kit",
+    "otrosNombres": [
+      "kit radiador",
+      "kit montaje",
+      "kit de muntatge de radiador"
+    ],
+    "precio": 7.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-JUN-1",
+    "nombre": "Juntas de radiador de 1\" (bolsa de 10)",
+    "familia": "Radiadores",
+    "unidad": "bolsa",
+    "otrosNombres": [
+      "juntas radiador",
+      "juntes de radiador"
+    ],
+    "precio": 2.1,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-VLL-12",
+    "nombre": "Llave de radiador de escuadra de 1/2\"",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave radiador",
+      "valvula radiador",
+      "clau de radiador"
+    ],
+    "precio": 6.2,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-DET-12",
+    "nombre": "Detentor de escuadra de 1/2\"",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "detentor",
+      "detentor radiador"
+    ],
+    "precio": 4.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-VTZ-12",
+    "nombre": "Válvula termostatizable de escuadra de 1/2\"",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "valvula termostatizable",
+      "vàlvula termostatitzable"
+    ],
+    "precio": 9.8,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-CAB-M30",
+    "nombre": "Cabezal termostático para radiador (rosca M30)",
+    "familia": "Radiadores",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "cabezal termostatico",
+      "capçal termostàtic",
+      "termostato de radiador"
+    ],
+    "precio": 14.5,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "RD-KIT-TER",
+    "nombre": "Kit de válvula termostática para radiador de 1/2\" con cabezal y detentor",
+    "familia": "Radiadores",
+    "unidad": "kit",
+    "otrosNombres": [
+      "valvula termostatica radiador",
+      "kit termostatico",
+      "vàlvula termostàtica de radiador"
+    ],
+    "precio": 26.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "CA-VE-8",
+    "nombre": "Vaso de expansión para calefacción de 8 l",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "vaso de expansion de 8 litros",
+      "vaso expansion 8 l",
+      "vas d'expansió de 8 l",
+      "vaso de expansion calefaccion 8"
+    ],
+    "precio": 21.5,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-VE-12",
+    "nombre": "Vaso de expansión para calefacción de 12 l",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "vaso de expansion de 12 litros",
+      "vaso expansion 12 l",
+      "vas d'expansió de 12 l",
+      "vaso de expansion calefaccion 12"
+    ],
+    "precio": 25.9,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-VE-18",
+    "nombre": "Vaso de expansión para calefacción de 18 l",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "vaso de expansion de 18 litros",
+      "vaso expansion 18 l",
+      "vas d'expansió de 18 l",
+      "vaso de expansion calefaccion 18"
+    ],
+    "precio": 31.5,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-VE-24",
+    "nombre": "Vaso de expansión para calefacción de 24 l",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "vaso de expansion de 24 litros",
+      "vaso expansion 24 l",
+      "vas d'expansió de 24 l",
+      "vaso de expansion calefaccion 24"
+    ],
+    "precio": 38.9,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-VE-35",
+    "nombre": "Vaso de expansión para calefacción de 35 l",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "vaso de expansion de 35 litros",
+      "vaso expansion 35 l",
+      "vas d'expansió de 35 l",
+      "vaso de expansion calefaccion 35"
+    ],
+    "precio": 56,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-VE-50",
+    "nombre": "Vaso de expansión para calefacción de 50 l",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "vaso de expansion de 50 litros",
+      "vaso expansion 50 l",
+      "vas d'expansió de 50 l",
+      "vaso de expansion calefaccion 50"
+    ],
+    "precio": 74,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-VS-5",
+    "nombre": "Vaso de expansión para agua sanitaria de 5 l",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "vaso expansion acs 5",
+      "vaso de expansion sanitario 5",
+      "vas d'expansió sanitari 5"
+    ],
+    "precio": 24.5,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-VS-12",
+    "nombre": "Vaso de expansión para agua sanitaria de 12 l",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "vaso expansion acs 12",
+      "vaso de expansion sanitario 12",
+      "vas d'expansió sanitari 12"
+    ],
+    "precio": 34.9,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-VS-24",
+    "nombre": "Vaso de expansión para agua sanitaria de 24 l",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "vaso expansion acs 24",
+      "vaso de expansion sanitario 24",
+      "vas d'expansió sanitari 24"
+    ],
+    "precio": 49.9,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-BOM-2540",
+    "nombre": "Bomba circuladora de calefacción 25-40",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "bomba circuladora",
+      "circulador",
+      "bomba de calefaccio"
+    ],
+    "precio": 112,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-BOM-2560",
+    "nombre": "Bomba circuladora de calefacción 25-60",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "bomba circuladora 25 60",
+      "circulador 25 60"
+    ],
+    "precio": 129,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-TER-DIG",
+    "nombre": "Termostato de ambiente digital",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "termostato ambiente",
+      "termòstat",
+      "termostato digital"
+    ],
+    "precio": 24.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CA-TER-CRO",
+    "nombre": "Cronotermostato de ambiente programable",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "cronotermostato",
+      "termostato programable",
+      "cronotermòstat"
+    ],
+    "precio": 49.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CA-MAN-4",
+    "nombre": "Manómetro de 0 a 4 bar con rosca posterior de 1/4\"",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "manometro",
+      "manòmetre",
+      "reloj de presion"
+    ],
+    "precio": 5.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "CA-TMN",
+    "nombre": "Termomanómetro de 0 a 120 °C y 0 a 4 bar",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "termomanometro",
+      "termomanòmetre"
+    ],
+    "precio": 12.8,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "CA-LLE-12",
+    "nombre": "Llave de llenado de caldera de 1/2\"",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave llenado",
+      "llave de carga caldera",
+      "clau d'omplir"
+    ],
+    "precio": 7.4,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "CA-FMG-34",
+    "nombre": "Filtro magnético para calefacción de 3/4\"",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "filtro magnetico",
+      "filtre magnètic"
+    ],
+    "precio": 49,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-INH-1",
+    "nombre": "Inhibidor para circuito de calefacción, bote de 1 l",
+    "familia": "Calefacción",
+    "unidad": "bote",
+    "otrosNombres": [
+      "inhibidor",
+      "inhibidor calefaccion"
+    ],
+    "precio": 16.9,
+    "cantidadHabitualMax": 12
+  },
+  {
+    "referencia": "CA-LIM-1",
+    "nombre": "Limpiador de circuitos de calefacción, bote de 1 l",
+    "familia": "Calefacción",
+    "unidad": "bote",
+    "otrosNombres": [
+      "limpiador circuito",
+      "netejador de circuits"
+    ],
+    "precio": 15.9,
+    "cantidadHabitualMax": 12
+  },
+  {
+    "referencia": "CA-COL-2",
+    "nombre": "Colector de calefacción de 2 salidas",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "colector 2 salidas",
+      "col·lector de 2 sortides"
+    ],
+    "precio": 39,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-COL-3",
+    "nombre": "Colector de calefacción de 3 salidas",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "colector 3 salidas",
+      "col·lector de 3 sortides"
+    ],
+    "precio": 52,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-COL-4",
+    "nombre": "Colector de calefacción de 4 salidas",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "colector 4 salidas",
+      "col·lector de 4 sortides"
+    ],
+    "precio": 64,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "CA-V3V-34",
+    "nombre": "Válvula de 3 vías de 3/4\" con motor",
+    "familia": "Calefacción",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "valvula 3 vias",
+      "vàlvula de 3 vies"
+    ],
+    "precio": 58,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "AC-TER-50",
+    "nombre": "Termo eléctrico de 50 l",
+    "familia": "Agua caliente",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "termo 50 litros",
+      "termo electrico 50",
+      "termo elèctric de 50"
+    ],
+    "precio": 159,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "AC-TER-80",
+    "nombre": "Termo eléctrico de 80 l",
+    "familia": "Agua caliente",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "termo 80 litros",
+      "termo electrico 80",
+      "termo elèctric de 80"
+    ],
+    "precio": 189,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "AC-TER-100",
+    "nombre": "Termo eléctrico de 100 l",
+    "familia": "Agua caliente",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "termo 100 litros",
+      "termo electrico 100",
+      "termo elèctric de 100"
+    ],
+    "precio": 219,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "AC-CAL-11",
+    "nombre": "Calentador de gas butano de 11 l",
+    "familia": "Agua caliente",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "calentador butano",
+      "calentador de gas",
+      "escalfador de gas"
+    ],
+    "precio": 199,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "AC-GSE-34",
+    "nombre": "Grupo de seguridad para termo de 3/4\"",
+    "familia": "Agua caliente",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "grupo de seguridad",
+      "grup de seguretat",
+      "valvula termo"
+    ],
+    "precio": 9.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "AC-ANO-MG",
+    "nombre": "Ánodo de magnesio para termo",
+    "familia": "Agua caliente",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "anodo",
+      "ànode de magnesi",
+      "anodo termo"
+    ],
+    "precio": 6.5,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "SE-TEF-12",
+    "nombre": "Cinta de teflón de 12 m",
+    "familia": "Sellado y soldadura",
+    "unidad": "rollo",
+    "otrosNombres": [
+      "teflon",
+      "rollo de teflon",
+      "cinta teflon",
+      "rotllo de tefló",
+      "tefló",
+      "cinta de tefló"
+    ],
+    "precio": 0.65,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "SE-HIL-50",
+    "nombre": "Hilo sellador de roscas de 50 m",
+    "familia": "Sellado y soldadura",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "hilo sellador",
+      "hilo de sellar",
+      "fil segellador"
+    ],
+    "precio": 6.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-ANA-50",
+    "nombre": "Sellador anaeróbico de roscas, bote de 50 ml",
+    "familia": "Sellado y soldadura",
+    "unidad": "bote",
+    "otrosNombres": [
+      "sellador anaerobico",
+      "sellador de roscas",
+      "segellador de rosques"
+    ],
+    "precio": 8.4,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-PSE-150",
+    "nombre": "Pasta selladora para roscas, bote de 150 g",
+    "familia": "Sellado y soldadura",
+    "unidad": "bote",
+    "otrosNombres": [
+      "pasta selladora",
+      "pasta de sellar",
+      "pasta segelladora"
+    ],
+    "precio": 6.2,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-PSO-100",
+    "nombre": "Pasta de soldar para cobre, bote de 100 g",
+    "familia": "Sellado y soldadura",
+    "unidad": "bote",
+    "otrosNombres": [
+      "pasta de soldar 100",
+      "decapante 100",
+      "pasta de soldar petita"
+    ],
+    "precio": 2.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-PSO-250",
+    "nombre": "Pasta de soldar para cobre, bote de 250 g",
+    "familia": "Sellado y soldadura",
+    "unidad": "bote",
+    "otrosNombres": [
+      "pasta de soldar 250",
+      "decapante 250",
+      "pot de pasta de soldar 250"
+    ],
+    "precio": 5.2,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-EST-250",
+    "nombre": "Estaño en hilo de 3 mm, carrete de 250 g",
+    "familia": "Sellado y soldadura",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "estaño",
+      "estany",
+      "hilo de estaño"
+    ],
+    "precio": 18.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "SE-GAS-400",
+    "nombre": "Cartucho de gas para soplete de 400 g",
+    "familia": "Sellado y soldadura",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "cartucho gas",
+      "bombona soplete",
+      "cartutx de gas"
+    ],
+    "precio": 4.2,
+    "cantidadHabitualMax": 24
+  },
+  {
+    "referencia": "SE-SOP",
+    "nombre": "Soplete para cartucho de gas",
+    "familia": "Sellado y soldadura",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "soplete",
+      "bufador"
+    ],
+    "precio": 24.9,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "SE-SIL-BL",
+    "nombre": "Silicona sanitaria blanca de 280 ml",
+    "familia": "Sellado y soldadura",
+    "unidad": "tubo",
+    "otrosNombres": [
+      "silicona",
+      "tubo de silicona",
+      "silicona sanitaria",
+      "cartucho de silicona",
+      "tub de silicona",
+      "silicona blanca"
+    ],
+    "precio": 4.6,
+    "cantidadHabitualMax": 24
+  },
+  {
+    "referencia": "SE-JFI-12",
+    "nombre": "Junta de fibra de 1/2\" (bolsa de 10)",
+    "familia": "Sellado y soldadura",
+    "unidad": "bolsa",
+    "otrosNombres": [
+      "junta de fibra 1/2",
+      "juntas fibra 1/2",
+      "junta de fibra de 1/2"
+    ],
+    "precio": 0.9,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-JFI-34",
+    "nombre": "Junta de fibra de 3/4\" (bolsa de 10)",
+    "familia": "Sellado y soldadura",
+    "unidad": "bolsa",
+    "otrosNombres": [
+      "junta de fibra 3/4",
+      "juntas fibra 3/4",
+      "junta de fibra de 3/4"
+    ],
+    "precio": 1.1,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-JFI-1",
+    "nombre": "Junta de fibra de 1\" (bolsa de 10)",
+    "familia": "Sellado y soldadura",
+    "unidad": "bolsa",
+    "otrosNombres": [
+      "junta de fibra 1",
+      "juntas fibra 1",
+      "junta de fibra de 1"
+    ],
+    "precio": 1.4,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-JGO-12",
+    "nombre": "Junta de goma de 1/2\" (bolsa de 10)",
+    "familia": "Sellado y soldadura",
+    "unidad": "bolsa",
+    "otrosNombres": [
+      "junta de goma 1/2",
+      "juntas goma 1/2",
+      "junta de goma de 1/2"
+    ],
+    "precio": 0.8,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-JGO-34",
+    "nombre": "Junta de goma de 3/4\" (bolsa de 10)",
+    "familia": "Sellado y soldadura",
+    "unidad": "bolsa",
+    "otrosNombres": [
+      "junta de goma 3/4",
+      "juntas goma 3/4",
+      "junta de goma de 3/4"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "SE-JTO-SUR",
+    "nombre": "Surtido de juntas tóricas (caja)",
+    "familia": "Sellado y soldadura",
+    "unidad": "caja",
+    "otrosNombres": [
+      "juntas toricas",
+      "surtido juntas",
+      "joc de juntes tòriques"
+    ],
+    "precio": 6.9,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "SE-LIJ",
+    "nombre": "Lija de fontanero (rollo de 5 m)",
+    "familia": "Sellado y soldadura",
+    "unidad": "rollo",
+    "otrosNombres": [
+      "lija",
+      "lija fontanero",
+      "paper de vidre"
+    ],
+    "precio": 4.5,
+    "cantidadHabitualMax": 10
+  },
+  {
+    "referencia": "FI-ISO-15",
+    "nombre": "Abrazadera isofónica con taco para tubo de Ø15 mm",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "abrazadera 15",
+      "abrazadera isofonica 15",
+      "brida de 15",
+      "abraçadora de 15"
+    ],
+    "precio": 0.55,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "FI-ISO-18",
+    "nombre": "Abrazadera isofónica con taco para tubo de Ø18 mm",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "abrazadera 18",
+      "abrazadera isofonica 18",
+      "brida de 18",
+      "abraçadora de 18"
+    ],
+    "precio": 0.6,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "FI-ISO-22",
+    "nombre": "Abrazadera isofónica con taco para tubo de Ø22 mm",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "abrazadera 22",
+      "abrazadera isofonica 22",
+      "brida de 22",
+      "abraçadora de 22"
+    ],
+    "precio": 0.65,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "FI-ISO-28",
+    "nombre": "Abrazadera isofónica con taco para tubo de Ø28 mm",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "abrazadera 28",
+      "abrazadera isofonica 28",
+      "brida de 28",
+      "abraçadora de 28"
+    ],
+    "precio": 0.75,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "FI-ISO-35",
+    "nombre": "Abrazadera isofónica con taco para tubo de Ø35 mm",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "abrazadera 35",
+      "abrazadera isofonica 35",
+      "brida de 35",
+      "abraçadora de 35"
+    ],
+    "precio": 0.95,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "FI-MET-15",
+    "nombre": "Abrazadera metálica simple para tubo de Ø15 mm",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "abrazadera metalica 15",
+      "grapa 15"
+    ],
+    "precio": 0.25,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "FI-MET-22",
+    "nombre": "Abrazadera metálica simple para tubo de Ø22 mm",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "abrazadera metalica 22",
+      "grapa 22"
+    ],
+    "precio": 0.3,
+    "cantidadHabitualMax": 100
+  },
+  {
+    "referencia": "FI-PVC-40",
+    "nombre": "Abrazadera para tubo de PVC de Ø40 mm",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "abrazadera pvc 40",
+      "abraçadora de pvc 40"
+    ],
+    "precio": 0.9,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "FI-PVC-110",
+    "nombre": "Abrazadera para tubo de PVC de Ø110 mm",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "abrazadera pvc 110",
+      "abraçadora de pvc 110"
+    ],
+    "precio": 1.9,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "FI-VAR-M8",
+    "nombre": "Varilla roscada M8 de 1 m",
+    "familia": "Fijación",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "varilla roscada",
+      "barra roscada",
+      "vareta roscada"
+    ],
+    "precio": 1.2,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "AI-COQ-15",
+    "nombre": "Coquilla aislante de 9 mm para tubo de Ø15 mm, tramo de 2 m",
+    "familia": "Aislamiento",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "coquilla 15",
+      "aislante tubo 15",
+      "aïllant de 15",
+      "armaflex 15"
+    ],
+    "precio": 1.3,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "AI-COQ-18",
+    "nombre": "Coquilla aislante de 9 mm para tubo de Ø18 mm, tramo de 2 m",
+    "familia": "Aislamiento",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "coquilla 18",
+      "aislante tubo 18",
+      "aïllant de 18",
+      "armaflex 18"
+    ],
+    "precio": 1.45,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "AI-COQ-22",
+    "nombre": "Coquilla aislante de 9 mm para tubo de Ø22 mm, tramo de 2 m",
+    "familia": "Aislamiento",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "coquilla 22",
+      "aislante tubo 22",
+      "aïllant de 22",
+      "armaflex 22"
+    ],
+    "precio": 1.6,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "AI-COQ-28",
+    "nombre": "Coquilla aislante de 9 mm para tubo de Ø28 mm, tramo de 2 m",
+    "familia": "Aislamiento",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "coquilla 28",
+      "aislante tubo 28",
+      "aïllant de 28",
+      "armaflex 28"
+    ],
+    "precio": 1.95,
+    "cantidadHabitualMax": 50
+  },
+  {
+    "referencia": "AI-CIN",
+    "nombre": "Cinta adhesiva para coquilla (rollo de 15 m)",
+    "familia": "Aislamiento",
+    "unidad": "rollo",
+    "otrosNombres": [
+      "cinta coquilla",
+      "cinta aislante coquilla"
+    ],
+    "precio": 1.8,
+    "cantidadHabitualMax": 20
+  },
+  {
+    "referencia": "HE-CTT-30",
+    "nombre": "Cortatubos de cobre de 3 a 30 mm",
+    "familia": "Herramientas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "cortatubos",
+      "tallatubs"
+    ],
+    "precio": 12.9,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "HE-TIJ-MC",
+    "nombre": "Tijera para cortar multicapa",
+    "familia": "Herramientas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "tijera multicapa",
+      "tisora de multicapa"
+    ],
+    "precio": 18.9,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "HE-CAL-MC",
+    "nombre": "Calibrador para multicapa de 16, 20 y 26 mm",
+    "familia": "Herramientas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "calibrador",
+      "calibrador multicapa"
+    ],
+    "precio": 8.9,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "HE-GRI-14",
+    "nombre": "Llave grifa de 14\"",
+    "familia": "Herramientas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave grifa",
+      "stillson",
+      "clau grifa"
+    ],
+    "precio": 19.9,
+    "cantidadHabitualMax": 5
+  },
+  {
+    "referencia": "HE-LLL",
+    "nombre": "Llave para tuercas de lavabo",
+    "familia": "Herramientas",
+    "unidad": "unidad",
+    "otrosNombres": [
+      "llave de lavabos",
+      "llave de grifos",
+      "clau de lavabos"
+    ],
+    "precio": 16.5,
+    "cantidadHabitualMax": 5
+  }
+]

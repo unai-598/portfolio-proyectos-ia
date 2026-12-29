@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-20",
+  "fuente": "Documentación oficial de OpenAI (precios de la API), consultada el 20-12-2026 y confirmada por el usuario",
+  "moneda": "USD",
+  "unidad": "por millón de tokens",
+  "modelos": {
+    "gpt-5.4-mini": { "entrada": 0.75, "entradaCache": 0.075, "salida": 4.5 },
+    "gpt-5.4": { "entrada": 2.5, "entradaCache": 0.25, "salida": 15 }
+  }
+}

@@ -1,0 +1,424 @@
+/* Sistema visual de Subministraments Rierol (PRD, apartado 6).
+   Serio, de herramienta de trabajo: fondo claro, grises cálidos y un solo color destacado,
+   azul petróleo, para botones y enlaces. Verde, amarillo y rojo solo para los 3 estados de las líneas.
+   Letras: IBM Plex Sans (texto) e IBM Plex Mono (referencias y números), guardadas en /fonts.
+
+   Breakpoints (no se pueden usar variables en @media; usar siempre estos valores):
+     - 640px  → tablet / móvil grande   @media (min-width: 40em)
+     - 960px  → ordenador               @media (min-width: 60em)
+     - 1200px → ordenador ancho         @media (min-width: 75em)
+*/
+
+/* ---------- Fuentes ---------- */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Variables ---------- */
+:root {
+  /* Fondo y superficies (grises cálidos) */
+  --color-fondo: #f4f3f0;
+  --color-superficie: #ffffff;
+  --color-bandeja: #e8e6e1; /* bandeja gris donde se apoya el pedido original */
+  --color-bandeja-fuerte: #dcd9d2;
+  --color-borde: #e0ddd6;
+  --color-borde-fuerte: #c4c0b7;
+  --color-borde-campo: #8a867d; /* bordes de campos: 3:1 sobre blanco */
+
+  /* Texto */
+  --color-texto: #1d1e1e;
+  --color-texto-suave: #55574f; /* 6,6:1 sobre el fondo */
+  --color-texto-invertido: #ffffff;
+
+  /* Único color destacado: azul petróleo (botones y enlaces) */
+  --color-acento: #0e5a63; /* 7,9:1 con blanco */
+  --color-acento-hover: #0a454c;
+  --color-acento-suave: #e2eded; /* fondo de la línea seleccionada */
+  --color-acento-borde: #8fb5b9;
+
+  /* Desactivado (botón «Aprobar pedido» en gris) */
+  --color-desactivado-fondo: #dcdad5;
+  --color-desactivado-texto: #55574f; /* 5,3:1 sobre su fondo */
+
+  /* Estados de las líneas (solo para esto). Texto AA sobre su fondo suave y sobre blanco. */
+  --color-segura: #1c6b3a;
+  --color-segura-fondo: #e5f1e8;
+  --color-segura-borde: #a9d0b4;
+  --color-dudo: #7a4f00;
+  --color-dudo-fondo: #fbf0d6;
+  --color-dudo-borde: #e7c97f;
+  --color-no-encuentro: #a12a20;
+  --color-no-encuentro-fondo: #fbe7e4;
+  --color-no-encuentro-borde: #eab2aa;
+
+  /* Tipografía */
+  --fuente-texto: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --fs-mini: 0.75rem; /* 12px: etiquetas pequeñas en mayúsculas */
+  --fs-pequeno: 0.875rem; /* 14px */
+  --fs-base: 1rem; /* 16px */
+  --fs-medio: 1.125rem; /* 18px: entradillas */
+  --fs-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-h2: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+  --fs-h1: clamp(2.125rem, 1.6rem + 2.6vw, 3.75rem);
+  --fs-cifra: clamp(2rem, 1.6rem + 2vw, 3rem); /* números grandes (Resumen, Resultados) */
+
+  --lh-texto: 1.6;
+  --lh-titular: 1.12;
+
+  /* Espaciados (múltiplos de 4px) */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+  --esp-9: 6rem;
+  --esp-seccion: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+
+  /* Formas */
+  --radio-s: 6px;
+  --radio-m: 12px;
+  --radio-l: 20px;
+  --radio-pastilla: 999px;
+  --sombra-tarjeta: 0 1px 2px rgb(29 30 30 / 0.05), 0 1px 1px rgb(29 30 30 / 0.03);
+  --sombra-elevada: 0 6px 24px rgb(29 30 30 / 0.08), 0 1px 3px rgb(29 30 30 / 0.06);
+
+  /* Medidas */
+  --ancho-max: 75rem; /* 1200px */
+  --ancho-texto: 42rem; /* lectura cómoda */
+  --margen-lateral: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --alto-cabecera: 4rem;
+
+  /* Movimiento: solo transiciones cortas al cambiar de estado (PRD, apartado 6) */
+  --duracion: 160ms;
+  --duracion-estado: 350ms; /* línea que cambia de color y «Aprobar pedido»: que se note qué ha cambiado */
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-synthesis-weight: none; /* IBM Plex Mono solo tiene 400 y 500: sin negrita falsa */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-cabecera) + var(--esp-4));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-base);
+  line-height: var(--lh-texto);
+  overflow-x: clip; /* nunca scroll horizontal a 375 px */
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--lh-titular);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--fs-h1);
+  letter-spacing: -0.025em;
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+}
+
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote {
+  margin: 0;
+}
+p {
+  text-wrap: pretty;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-acento);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--color-acento-hover);
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+
+code,
+kbd,
+samp,
+.mono {
+  font-family: var(--fuente-mono);
+  font-size: 0.94em;
+}
+
+/* Cifras alineadas en tablas e importes */
+.cifras {
+  font-family: var(--fuente-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-borde);
+  margin: var(--esp-5) 0;
+}
+
+/* Foco siempre visible (PRD, apartado 6: «se ve siempre dónde está el cursor») */
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: var(--color-acento-suave);
+  color: var(--color-texto);
+}
+
+/* ---------- Utilidades ---------- */
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho-max) + 2 * var(--margen-lateral));
+  margin-inline: auto;
+  padding-inline: var(--margen-lateral);
+}
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Etiqueta superior pequeña («Caso de estudio · …») */
+.antetitulo {
+  font-family: var(--fuente-mono);
+  font-size: var(--fs-mini);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.entradilla {
+  font-size: var(--fs-medio);
+  color: var(--color-texto-suave);
+  max-width: var(--ancho-texto);
+}
+
+.texto-suave {
+  color: var(--color-texto-suave);
+}
+.texto-pequeno {
+  font-size: var(--fs-pequeno);
+}
+
+/* Tarjeta blanca sobre el fondo gris (referencia visual del PRD) */
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* Pila vertical con separación uniforme */
+.pila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pila-esp, var(--esp-4));
+}
+
+/* «Pendiente de medir»: sin número de relleno */
+.pendiente {
+  color: var(--color-texto-suave);
+  font-style: normal;
+}
+
+/* ---------- Estados de las líneas (Segura · Dudo · No lo encuentro) ----------
+   HTML: ver src/lib/estados.ts (htmlEstado) o el componente <Estado>. Siempre texto + símbolo + color. */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.15em 0.6em 0.15em 0.45em;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pastilla);
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.estado svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+.estado--segura {
+  color: var(--color-segura);
+  background: var(--color-segura-fondo);
+  border-color: var(--color-segura-borde);
+}
+.estado--dudo {
+  color: var(--color-dudo);
+  background: var(--color-dudo-fondo);
+  border-color: var(--color-dudo-borde);
+}
+.estado--no-encuentro {
+  color: var(--color-no-encuentro);
+  background: var(--color-no-encuentro-fondo);
+  border-color: var(--color-no-encuentro-borde);
+}
+
+/* Fondo suave de la fila o tarjeta según su estado (las verdes van en blanco) */
+.linea--dudo {
+  background: var(--color-dudo-fondo);
+}
+.linea--no-encuentro {
+  background: var(--color-no-encuentro-fondo);
+}
+
+/* ---------- Letra muy grande en pantalla pequeña ----------
+   Quien pone la letra del navegador al 200 % en un móvil tiene poquísimo ancho (375px son menos de 12em).
+   Menos márgenes y palabras que se parten, para que nada se salga ni se corte. A tamaño normal no se aplica
+   (320px son 20em). */
+@media (max-width: 19em) {
+  :root {
+    --esp-4: 0.5rem;
+    --esp-5: 0.625rem;
+    --esp-6: 1rem;
+    --margen-lateral: 0.5rem;
+  }
+  body {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .etiqueta,
+  .estado {
+    white-space: normal;
+  }
+  .boton {
+    max-width: 100%;
+  }
+}
+
+/* ---------- Movimiento ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Fundido corto entre páginas (aviso legal, privacidad, 404) sin JavaScript */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,73 @@
+---
+// Pie de todas las páginas (CONTENIDO.md, apartado 2): aviso de caso inventado (modo demo) y enlaces.
+import { AUTOR, GITHUB, RUTAS } from '@/data/negocio'
+import { T, rellenar } from '@/data/textos'
+
+const aviso = rellenar(T.pie.aviso, { AUTOR_NOMBRE: AUTOR.nombre })
+---
+
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <p class="pie__aviso"><strong>{T.pie.avisoFuerte}</strong> {aviso}</p>
+    <ul class="pie__enlaces">
+      <li><a href={RUTAS.avisoLegal}>{T.pie.enlaces.avisoLegal}</a></li>
+      <li><a href={RUTAS.privacidad}>{T.pie.enlaces.privacidad}</a></li>
+      <li><a href={GITHUB.proyecto} rel="noopener">{T.pie.enlaces.github}</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    margin-top: var(--esp-seccion);
+    background: var(--color-bandeja);
+    border-top: 1px solid var(--color-borde);
+    font-size: var(--fs-pequeno);
+    color: var(--color-texto-suave);
+  }
+  /* La última sección de la página principal ya trae su espacio debajo */
+  :global(main:has(> .seccion:last-child)) + .pie {
+    margin-top: 0;
+  }
+  .pie__interior {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+    padding-block: var(--esp-6);
+  }
+  .pie__aviso {
+    max-width: var(--ancho-texto);
+  }
+  .pie__aviso strong {
+    color: var(--color-texto);
+    font-weight: 600;
+  }
+  .pie__enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2) var(--esp-5);
+    list-style: none;
+    padding: 0;
+  }
+  .pie__enlaces a {
+    display: inline-block;
+    padding-block: var(--esp-1);
+    color: var(--color-texto);
+  }
+  @media (pointer: coarse) {
+    .pie__enlaces a {
+      padding-block: 0.7rem;
+    }
+  }
+  .pie__enlaces a:hover {
+    color: var(--color-acento);
+  }
+  @media (min-width: 60em) {
+    .pie__interior {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--esp-7);
+    }
+  }
+</style>
