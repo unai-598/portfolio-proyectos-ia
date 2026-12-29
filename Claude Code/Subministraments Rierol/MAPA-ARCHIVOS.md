@@ -39,6 +39,7 @@ Actualizado el 29-12-2026. Es la web de un caso de estudio inventado: una herram
 ├── 📁 evaluacion/          la prueba de los 100 pedidos y sus resultados
 ├── 📁 supabase/            la parte que funciona en internet y habla con la IA
 ├── 📁 scripts/             tareas que se lanzan a mano
+├── 📁 docs/                las capturas de la web que salen en el README
 ├── 📁 design-templates/    capturas que sirvieron de inspiración
 ├── 📁 clave-imagenes/      la clave para crear imágenes
 └── 📁 .claude/             los ayudantes de Claude
@@ -69,6 +70,7 @@ Aquí se decide todo antes de tocar la web.
 | [CLAUDE.md](CLAUDE.md) | Las reglas que sigue Claude y el historial de cambios, con fecha | 🟢 |
 | [ASSETS.md](ASSETS.md) | La lista de imágenes hechas con IA: qué se pidió, intentos y gasto | 🟡 |
 | [README.md](README.md) | La presentación del proyecto que se lee en GitHub | 🟡 |
+| [docs/capturas/](docs/capturas/) · 5 archivos | Las capturas de la web que se ven en el README. Si cambia la web, hay que rehacerlas | 🟡 |
 | [LEGAL-NOTAS.md](LEGAL-NOTAS.md) | Notas internas sobre qué datos trata la web. No se ven en la web | 🟡 |
 
 ### 🔑 Claves y datos tuyos

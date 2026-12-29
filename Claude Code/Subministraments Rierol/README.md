@@ -6,6 +6,20 @@ Caso de estudio **ficticio** de IA: una distribuidora de fontanería y calefacci
 
 > **Aviso:** la empresa, las personas, los clientes, el catálogo, los precios y los pedidos son inventados. La herramienta no guarda ni envía ningún pedido a la empresa. Si pruebas uno propio, se envía a OpenAI para leerlo: no uses datos reales. La web lleva `noindex` para que los buscadores no la muestren.
 
+## Capturas
+
+| Portada | Una lista escrita a mano, leída por la IA |
+|---|---|
+| ![Portada con el titular Pedidos sin teclear y los 3 números principales](docs/capturas/resumen.webp) | ![Foto de una lista a mano en catalán junto a sus líneas: una en verde y otra en amarillo, con 2 codos para elegir](docs/capturas/revision-lista-a-mano.webp) |
+
+| Un producto que no está en el catálogo | Resultados de la prueba |
+|---|---|
+| ![Pedido con una línea en rojo, No lo encuentro, y 2 productos parecidos](docs/capturas/producto-no-encontrado.webp) | ![Tabla que compara los 2 modelos en la prueba de los 100 pedidos](docs/capturas/resultados.webp) |
+
+Versión móvil (375 px):
+
+<img src="docs/capturas/movil.webp" alt="Revisión de un pedido en el móvil, con cada línea en una tarjeta" width="260">
+
 ## Qué incluye
 
 - **El chequeo:** cómo se trabaja hoy, 6 ideas para usar IA, los riesgos y un plan de 3 meses.
