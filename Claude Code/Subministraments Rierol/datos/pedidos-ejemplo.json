@@ -1,0 +1,112 @@
+[
+  {
+    "id": "E1",
+    "orden": 1,
+    "canal": "correo",
+    "tarjeta": { "cliente": "Fontaneria Vallsurtell", "especial": "Pedido limpio de un cliente habitual, 4 líneas" },
+    "cliente": { "codigo": "C014", "tienda": "Fontaneria Vallsurtell", "contacto": "Ramon Vallsurtell", "poblacion": "Sabadell" },
+    "remitente": { "nombre": "Ramon Vallsurtell", "correo": "ramon@vallsurtell.example" },
+    "asunto": "Pedido para el jueves",
+    "texto": "Buenos días:\n\nPara la obra de esta semana necesito:\n- 10 tubos de cobre de 15 mm, barra de 5 m\n- 20 codos de cobre de 90° de 15 mm\n- 4 llaves de paso de esfera de 1/2\"\n- 2 botes de pasta de soldar de 250 g\n\nLo paso a recoger el jueves por la mañana.\n\nGracias,\nRamon Vallsurtell\nFontaneria Vallsurtell"
+  },
+  {
+    "id": "E2",
+    "orden": 2,
+    "canal": "whatsapp",
+    "tarjeta": { "cliente": "Instal·lacions Escarré", "especial": "Abreviaturas y una duda: ¿manguitos de cobre o de multicapa?" },
+    "cliente": { "codigo": "C007", "tienda": "Instal·lacions Escarré", "contacto": "Toni Torrisquell", "poblacion": "Cornellà de Llobregat" },
+    "remitente": { "nombre": "Toni Torrisquell", "telefono": "+34 600 000 107" },
+    "texto": "Buenas, para mañana:\n20 codos cu del 22\n10 manguitos del 22\n2 rollos teflon\nPaso a primera hora. Toni"
+  },
+  {
+    "id": "E3",
+    "orden": 3,
+    "canal": "pdf",
+    "tarjeta": { "cliente": "Ferreteria Malagrida", "especial": "Hoja de pedido de 12 líneas, una con cantidad 0" },
+    "cliente": { "codigo": "C022", "tienda": "Ferreteria Malagrida", "contacto": "Carme Ribasquera", "poblacion": "Terrassa" },
+    "remitente": { "nombre": "Carme Ribasquera" },
+    "pdf": {
+      "cabecera": "Ferreteria Malagrida · Terrassa · Hoja de pedido n.º 2026-118 · Fecha: 14-12-2026",
+      "columnas": ["Descripción", "Cantidad"],
+      "filas": [
+        { "descripcion": "Llave de paso de esfera 1/2\"", "cantidad": 6 },
+        { "descripcion": "Llave de paso de esfera 3/4\"", "cantidad": 4 },
+        { "descripcion": "Grifo de jardín 1/2\"", "cantidad": 5 },
+        { "descripcion": "Cinta de teflón 12 m", "cantidad": 20 },
+        { "descripcion": "Latiguillo flexible 1/2\" 30 cm", "cantidad": 10 },
+        { "descripcion": "Latiguillo flexible 1/2\" 40 cm", "cantidad": 0 },
+        { "descripcion": "Sifón de lavabo extensible", "cantidad": 6 },
+        { "descripcion": "Válvula de desagüe de lavabo", "cantidad": 4 },
+        { "descripcion": "Tapón de radiador 1\"", "cantidad": 8 },
+        { "descripcion": "Purgador manual de radiador", "cantidad": 12 },
+        { "descripcion": "Junta de fibra 3/4\" (bolsa de 10)", "cantidad": 5 },
+        { "descripcion": "Silicona sanitaria blanca 280 ml", "cantidad": 12 }
+      ],
+      "pie": "Pasaremos a recoger el viernes. Carme Ribasquera",
+      "alt": "Hoja de pedido de Ferreteria Malagrida con 12 líneas."
+    }
+  },
+  {
+    "id": "E4",
+    "orden": 4,
+    "canal": "foto",
+    "tarjeta": { "cliente": "Lampisteria Sanromà", "especial": "Lista a mano en catalán: «colzes del 16» sin decir el material" },
+    "cliente": { "codigo": "C031", "tienda": "Lampisteria Sanromà", "contacto": "Lluís Cardellans", "poblacion": "Badalona" },
+    "remitente": { "nombre": "Lluís Cardellans", "telefono": "+34 600 000 131" },
+    "foto": {
+      "src": "demo/e4-lista-sanroma.webp",
+      "alt": "Foto de una lista escrita a mano en catalán en una hoja de libreta, con 6 líneas de material de fontanería."
+    },
+    "transcripcion": "Comanda Sanromà\n6 claus de pas de 1/2\n10 colzes del 16\n2 vasos d'expansió de 8 l\n4 purgadors automàtics\n3 tubs de silicona\n5 rotllos de tefló"
+  },
+  {
+    "id": "E5",
+    "orden": 5,
+    "canal": "foto",
+    "tarjeta": { "cliente": "Calefaccions Brugalla", "especial": "Foto movida que no se puede leer" },
+    "cliente": { "codigo": "C019", "tienda": "Calefaccions Brugalla", "contacto": "Pau Brugalla", "poblacion": "Mataró" },
+    "remitente": { "nombre": "Pau Brugalla", "telefono": "+34 600 000 119" },
+    "foto": {
+      "src": "demo/e5-lista-borrosa.webp",
+      "alt": "Foto movida y oscura de una lista escrita a mano. No se lee el texto."
+    }
+  },
+  {
+    "id": "E6",
+    "orden": 6,
+    "canal": "correo",
+    "tarjeta": { "cliente": "Reformes Montfalgà", "especial": "Pide un producto que no está en el catálogo" },
+    "cliente": { "codigo": "C026", "tienda": "Reformes Montfalgà", "contacto": "Sílvia Pratgallo", "poblacion": "L'Hospitalet de Llobregat" },
+    "remitente": { "nombre": "Sílvia Pratgallo", "correo": "silvia@reformesmontfalga.example" },
+    "asunto": "Material reforma piso",
+    "texto": "Hola:\n\nOs pido para la reforma del piso:\n- 4 válvulas termostáticas para radiador con cabezal wifi\n- 2 llaves de escuadra 1/2 x 3/8\n- 6 latiguillos de 40 cm\n\nLo recogemos el viernes.\n\nSílvia Pratgallo\nReformes Montfalgà"
+  },
+  {
+    "id": "E7",
+    "orden": 7,
+    "canal": "whatsapp",
+    "tarjeta": { "cliente": "Número desconocido", "especial": "Escribe alguien que no es cliente" },
+    "cliente": null,
+    "remitente": { "nombre": "Marc Tallagrell", "telefono": "+34 600 000 117" },
+    "texto": "Hola, soy Marc. Me pasó vuestro número un compañero.\nNecesito 3 radiadores de aluminio de 6 elementos y 6 tapones de radiador de 1\".\n¿Lo tenéis para mañana?"
+  },
+  {
+    "id": "E8",
+    "orden": 8,
+    "canal": "correo",
+    "tarjeta": { "cliente": "Instal·lacions Rovelló", "especial": "500 purgadores, cuando lo habitual es hasta 20" },
+    "cliente": { "codigo": "C011", "tienda": "Instal·lacions Rovelló", "contacto": "Quim Ferrandolla", "poblacion": "Sant Cugat del Vallès" },
+    "remitente": { "nombre": "Quim Ferrandolla", "correo": "quim@rovello.example" },
+    "asunto": "Pedido calefacción",
+    "texto": "Buenas tardes:\n\nNecesito para la semana que viene:\n500 purgadores manuales de radiador\n10 tapones de radiador de 1\"\n2 vasos de expansión de 18 l\n\nUn saludo,\nQuim Ferrandolla"
+  },
+  {
+    "id": "E9",
+    "orden": 9,
+    "canal": "whatsapp",
+    "tarjeta": { "cliente": "Fontaneria Masclans", "especial": "Pregunta por el horario: no es un pedido" },
+    "cliente": { "codigo": "C035", "tienda": "Fontaneria Masclans", "contacto": "Eva Garrigosta", "poblacion": "Rubí" },
+    "remitente": { "nombre": "Eva Garrigosta", "telefono": "+34 600 000 135" },
+    "texto": "Hola, ¿el sábado por la mañana abrís? Quería pasar a recoger una cosa."
+  }
+]

@@ -1,0 +1,255 @@
+---
+// Cabecera fija al bajar (PRD, apartado 4): nombre en texto + «Caso de estudio» y enlaces a las 5 secciones.
+// En el móvil (< 960px) los enlaces van en un menú: botón «Menú», Escape cierra y devuelve el foco al botón.
+// Los enlaces son siempre «/#seccion», así funcionan también desde aviso legal, privacidad y 404.
+import { SECCIONES } from '@/data/negocio'
+import { T } from '@/data/textos'
+---
+
+<header class="cabecera" data-cabecera>
+  <div class="contenedor cabecera__barra">
+    <a class="marca" href="/">
+      <span class="marca__nombre">{T.cabecera.nombre}</span>
+      <span class="marca__etiqueta">{T.cabecera.etiqueta}</span>
+    </a>
+
+    <button
+      type="button"
+      class="cabecera__boton-menu"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      aria-label={T.cabecera.abrirMenu}
+      data-boton-menu
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path class="linea-1" d="M3 6h14" />
+        <path class="linea-2" d="M3 14h14" />
+      </svg>
+      <span>{T.cabecera.botonMenu}</span>
+    </button>
+
+    <nav class="navegacion" id="menu-principal">
+      <ul>
+        {
+          SECCIONES.map((s) => (
+            <li>
+              <a href={`/#${s.id}`} data-enlace-seccion={s.id}>
+                {s.nombre}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { T } from '@/data/textos'
+
+  const cabecera = document.querySelector<HTMLElement>('[data-cabecera]')
+  const boton = cabecera?.querySelector<HTMLButtonElement>('[data-boton-menu]')
+  const menu = document.getElementById('menu-principal')
+
+  if (cabecera && boton && menu) {
+    const escritorio = window.matchMedia('(min-width: 60em)')
+
+    const abrir = (abierto: boolean, devolverFoco = false) => {
+      cabecera.toggleAttribute('data-abierto', abierto)
+      boton.setAttribute('aria-expanded', String(abierto))
+      boton.setAttribute('aria-label', abierto ? T.cabecera.cerrarMenu : T.cabecera.abrirMenu)
+      if (abierto) menu.querySelector<HTMLAnchorElement>('a')?.focus()
+      else if (devolverFoco) boton.focus()
+    }
+
+    boton.addEventListener('click', () => abrir(boton.getAttribute('aria-expanded') !== 'true'))
+
+    // Escape cierra el menú y devuelve el foco al botón
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cabecera.hasAttribute('data-abierto')) abrir(false, true)
+    })
+
+    // Al elegir una sección, el menú se cierra
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) abrir(false)
+    })
+
+    // Si el foco sale del menú abierto (Tab tras el último enlace), se cierra
+    cabecera.addEventListener('focusout', (e) => {
+      const destino = e.relatedTarget as Node | null
+      if (cabecera.hasAttribute('data-abierto') && destino && !cabecera.contains(destino)) abrir(false)
+    })
+
+    escritorio.addEventListener('change', () => abrir(false))
+  }
+</script>
+
+<style>
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-fondo); /* opaca: si no, en Safari y Firefox se entrevé el texto que pasa por debajo */
+    border-bottom: 1px solid var(--color-borde);
+  }
+
+  .cabecera__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    min-height: var(--alto-cabecera);
+  }
+
+  /* Nombre en texto (no hay logo) */
+  .marca {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.1rem;
+    min-width: 0;
+    min-height: 44px;
+    color: var(--color-texto);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .marca:hover {
+    color: var(--color-texto);
+  }
+  .marca__nombre {
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .marca__etiqueta {
+    font-family: var(--fuente-mono);
+    font-size: var(--fs-mini);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+  }
+
+  @media (min-width: 40em) {
+    .marca {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--esp-3);
+    }
+    .marca__etiqueta {
+      padding: 0.15rem 0.55rem;
+      border: 1px solid var(--color-borde-fuerte);
+      border-radius: var(--radio-pastilla);
+      background: var(--color-superficie);
+    }
+  }
+
+  /* Botón del menú (móvil) */
+  .cabecera__boton-menu {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    min-height: 44px;
+    padding: 0 var(--esp-4);
+    border: 1px solid var(--color-borde-fuerte);
+    border-radius: var(--radio-pastilla);
+    background: var(--color-superficie);
+    font-weight: 500;
+    font-size: var(--fs-pequeno);
+    flex: none;
+  }
+  .cabecera__boton-menu svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .cabecera__boton-menu path {
+    transform-origin: center;
+    transition: transform var(--duracion) var(--curva);
+  }
+  [data-abierto] .linea-1 {
+    transform: translateY(4px) rotate(45deg);
+  }
+  [data-abierto] .linea-2 {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  /* Navegación: menú desplegable en el móvil */
+  .navegacion {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-fondo);
+    border-bottom: 1px solid var(--color-borde);
+    box-shadow: var(--sombra-elevada);
+  }
+  [data-abierto] .navegacion {
+    display: block;
+  }
+  .navegacion ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--esp-2) var(--margen-lateral) var(--esp-4);
+  }
+  .navegacion a {
+    display: block;
+    padding: var(--esp-3) 0;
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-texto);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .navegacion li:last-child a {
+    border-bottom: 0;
+  }
+  .navegacion a:hover {
+    color: var(--color-acento);
+  }
+
+  @media (min-width: 60em) {
+    .cabecera__boton-menu {
+      display: none;
+    }
+    .navegacion,
+    [data-abierto] .navegacion {
+      display: block;
+      position: static;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+    .navegacion ul {
+      display: flex;
+      gap: var(--esp-1);
+      padding: 0;
+    }
+    .navegacion a {
+      padding: var(--esp-2) var(--esp-3);
+      border: 0;
+      border-radius: var(--radio-pastilla);
+      font-size: var(--fs-pequeno);
+      color: var(--color-texto-suave);
+    }
+    .navegacion a:hover {
+      color: var(--color-texto);
+      background: var(--color-bandeja);
+    }
+  }
+
+  /* Letra del navegador muy grande en un móvil: el botón baja a otra línea y la cabecera no se queda fija */
+  @media (max-width: 19em) {
+    .cabecera {
+      position: relative;
+    }
+    .cabecera__barra {
+      flex-wrap: wrap;
+      gap: var(--esp-1) var(--esp-2);
+      padding-block: var(--esp-2);
+    }
+  }
+</style>

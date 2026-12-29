@@ -4,7 +4,7 @@ Soy Unai y en este repositorio en están recogidos todos mis proyectos de IA has
 
 ## Índice de proyectos
 
-- [Webs y aplicaciones](#webs-y-aplicaciones) · Linde & Arce Abogados, Velora Chairs, Ferrer & Quintana, Vellerí Arquitectura y Can Olvenda
+- [Webs y aplicaciones](#webs-y-aplicaciones) · Linde & Arce Abogados, Velora Chairs, Ferrer & Quintana, Vellerí Arquitectura, Can Olvenda y Subministraments Rierol
 - [Análisis de datos](#análisis-de-datos) · Evaluación de proveedores
 
 ## Webs y aplicaciones
@@ -16,6 +16,7 @@ Soy Unai y en este repositorio en están recogidos todos mis proyectos de IA has
 | **Ferrer & Quintana** · Claude Code | Una tienda de ropa clásica ficticia con catálogo, filtros, cesta, cuenta de cliente, pago de prueba con Stripe y un asistente de IA. | [Probar la demo](https://ferrer-quintana.vercel.app/) · [Ver el código](Claude%20Code/Ferrer%20y%20Quintana/) |
 | **Vellerí Arquitectura** · Claude Code | La web bilingüe de un estudio de arquitectura ficticio con proyectos filtrables, comparador antes/después, equipo y una calculadora de presupuesto orientativo. | [Probar la demo](https://velleri-arquitectura.vercel.app/) · [Ver el código](Claude%20Code/Veller%C3%AD%20Arquitectura/) |
 | **Can Olvenda** · Claude Code | La web en castellano, catalán e inglés de un restaurante ficticio con carta de fichas, reservas con calendario y un asistente de chat con IA que prepara reservas de prueba. | [Probar la demo](https://can-olvenda.vercel.app/) · [Ver el código](Claude%20Code/Can%20Olvenda/) |
+| **Subministraments Rierol** · Claude Code | El caso de una distribuidora de fontanería ficticia: una herramienta con IA que lee pedidos de correos, WhatsApp, PDF y fotos para que una persona los revise, con una prueba de 100 pedidos y la cuenta del ahorro. | [Probar la demo](https://subministraments-rierol.vercel.app/) · [Ver el código](Claude%20Code/Subministraments%20Rierol/) |
 
 ## Análisis de datos
 

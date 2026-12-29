@@ -1,0 +1,13 @@
+---
+// Pastilla de estado de una línea: texto + símbolo + color (CONTENIDO.md, 6.2).
+// Uso: <Estado estado="dudo" />   ·  En el navegador: htmlEstado('dudo') de src/lib/estados.ts
+import { ESTADOS, svgEstado, type Estado as TipoEstado } from '@/lib/estados'
+
+interface Props {
+  estado: TipoEstado
+}
+const { estado } = Astro.props
+const { etiqueta, clase } = ESTADOS[estado]
+---
+
+<span class={`estado estado--${clase}`}><Fragment set:html={svgEstado(estado)} /><span>{etiqueta}</span></span>

@@ -1,0 +1,91 @@
+---
+// Bandeja gris donde se apoya un documento: el «Pedido original» de la revisión (referencia visual
+// principal del PRD, document-extraction-2: el documento sobre una bandeja gris, con su cabecera arriba).
+//
+// Uso:
+//   <Bandeja titulo={T.revision.titulos.original} detalle="Llegó por: Foto">
+//     <Imagen src={pedido.foto.src} alt={pedido.foto.alt} ajuste="contain" />
+//   </Bandeja>
+//   <Bandeja papel>…texto del correo o WhatsApp…</Bandeja>
+//
+// Props:
+//   titulo    Título de la zona (opcional). Se pinta como <h3> salvo que se cambie `nivel`.
+//   nivel     2, 3 o 4 (por defecto 3).
+//   detalle   Línea pequeña bajo el título (canal, cliente…), opcional.
+//   papel     true para meter el contenido en una hoja blanca centrada sobre la bandeja (texto, PDF).
+//   class     Clases extra.
+// Slot «acciones»: botones junto al título (p. ej. «Elegir otro pedido»).
+interface Props {
+  titulo?: string
+  nivel?: 2 | 3 | 4
+  detalle?: string
+  papel?: boolean
+  class?: string
+}
+const { titulo, nivel = 3, detalle, papel = false, class: clase } = Astro.props
+const Titulo = `h${nivel}` as 'h2' | 'h3' | 'h4'
+---
+
+<div class:list={['bandeja-marco tarjeta', clase]}>
+  {
+    (titulo || detalle || Astro.slots.has('acciones')) && (
+      <div class="bandeja-marco__cabecera">
+        <div>
+          {titulo && <Titulo class="bandeja-marco__titulo">{titulo}</Titulo>}
+          {detalle && <p class="bandeja-marco__detalle">{detalle}</p>}
+        </div>
+        <slot name="acciones" />
+      </div>
+    )
+  }
+  <div class="bandeja">
+    {papel ? <div class="bandeja__papel"><slot /></div> : <slot />}
+  </div>
+</div>
+
+<style>
+  .bandeja-marco {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+    padding: var(--esp-4);
+    min-width: 0;
+  }
+  .bandeja-marco__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--esp-3);
+    padding: var(--esp-1) var(--esp-1) 0;
+  }
+  .bandeja-marco__titulo {
+    font-size: var(--fs-h3);
+  }
+  .bandeja-marco__detalle {
+    margin-top: var(--esp-1);
+    font-size: var(--fs-pequeno);
+    color: var(--color-texto-suave);
+  }
+  .bandeja {
+    padding: var(--esp-4);
+    background: var(--color-bandeja);
+    border-radius: var(--radio-m);
+    min-width: 0;
+  }
+  .bandeja__papel {
+    max-width: 38rem;
+    margin-inline: auto;
+    padding: var(--esp-5);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-s);
+    box-shadow: var(--sombra-elevada);
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 40em) {
+    .bandeja {
+      padding: var(--esp-5);
+    }
+  }
+</style>

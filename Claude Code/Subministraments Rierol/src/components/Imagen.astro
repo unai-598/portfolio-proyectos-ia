@@ -1,0 +1,96 @@
+---
+// Foto de public/media/. Si el archivo no existe, muestra un marcador neutro con el nombre esperado
+// y la misma proporción (nunca una imagen rota).
+//
+// Uso:
+//   <Imagen src="demo/e4-lista-sanroma.webp" alt={pedido.foto.alt} />
+//   <Imagen src={pedido.foto.src} alt={pedido.foto.alt} carga="eager" proporcion="3/4" />
+//
+// Props:
+//   src         Ruta dentro de public/media/ (sin «/media/» delante).
+//   alt         Obligatorio y descriptivo (CONTENIDO.md, apartado 11, «Textos alternativos»).
+//   carga       'lazy' (por defecto) o 'eager' para la imagen visible al abrir.
+//   proporcion  Opcional, p. ej. "3/4". Sin ella se usa la del archivo (o 3/4 si falta: fotos de móvil).
+//   ajuste      'cover' (por defecto, recorta) o 'contain' (enseña la foto entera, p. ej. sobre la <Bandeja>).
+//   sizes       Atributo sizes (por defecto 100vw).
+//   class       Clases extra para el <figure>.
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import sharp from 'sharp'
+
+interface Props {
+  src: string
+  alt: string
+  carga?: 'lazy' | 'eager'
+  proporcion?: string
+  ajuste?: 'cover' | 'contain'
+  sizes?: string
+  class?: string
+}
+
+const { src, alt, carga = 'lazy', proporcion, ajuste = 'cover', sizes = '100vw', class: clase } = Astro.props
+
+const relativa = src.replace(/^\/?(media\/)?/, '')
+const archivo = join(process.cwd(), 'public', 'media', relativa)
+const existe = existsSync(archivo)
+
+let ancho: number | undefined
+let alto: number | undefined
+if (existe) {
+  const meta = await sharp(archivo).metadata()
+  ancho = meta.width
+  alto = meta.height
+}
+const ratio = proporcion ?? (ancho && alto ? `${ancho}/${alto}` : '3/4')
+---
+
+<figure class:list={['imagen', clase]} style={`--proporcion: ${ratio}; --ajuste: ${ajuste}`}>
+  {
+    existe ? (
+      <img
+        src={`/media/${relativa}`}
+        alt={alt}
+        width={ancho}
+        height={alto}
+        loading={carga}
+        decoding={carga === 'eager' ? 'sync' : 'async'}
+        fetchpriority={carga === 'eager' ? 'high' : undefined}
+        sizes={sizes}
+      />
+    ) : (
+      <div class="imagen__marcador" role="img" aria-label={alt}>
+        <span aria-hidden="true">{relativa}</span>
+      </div>
+    )
+  }
+  <slot />
+</figure>
+
+<style>
+  .imagen {
+    position: relative;
+    aspect-ratio: var(--proporcion);
+    overflow: hidden;
+    border-radius: var(--radio-m);
+  }
+  .imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: var(--ajuste);
+  }
+  .imagen__marcador {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--esp-4);
+    background: var(--color-bandeja-fuerte);
+    border: 1px dashed var(--color-borde-campo);
+    border-radius: inherit;
+    color: var(--color-texto-suave);
+    font-family: var(--fuente-mono);
+    font-size: var(--fs-pequeno);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+</style>

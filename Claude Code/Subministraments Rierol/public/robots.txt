@@ -1,0 +1,4 @@
+# Demo: las páginas llevan <meta name="robots" content="noindex, nofollow">.
+# Se permite el acceso para que LinkedIn y otras redes puedan leer la vista previa.
+User-agent: *
+Allow: /

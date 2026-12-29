@@ -1,0 +1,55 @@
+{
+  "fecha": "2026-12-25",
+  "pedidos": [
+    {
+      "id": "P005",
+      "aMano": 125.1,
+      "revisando": 37.3
+    },
+    {
+      "id": "P015",
+      "aMano": 94.4,
+      "revisando": 61.7
+    },
+    {
+      "id": "P025",
+      "aMano": 98,
+      "revisando": 37.1
+    },
+    {
+      "id": "P035",
+      "aMano": 99.6,
+      "revisando": 29.8
+    },
+    {
+      "id": "P045",
+      "aMano": 83.9,
+      "revisando": 45.7
+    },
+    {
+      "id": "P055",
+      "aMano": 87.4,
+      "revisando": 30.8
+    },
+    {
+      "id": "P065",
+      "aMano": 80.9,
+      "revisando": 59.4
+    },
+    {
+      "id": "P075",
+      "aMano": 142,
+      "revisando": 49.3
+    },
+    {
+      "id": "P084",
+      "aMano": 118.4,
+      "revisando": 50.2
+    },
+    {
+      "id": "P095",
+      "aMano": 104.4,
+      "revisando": 34.6
+    }
+  ]
+}

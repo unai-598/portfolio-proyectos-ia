@@ -1,0 +1,1301 @@
+/* Sección «La herramienta» (demo). Estilos globales porque gran parte del HTML lo pinta el script.
+   Todo va con el prefijo de sus bloques (herramienta, ejemplos, propio, revision, linea, totales, aprobado…).
+   Breakpoints de global.css: 40em (640px) y 60em (960px). La tabla de líneas pasa a 6 columnas
+   según el ancho de su columna (@container lineas), no el de la pantalla. */
+
+/* En :root porque también la usa <html> (scroll-padding, más abajo) */
+:root {
+  --alto-barra-aprobar: 4.75rem;
+}
+.herramienta__vista[hidden] {
+  display: none;
+}
+.herramienta__elegir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-6);
+}
+.herramienta__subtitulo {
+  font-size: var(--fs-h3);
+}
+.herramienta__subtitulo:focus {
+  outline: none;
+}
+
+/* ---------- Campos (comunes) ---------- */
+.campo__etiqueta {
+  display: block;
+  margin-bottom: var(--esp-1);
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+}
+.campo__control {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio-s);
+  background: var(--color-superficie);
+  line-height: 1.45;
+}
+.campo__control::placeholder {
+  color: var(--color-texto-suave);
+  opacity: 1;
+}
+.campo__control[aria-invalid='true'] {
+  border-color: var(--color-no-encuentro);
+}
+textarea.campo__control {
+  resize: vertical;
+}
+.campo__archivo {
+  display: block;
+  max-width: 100%;
+  font-size: var(--fs-pequeno);
+}
+.campo__archivo::file-selector-button {
+  min-height: 40px;
+  margin-right: var(--esp-3);
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-pastilla);
+  background: var(--color-superficie);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.campo__ayuda {
+  margin-top: var(--esp-1);
+  font-size: var(--fs-pequeno);
+  color: var(--color-texto-suave);
+}
+.campo__ayuda--error,
+.campo__error {
+  color: var(--color-no-encuentro);
+}
+.campo__error {
+  margin-top: var(--esp-2);
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+}
+
+/* ---------- Pestañas (pedido propio y revisión en el móvil) ---------- */
+.pestanas {
+  display: flex;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  background: var(--color-bandeja);
+  border-radius: var(--radio-pastilla);
+  max-width: 100%;
+}
+.pestanas__boton {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0.35rem 0.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pastilla);
+  background: none;
+  color: var(--color-texto-suave);
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+  transition:
+    background-color var(--duracion) var(--curva),
+    color var(--duracion) var(--curva);
+}
+.pestanas__boton:hover {
+  color: var(--color-texto);
+}
+.pestanas__boton[aria-selected='true'] {
+  background: var(--color-superficie);
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* Con el dedo, pestañas y botón del archivo de 44px de alto */
+@media (pointer: coarse) {
+  .pestanas__boton,
+  .campo__archivo::file-selector-button {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Tarjetas de los pedidos de ejemplo ---------- */
+.ejemplos {
+  display: grid;
+  gap: var(--esp-4);
+}
+.ejemplos__lista {
+  display: grid;
+  gap: var(--esp-3);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40em) {
+  .ejemplos__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 60em) {
+  .ejemplos__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ejemplos__lista > li {
+  display: flex;
+}
+.tarjeta-ejemplo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  width: 100%;
+  min-height: 100%;
+  padding: var(--esp-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-m);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-tarjeta);
+  text-align: left;
+  transition:
+    border-color var(--duracion) var(--curva),
+    box-shadow var(--duracion) var(--curva);
+}
+.tarjeta-ejemplo:hover {
+  border-color: var(--color-acento-borde);
+  box-shadow: var(--sombra-elevada);
+}
+.tarjeta-ejemplo__cliente {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tarjeta-ejemplo__especial {
+  font-size: var(--fs-pequeno);
+  color: var(--color-texto-suave);
+  line-height: 1.45;
+}
+
+/* ---------- Pedido propio ---------- */
+.propio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+  padding: var(--esp-5) var(--esp-4);
+  min-width: 0;
+}
+@media (min-width: 40em) {
+  .propio {
+    padding: var(--esp-6);
+  }
+}
+.propio__avisos {
+  display: grid;
+  gap: var(--esp-3);
+}
+.propio__pista {
+  font-size: var(--fs-pequeno);
+  color: var(--color-texto-suave);
+  max-width: var(--ancho-texto);
+}
+.propio .pestanas {
+  max-width: 28rem;
+}
+.propio__panel[hidden] {
+  display: none;
+}
+.propio__texto {
+  min-height: 9rem;
+}
+.propio__archivo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-top: var(--esp-2);
+  font-size: var(--fs-pequeno);
+  overflow-wrap: anywhere;
+}
+.propio__archivo[hidden] {
+  display: none;
+}
+.propio__enviar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-4);
+}
+.propio__enviar .campo__ayuda {
+  margin: 0;
+}
+.propio__estado:empty,
+.propio__error:empty {
+  display: none;
+}
+.propio__estado,
+.revision__estado-ia {
+  font-size: var(--fs-pequeno);
+  color: var(--color-texto-suave);
+}
+
+/* ---------- Revisión: cabecera ---------- */
+.revision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+  min-width: 0;
+  scroll-margin-top: calc(-1 * var(--esp-7)); /* al abrirla queda justo debajo de la cabecera fija */
+}
+.revision__cabecera {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-3);
+  align-items: start;
+}
+@media (min-width: 60em) {
+  .revision__cabecera {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 22rem);
+    gap: var(--esp-5);
+  }
+}
+.revision__cabecera > .boton {
+  justify-self: start;
+}
+.revision__origen {
+  display: grid;
+  gap: var(--esp-2);
+  justify-items: start;
+  min-width: 0;
+}
+.revision__origen [hidden],
+.revision__estado-ia:empty,
+.revision__error-ia:empty {
+  display: none;
+}
+.revision__etiqueta .etiqueta {
+  white-space: normal;
+}
+.revision__tardado {
+  font-size: var(--fs-pequeno);
+}
+.revision__ia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-1) var(--esp-3);
+}
+.revision__ia .campo__ayuda {
+  margin: 0;
+}
+.revision__error-ia {
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+  color: var(--color-no-encuentro);
+}
+.revision__cliente {
+  display: grid;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+.revision__cliente:empty {
+  display: none;
+}
+.revision__cliente-nombre {
+  font-weight: 600;
+}
+.revision__cliente--pendiente {
+  padding: var(--esp-3);
+  border: 1px solid var(--color-dudo-borde);
+  border-radius: var(--radio-m);
+  background: var(--color-dudo-fondo);
+}
+.revision__cliente-aviso {
+  font-weight: 600;
+  color: var(--color-dudo);
+}
+.revision__cliente .campo__ayuda {
+  margin: 0;
+}
+
+/* Pestañas de la revisión: solo en el móvil */
+.pestanas--revision {
+  position: sticky;
+  top: calc(var(--alto-cabecera) + var(--esp-2));
+  z-index: 3;
+  box-shadow: 0 0 0 var(--esp-2) var(--color-fondo);
+}
+@media (min-width: 60em) {
+  .pestanas--revision {
+    display: none;
+  }
+}
+
+/* ---------- Revisión: cuerpo ---------- */
+.revision__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+  min-width: 0;
+}
+.revision__panel {
+  min-width: 0;
+}
+.revision__panel[hidden] {
+  display: none;
+}
+@media (min-width: 60em) {
+  .revision__cuerpo {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'original lineas'
+      'original respuesta'
+      'original aprobar';
+    gap: var(--esp-4) var(--esp-5);
+    align-items: start;
+  }
+  .revision__panel--original {
+    grid-area: original;
+  }
+  .revision__panel--lineas {
+    grid-area: lineas;
+  }
+  .revision__panel--respuesta {
+    grid-area: respuesta;
+  }
+  .revision__aprobar {
+    grid-area: aprobar;
+  }
+}
+.revision__panel--lineas,
+.revision__panel--respuesta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+  padding: var(--esp-4);
+  align-content: start;
+}
+@media (min-width: 40em) {
+  .revision__panel--lineas,
+  .revision__panel--respuesta {
+    padding: var(--esp-5);
+  }
+}
+.revision__titulo {
+  font-size: var(--fs-h3);
+}
+.revision__titulo:focus,
+.aprobado__titular:focus {
+  outline: none;
+}
+.revision__titulo:focus-visible,
+.aprobado__titular:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 4px;
+}
+
+/* Botón de aprobar: fijo abajo mientras se ve la revisión */
+.revision__aprobar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: var(--esp-3) 0 calc(var(--esp-3) + env(safe-area-inset-bottom, 0px));
+  background: var(--color-fondo);
+  box-shadow: 0 -1px 0 var(--color-borde);
+}
+.revision__aprobar[hidden] {
+  display: none;
+}
+.revision__aprobar .boton {
+  transition-duration: var(--duracion-estado);
+  transition-timing-function: ease-in-out;
+}
+@media (min-width: 60em) {
+  .revision__aprobar {
+    padding-top: var(--esp-3);
+    box-shadow: none;
+  }
+}
+/* Que el foco nunca quede tapado por la barra de aprobar ni por la cabecera fija */
+html:has(.herramienta [data-vista='revision']:not([hidden])) {
+  scroll-padding-bottom: calc(var(--alto-barra-aprobar) + var(--esp-4));
+  scroll-padding-top: calc(var(--alto-cabecera) + 4rem);
+}
+/* Móvil en horizontal: hay poca altura, así que las pestañas no se quedan fijas y la barra es más baja */
+@media (max-height: 30em) and (max-width: 59.99em) {
+  .pestanas--revision {
+    position: static;
+    box-shadow: none;
+  }
+  .revision__aprobar {
+    padding-top: var(--esp-2);
+    padding-bottom: calc(var(--esp-2) + env(safe-area-inset-bottom, 0px));
+  }
+  html:has(.herramienta [data-vista='revision']:not([hidden])) {
+    scroll-padding-top: calc(var(--alto-cabecera) + var(--esp-2));
+  }
+  /* Aquí no hay pestañas fijas que descontar: sin esto, la cabecera tapaba «Elegir otro pedido» */
+  .revision {
+    scroll-margin-top: 0;
+  }
+}
+
+/* ---------- Pedido original (sobre la bandeja gris) ---------- */
+.original {
+  min-width: 0;
+}
+.original__papel {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: var(--esp-3);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-s);
+  box-shadow: var(--sombra-elevada);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 40em) {
+  .original__papel {
+    padding: var(--esp-5);
+  }
+}
+.original__papel--whatsapp {
+  border-radius: var(--radio-m);
+}
+.original__meta {
+  display: grid;
+  gap: var(--esp-1);
+  margin-bottom: var(--esp-4);
+  padding-bottom: var(--esp-3);
+  border-bottom: 1px solid var(--color-borde);
+  font-size: var(--fs-pequeno);
+}
+.original__meta:empty {
+  display: none;
+}
+.original__meta > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--esp-2);
+}
+.original__meta dt {
+  color: var(--color-texto-suave);
+}
+.original__meta dd {
+  margin: 0;
+  font-weight: 500;
+}
+.original__meta--suelta {
+  margin-bottom: var(--esp-3);
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.original__texto {
+  white-space: pre-wrap;
+  font-family: var(--fuente-mono);
+  font-size: var(--fs-pequeno);
+  line-height: 1.65;
+}
+.original__foto .imagen {
+  max-width: 30rem;
+  margin-inline: auto;
+  box-shadow: var(--sombra-elevada);
+}
+.original__foto-propia {
+  max-width: 100%;
+  max-height: 70vh;
+  margin-inline: auto;
+  border-radius: var(--radio-s);
+  box-shadow: var(--sombra-elevada);
+}
+
+/* Páginas del PDF que sube el visitante (visor-pdf.ts) */
+.original__hoja-pdf {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radio-s);
+  box-shadow: var(--sombra-elevada);
+}
+/* Más sitio para el PDF: la bandeja casi no deja margen y, en el ordenador, la revisión se ensancha
+   por los lados y la columna de la izquierda crece. */
+.revision--pdf .revision__panel--original .bandeja-marco {
+  padding: var(--esp-2);
+}
+.revision--pdf .revision__panel--original .bandeja-marco__cabecera {
+  padding: var(--esp-2) var(--esp-2) 0;
+}
+.revision--pdf .revision__panel--original .bandeja {
+  padding: var(--esp-2);
+}
+@media (min-width: 60em) {
+  .revision--pdf {
+    --ancho-pdf: max(100%, min(100vw - 2 * var(--margen-lateral) - 1rem, 90rem));
+    width: var(--ancho-pdf);
+    margin-inline: calc((100% - var(--ancho-pdf)) / 2);
+  }
+  .revision--pdf .revision__cuerpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(34.5rem, 100% - 37.5rem, 46.75rem));
+  }
+}
+/* La hoja nunca mide menos de 33,5rem: así la letra se lee. Donde no cabe (móvil), se desliza de lado
+   dentro de su recuadro, sin mover la página. */
+.original__paginas {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--radio-s);
+}
+/* Toda la página es el botón que la abre en grande */
+.original__ampliar {
+  display: block;
+  width: 100%;
+  min-width: 33.5rem;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radio-s);
+  color: var(--color-acento);
+  font: inherit;
+  cursor: zoom-in;
+}
+.original__ampliar + .original__ampliar {
+  margin-top: var(--esp-4);
+}
+/* Se queda a la vista al deslizar la hoja de lado */
+.original__ampliar-texto {
+  display: block;
+  position: sticky;
+  left: 0;
+  width: fit-content;
+  padding: var(--esp-1) var(--esp-2) var(--esp-2);
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.original__ampliar:hover .original__ampliar-texto {
+  color: var(--color-acento-hover);
+}
+
+/* ---------- Ventana con las páginas en grande (ventana-hoja.ts) ---------- */
+html:has(.ventana-hoja[open]) {
+  overflow: hidden;
+}
+.ventana-hoja {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-bandeja);
+  border: 0;
+  color: var(--color-texto);
+  transition: none;
+}
+.ventana-hoja::backdrop {
+  background: rgb(29 30 30 / 0.55);
+}
+.ventana-hoja__marco {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ventana-hoja__barra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  padding: var(--esp-2) max(var(--esp-3), env(safe-area-inset-right)) var(--esp-2) max(var(--esp-3), env(safe-area-inset-left));
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+/* En pantallas estrechas no cabe el nombre del archivo: se queda para el lector de pantalla */
+.ventana-hoja__titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ventana-hoja__zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+}
+.ventana-hoja__zoom .boton {
+  min-width: 44px;
+  padding-inline: var(--esp-2);
+  font-size: var(--fs-medio);
+}
+.ventana-hoja__nivel {
+  min-width: 4rem;
+  font-size: var(--fs-pequeno);
+  text-align: center;
+}
+.ventana-hoja__zona {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--esp-2);
+  padding-bottom: max(var(--esp-2), env(safe-area-inset-bottom));
+}
+.ventana-hoja__zona:focus-visible {
+  outline-offset: -3px;
+}
+.ventana-hoja__pagina {
+  display: block;
+  width: calc(min(100%, 56rem) * var(--zoom, 1));
+  max-width: none;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radio-s);
+  box-shadow: var(--sombra-elevada);
+  cursor: zoom-in;
+  /* Sin esto, con prefers-reduced-motion el ancho cambia un instante tarde y el zoom no se queda donde se pulsa */
+  transition: none;
+}
+.ventana-hoja__zona--ampliada .ventana-hoja__pagina {
+  cursor: zoom-out;
+}
+.ventana-hoja__pagina + .ventana-hoja__pagina {
+  margin-top: var(--esp-4);
+}
+@media (min-width: 40em) {
+  .ventana-hoja__titulo {
+    position: static;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    clip-path: none;
+    font-weight: 500;
+    text-overflow: ellipsis;
+  }
+  .ventana-hoja__zona {
+    padding: var(--esp-4);
+  }
+}
+/* En el ordenador deja ver un poco de la página por detrás */
+@media (min-width: 60em) and (min-height: 37.5em) {
+  .ventana-hoja {
+    width: min(72rem, 100% - 4rem);
+    height: calc(100dvh - 3rem);
+    margin: auto;
+    border-radius: var(--radio-m);
+  }
+}
+
+/* Hoja de pedido en PDF de E3 */
+.hoja-pdf {
+  font-size: var(--fs-pequeno);
+}
+.hoja-pdf__tienda {
+  font-size: var(--fs-medio);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.hoja-pdf__poblacion {
+  color: var(--color-texto-suave);
+}
+.hoja-pdf__datos {
+  margin-top: var(--esp-3);
+  font-family: var(--fuente-mono);
+  font-size: var(--fs-mini);
+}
+.hoja-pdf__tabla {
+  margin-top: var(--esp-4);
+}
+.hoja-pdf__tabla th {
+  padding: var(--esp-1) 0;
+  border-bottom: 2px solid var(--color-texto);
+  font-weight: 600;
+  text-align: left;
+}
+.hoja-pdf__tabla td {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--color-borde);
+  vertical-align: top;
+}
+.hoja-pdf__cantidad {
+  width: 5rem;
+  text-align: right !important;
+  font-family: var(--fuente-mono);
+}
+.hoja-pdf__pie {
+  margin-top: var(--esp-4);
+}
+
+/* ---------- Líneas del pedido ---------- */
+.lineas {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lineas__cabecera {
+  display: none;
+}
+.linea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-m);
+  background: var(--color-superficie);
+  min-width: 0;
+  overflow-wrap: anywhere; /* un texto larguísimo sin espacios no ensancha la página */
+}
+.linea:focus {
+  outline: none;
+}
+.linea:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+.linea.linea--dudo {
+  border-color: var(--color-dudo-borde);
+  background: var(--color-dudo-fondo);
+}
+.linea.linea--no-encuentro {
+  border-color: var(--color-no-encuentro-borde);
+  background: var(--color-no-encuentro-fondo);
+}
+/* Las líneas se vuelven a dibujar con cada cambio, así que una transición normal no se vería: la línea que
+   cambia de estado lleva en data-desde el estado anterior y el color parte de ahí (herramienta.ts, aplicar). */
+.linea[data-desde],
+.linea[data-desde] .estado {
+  animation: linea-desde var(--duracion-estado) ease-in-out;
+}
+.linea[data-desde='segura'] {
+  --desde-fondo: var(--color-superficie);
+  --desde-borde: var(--color-borde);
+}
+.linea[data-desde='segura'] .estado {
+  --desde-fondo: var(--color-segura-fondo);
+  --desde-borde: var(--color-segura-borde);
+}
+.linea[data-desde='dudo'] {
+  --desde-fondo: var(--color-dudo-fondo);
+  --desde-borde: var(--color-dudo-borde);
+}
+.linea[data-desde='noEncuentro'] {
+  --desde-fondo: var(--color-no-encuentro-fondo);
+  --desde-borde: var(--color-no-encuentro-borde);
+}
+@keyframes linea-desde {
+  from {
+    background-color: var(--desde-fondo);
+    border-color: var(--desde-borde);
+  }
+}
+.linea__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'estado estado estado'
+    'pidio pidio pidio'
+    'producto producto producto'
+    'cantidad precio importe';
+  gap: var(--esp-2) var(--esp-3);
+  min-width: 0;
+}
+.linea__celda {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.linea__celda--pidio {
+  grid-area: pidio;
+}
+.linea__celda--producto {
+  grid-area: producto;
+}
+.linea__celda--cantidad {
+  grid-area: cantidad;
+}
+.linea__celda--precio {
+  grid-area: precio;
+}
+.linea__celda--importe {
+  grid-area: importe;
+}
+.linea__celda--estado {
+  grid-area: estado;
+}
+.linea__etiqueta {
+  font-size: var(--fs-mini);
+  font-weight: 500;
+  color: var(--color-texto-suave);
+}
+.linea__celda--estado .linea__etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.linea__celda--pidio .linea__valor {
+  font-family: var(--fuente-mono);
+  font-size: var(--fs-pequeno);
+}
+.linea__ref {
+  display: inline-block;
+  font-size: var(--fs-mini);
+  color: var(--color-texto-suave);
+}
+.linea__nombre {
+  font-weight: 500;
+}
+.linea__celda--importe .linea__valor {
+  font-weight: 600;
+}
+.linea__celda--cantidad .linea__valor,
+.linea__celda--precio .linea__valor,
+.linea__celda--importe .linea__valor {
+  font-size: var(--fs-pequeno);
+}
+.linea__valor--texto {
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+  color: var(--color-texto-suave);
+}
+.linea__motivos {
+  display: grid;
+  gap: var(--esp-2);
+}
+.linea__motivo {
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+  color: var(--color-dudo);
+}
+.linea--no-encuentro .linea__motivos {
+  color: var(--color-no-encuentro);
+}
+.linea__ayuda {
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+}
+.linea__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-2);
+  padding: var(--esp-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-s);
+  background: var(--color-superficie);
+}
+.linea__panel .campo__control {
+  scroll-margin-bottom: 6rem; /* que se vea también lo que sale debajo: el aviso de error o los resultados */
+}
+.linea__opciones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anadir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-2);
+  justify-items: start;
+  margin-top: var(--esp-3);
+  overflow-wrap: anywhere;
+}
+.anadir[hidden],
+.anadir [hidden] {
+  display: none;
+}
+.anadir .linea__panel {
+  width: 100%;
+}
+.linea__resultados:empty {
+  display: none;
+}
+.opcion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'ref precio'
+    'nombre nombre';
+  gap: 0 var(--esp-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-s);
+  background: var(--color-superficie);
+  color: var(--color-texto); /* dentro de una línea roja no hereda el rojo */
+  text-align: left;
+  transition:
+    border-color var(--duracion) var(--curva),
+    background-color var(--duracion) var(--curva);
+}
+.opcion:hover {
+  border-color: var(--color-acento);
+  background: var(--color-acento-suave);
+}
+.opcion[aria-pressed='true'] {
+  border-color: var(--color-acento);
+  background: var(--color-acento-suave);
+}
+.opcion__ref {
+  grid-area: ref;
+  font-size: var(--fs-mini);
+  color: var(--color-texto-suave);
+}
+.opcion__nombre {
+  grid-area: nombre;
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+}
+.opcion__precio {
+  grid-area: precio;
+  font-size: var(--fs-pequeno);
+}
+.cantidad-editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  align-items: center;
+}
+.cantidad-editor__campo {
+  width: 7rem;
+  flex: none;
+}
+.linea__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+.linea--quitada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2) var(--esp-3);
+  padding-block: var(--esp-3);
+  background: var(--color-fondo);
+  border-style: dashed;
+}
+.linea__quitada {
+  min-width: 0;
+  font-size: var(--fs-pequeno);
+  overflow-wrap: anywhere;
+}
+
+/* Ordenador: la lista se ve como una tabla con su fila de cabecera. Para que quepa en la columna
+   derecha, «Lo que pidió» va encima de «Producto» en la primera columna (con su encabezado igual) y, si
+   la columna mide menos de 43,5rem, «Estado» va debajo de los números: con 6 columnas el producto se quedaba
+   sin sitio. Se mira el ancho de la columna y no el de la pantalla, porque con un PDF propio es más estrecha. */
+@media (min-width: 60em) {
+  .lineas__cabecera,
+  .linea__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6.5rem 4.75rem 5.75rem;
+    grid-template-areas:
+      'pidio cantidad precio importe'
+      'producto estado estado estado';
+    gap: var(--esp-1) var(--esp-3);
+    align-items: start;
+  }
+  .lineas__cabecera {
+    padding: 0 var(--esp-4) var(--esp-2);
+    border-bottom: 1px solid var(--color-borde);
+    font-size: var(--fs-mini);
+    font-weight: 500;
+    color: var(--color-texto-suave);
+    gap: 0 var(--esp-3);
+  }
+  .lineas__columna--0 { grid-area: pidio; }
+  .lineas__columna--1 { grid-area: producto; }
+  .lineas__columna--2 { grid-area: cantidad; }
+  .lineas__columna--3 { grid-area: precio; }
+  .lineas__columna--4 { grid-area: importe; }
+  .lineas__columna--5 { grid-area: estado; }
+  .lineas__columna--2,
+  .lineas__columna--3,
+  .lineas__columna--4 {
+    align-self: end;
+    text-align: right;
+  }
+  .lineas__columna--5,
+  .linea__celda--estado {
+    justify-self: end;
+  }
+  .lineas {
+    gap: var(--esp-2);
+    margin-top: var(--esp-2);
+  }
+  .linea {
+    padding: var(--esp-3) var(--esp-4);
+  }
+  .linea__etiqueta {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .linea__celda--pidio .linea__valor {
+    font-size: var(--fs-mini);
+    color: var(--color-texto-suave);
+  }
+  .linea__celda--cantidad,
+  .linea__celda--precio,
+  .linea__celda--importe {
+    text-align: right;
+  }
+  .linea__celda--cantidad .linea__valor,
+  .linea__celda--precio .linea__valor,
+  .linea__celda--importe .linea__valor {
+    font-size: var(--fs-pequeno);
+  }
+}
+@media (min-width: 60em) {
+  .revision__panel--lineas {
+    container: lineas / inline-size;
+  }
+  @container lineas (min-width: 43.5rem) {
+    .lineas__cabecera,
+    .linea__fila {
+      grid-template-columns: minmax(0, 1fr) 6.5rem 4.75rem 5.75rem 9rem;
+      grid-template-areas:
+        'pidio cantidad precio importe estado'
+        'producto cantidad precio importe estado';
+    }
+    .lineas__columna--5,
+    .linea__celda--estado {
+      justify-self: start;
+    }
+    .lineas__columna--5 {
+      align-self: end;
+    }
+  }
+}
+
+/* ---------- Totales ---------- */
+.totales {
+  display: grid;
+  gap: var(--esp-2);
+  padding-top: var(--esp-3);
+  border-top: 1px solid var(--color-borde);
+}
+.totales[hidden] {
+  display: none;
+}
+.totales__lista {
+  display: grid;
+  gap: var(--esp-1);
+  margin: 0;
+  max-width: 22rem;
+  margin-left: auto;
+  width: 100%;
+}
+.totales__fila {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
+.totales__fila dt {
+  color: var(--color-texto-suave);
+}
+.totales__fila dd {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.totales__fila--total {
+  margin-top: var(--esp-1);
+  padding-top: var(--esp-2);
+  border-top: 1px solid var(--color-borde);
+  font-size: var(--fs-medio);
+  font-weight: 600;
+}
+.totales__fila--total dt {
+  color: var(--color-texto);
+}
+.totales .campo__ayuda {
+  text-align: right;
+}
+
+/* ---------- Respuesta al cliente ---------- */
+.borrador {
+  min-height: 14rem;
+  font-size: var(--fs-pequeno);
+  line-height: 1.6;
+}
+/* Con menos de 16px, el iPhone amplía la página al tocar el campo */
+@media (max-width: 59.99em), (pointer: coarse) {
+  .borrador {
+    font-size: var(--fs-base);
+  }
+}
+.borrador__nota[hidden],
+.revision__sin-respuesta[hidden],
+[data-respuesta-editor][hidden] {
+  display: none;
+}
+.borrador__nota {
+  color: var(--color-acento);
+  font-weight: 500;
+}
+
+/* Avisos dentro de la revisión (ilegible / no es pedido) */
+.aviso__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: var(--esp-3);
+}
+
+/* ---------- Después de aprobar (una sola columna) ---------- */
+.aprobado {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--esp-5) var(--esp-4);
+  min-width: 0;
+}
+@media (min-width: 40em) {
+  .aprobado {
+    padding: var(--esp-6);
+  }
+}
+.aprobado__titular {
+  font-size: var(--fs-h3);
+}
+.aprobado__numero-texto {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.aprobado__numero .campo__ayuda {
+  margin: 0;
+}
+.aprobado__cliente {
+  font-weight: 600;
+}
+.aprobado__tabla {
+  font-size: var(--fs-pequeno);
+}
+.aprobado__tabla th {
+  padding: var(--esp-2) var(--esp-2) var(--esp-2) 0;
+  border-bottom: 1px solid var(--color-borde-fuerte);
+  font-size: var(--fs-mini);
+  font-weight: 500;
+  color: var(--color-texto-suave);
+  text-align: left;
+}
+.aprobado__tabla td {
+  padding: var(--esp-2) var(--esp-2) var(--esp-2) 0;
+  border-bottom: 1px solid var(--color-borde);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.aprobado__tabla td .mono {
+  white-space: nowrap;
+}
+.aprobado__tabla .a-la-derecha {
+  text-align: right;
+  white-space: nowrap;
+}
+.aprobado__etiqueta {
+  display: none;
+}
+.aprobado__subtitulo {
+  margin-bottom: var(--esp-2);
+  font-size: var(--fs-base);
+}
+.aprobado__borrador-texto {
+  padding: var(--esp-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-s);
+  background: var(--color-fondo);
+  font-size: var(--fs-pequeno);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Móvil: cada línea aprobada en un bloque, con su etiqueta, para no mover la página de lado */
+@media (max-width: 39.99em) {
+  .aprobado__tabla,
+  .aprobado__tabla tbody,
+  .aprobado__tabla tr,
+  .aprobado__tabla td {
+    display: block;
+  }
+  .aprobado__tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .aprobado__tabla tr {
+    padding: var(--esp-2) 0;
+    border-bottom: 1px solid var(--color-borde);
+  }
+  .aprobado__tabla td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--esp-3);
+    padding: 0.15rem 0;
+    border: 0;
+  }
+  .aprobado__tabla td .aprobado__etiqueta {
+    display: inline;
+    color: var(--color-texto-suave);
+    flex: none;
+  }
+  .aprobado__tabla td:nth-child(2) {
+    text-align: right;
+  }
+  .aprobado__tabla .a-la-derecha {
+    white-space: normal;
+  }
+}
+
+/* Letra del navegador muy grande en un móvil: pestañas en varias filas y sin nada fijo (taparía el contenido) */
+@media (max-width: 19em) {
+  .pestanas {
+    flex-wrap: wrap;
+    border-radius: var(--radio-m);
+  }
+  .pestanas__boton {
+    flex-basis: auto;
+  }
+  .pestanas--revision,
+  .revision__aprobar {
+    position: static;
+  }
+  .cantidad-editor__campo {
+    max-width: 100%;
+  }
+  .linea__fila {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'estado' 'pidio' 'producto' 'cantidad' 'precio' 'importe';
+  }
+  .opcion {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'ref' 'nombre' 'precio';
+  }
+}

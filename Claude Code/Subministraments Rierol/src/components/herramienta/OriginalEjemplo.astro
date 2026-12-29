@@ -1,0 +1,57 @@
+---
+// Contenido de la columna «Pedido original» de un pedido de ejemplo, tal como lo envió el cliente
+// (CONTENIDO.md 5.2). Se pinta dentro de un <template> y el script lo copia en la bandeja al cargar el ejemplo.
+//   - correo: «De: {nombre} <{correo}>», «Asunto: …» y el texto.
+//   - whatsapp y foto: «De: {nombre} · {teléfono}» (E7: solo el teléfono, no es cliente).
+//   - pdf (E3): la hoja, sin línea «De:».
+import Imagen from '@/components/Imagen.astro'
+import HojaPdf from './HojaPdf.astro'
+import type { PedidoEjemplo } from '@/data/pedidos-ejemplo'
+
+interface Props {
+  pedido: PedidoEjemplo
+}
+const { pedido } = Astro.props
+const r = pedido.remitente
+
+// Etiquetas «De:» y «Asunto:» tal como aparecen en CONTENIDO.md 5.2.
+let de: string | null = null
+if (pedido.canal === 'correo') de = `${r.nombre} <${r.correo}>`
+else if (pedido.canal !== 'pdf') de = pedido.cliente ? `${r.nombre} · ${r.telefono}` : (r.telefono ?? null)
+---
+
+{
+  pedido.canal === 'pdf' && pedido.pdf ? (
+    <HojaPdf pdf={pedido.pdf} />
+  ) : pedido.canal === 'foto' && pedido.foto ? (
+    <div class="original__foto">
+      {de && (
+        <dl class="original__meta original__meta--suelta">
+          <div>
+            <dt>De:</dt>
+            <dd>{de}</dd>
+          </div>
+        </dl>
+      )}
+      <Imagen src={pedido.foto.src} alt={pedido.foto.alt} ajuste="contain" sizes="(min-width: 60em) 36rem, 100vw" />
+    </div>
+  ) : (
+    <div class:list={['original__papel', { 'original__papel--whatsapp': pedido.canal === 'whatsapp' }]}>
+      <dl class="original__meta">
+        {de && (
+          <div>
+            <dt>De:</dt>
+            <dd>{de}</dd>
+          </div>
+        )}
+        {pedido.asunto && (
+          <div>
+            <dt>Asunto:</dt>
+            <dd>{pedido.asunto}</dd>
+          </div>
+        )}
+      </dl>
+      <p class="original__texto">{pedido.texto}</p>
+    </div>
+  )
+}

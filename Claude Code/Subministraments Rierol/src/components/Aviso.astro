@@ -1,0 +1,55 @@
+---
+// Caja de aviso (p. ej. «No subas datos reales: esto es una demo», «No se ha guardado ni enviado nada»,
+// «Esta parte es orientativa y no es asesoramiento legal», errores de la herramienta).
+//
+// Uso:
+//   <Aviso>{T.herramienta.propio.aviso}</Aviso>
+//   <Aviso tipo="error" titulo={T.errores.ilegible.titulo}>…</Aviso>
+//
+// Props:
+//   tipo    'info' (gris, por defecto) · 'atencion' (borde azul petróleo) · 'error' (borde rojo, sin fondo rojo
+//           para no confundirlo con una línea «No lo encuentro").
+//   titulo  Frase en negrita al principio (opcional).
+//   rol     'status' o 'alert' si el aviso aparece de repente y debe leerse (opcional).
+//   class   Clases extra.
+// En scripts del navegador: <div class="aviso aviso--error">…</div>.
+interface Props {
+  tipo?: 'info' | 'atencion' | 'error'
+  titulo?: string
+  rol?: 'status' | 'alert'
+  class?: string
+}
+const { tipo = 'info', titulo, rol, class: clase } = Astro.props
+---
+
+<div class:list={['aviso', `aviso--${tipo}`, clase]} role={rol}>
+  {titulo && <p class="aviso__titulo">{titulo}</p>}
+  <div class="aviso__texto"><slot /></div>
+</div>
+
+<style is:global>
+  .aviso {
+    padding: var(--esp-3) var(--esp-4);
+    border: 1px solid var(--color-borde);
+    border-left-width: 4px;
+    border-radius: var(--radio-s);
+    background: var(--color-superficie);
+    font-size: var(--fs-pequeno);
+  }
+  .aviso--info {
+    border-left-color: var(--color-borde-campo);
+  }
+  .aviso--atencion {
+    border-left-color: var(--color-acento);
+  }
+  .aviso--error {
+    border-left-color: var(--color-no-encuentro);
+  }
+  .aviso__titulo {
+    font-weight: 600;
+    color: var(--color-texto);
+  }
+  .aviso__titulo + .aviso__texto {
+    margin-top: var(--esp-1);
+  }
+</style>

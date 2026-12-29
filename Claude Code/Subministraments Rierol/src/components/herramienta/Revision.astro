@@ -1,0 +1,129 @@
+---
+// Pantalla de revisión (PRD, apartado 5; CONTENIDO.md 6 y 7). Es el armazón: el script herramienta.ts
+// rellena el pedido original, las líneas, los totales, el borrador y el botón de aprobar.
+//
+// Ordenador (≥ 960px): 2 columnas. Izquierda, el pedido original sobre la bandeja gris; derecha, las líneas
+// con sus totales, la respuesta al cliente y «Aprobar pedido».
+// Móvil: 3 pestañas (Original · Líneas · Respuesta), cada línea en una tarjeta, los totales al final de
+// «Líneas» y el botón de aprobar siempre visible abajo.
+import Bandeja from '@/components/Bandeja.astro'
+import Boton from '@/components/Boton.astro'
+import Etiqueta from '@/components/Etiqueta.astro'
+import { ETIQUETA_RESULTADO } from '@/data/lecturas-ejemplo'
+import { T, rellenar } from '@/data/textos'
+
+const R = T.revision
+const pestanas = [
+  { id: 'original', texto: R.pestanasMovil.original },
+  { id: 'lineas', texto: R.pestanasMovil.lineas },
+  { id: 'respuesta', texto: R.pestanasMovil.respuesta },
+] as const
+---
+
+<div class="revision" data-revision>
+  <div class="revision__cabecera">
+    <Boton variante="secundario" tamano="pequeno" data-volver>{R.volverEjemplos}</Boton>
+
+    <div class="revision__origen">
+      <p class="revision__etiqueta" data-origen-ejemplo><Etiqueta punto>{ETIQUETA_RESULTADO}</Etiqueta></p>
+      <p class="revision__tardado texto-suave" data-origen-tardado hidden></p>
+      <div class="revision__ia" data-ia-ejemplo>
+        <Boton variante="secundario" tamano="pequeno" data-pasar-ia aria-describedby="revision-nota-ia">
+          {T.herramienta.ejemplos.botonIA}
+        </Boton>
+        <p class="campo__ayuda" id="revision-nota-ia">{T.herramienta.ejemplos.notaBotonIA}</p>
+      </div>
+      <p class="revision__estado-ia" role="status" data-ia-estado></p>
+      <div class="revision__error-ia" role="alert" data-ia-error></div>
+    </div>
+
+    <div class="revision__cliente" data-cliente></div>
+  </div>
+
+  <div class="pestanas pestanas--revision" role="tablist" data-pestanas-revision>
+    {
+      pestanas.map((p) => (
+        <button
+          type="button"
+          role="tab"
+          id={`revision-pestana-${p.id}`}
+          class="pestanas__boton"
+          aria-selected={p.id === 'lineas' ? 'true' : 'false'}
+          aria-controls={`revision-panel-${p.id}`}
+          tabindex={p.id === 'lineas' ? 0 : -1}
+          data-pestana={p.id}
+        >
+          {p.texto}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="revision__cuerpo">
+    <div class="revision__panel revision__panel--original" id="revision-panel-original" data-panel-revision="original">
+      <Bandeja titulo={R.titulos.original} detalle={rellenar(R.canal, { canal: T.herramienta.canales.correo })}>
+        <div class="original" data-original></div>
+      </Bandeja>
+    </div>
+
+    <div class="revision__panel revision__panel--lineas tarjeta" id="revision-panel-lineas" data-panel-revision="lineas">
+      <h3 class="revision__titulo" id="revision-titulo-lineas" tabindex="-1">{R.titulos.lineas}</h3>
+      <div data-lineas></div>
+      <div class="anadir" data-anadir>
+        <Boton variante="secundario" tamano="pequeno" aria-expanded="false" aria-controls="anadir-panel" data-anadir-boton>{R.anadirLinea}</Boton>
+        <div class="linea__panel" id="anadir-panel" data-anadir-panel hidden>
+          <label class="campo__etiqueta" for="anadir-buscar">{R.buscador.etiqueta}</label>
+          <input type="search" id="anadir-buscar" class="campo__control" placeholder={R.buscador.ejemplo} autocomplete="off" spellcheck="false" data-anadir-buscar />
+          <div class="linea__resultados" data-anadir-resultados></div>
+        </div>
+      </div>
+      <div class="totales" data-totales>
+        <dl class="totales__lista">
+          <div class="totales__fila">
+            <dt>{R.totales.base}</dt>
+            <dd class="cifras" data-total="base"></dd>
+          </div>
+          <div class="totales__fila">
+            <dt>{R.totales.iva}</dt>
+            <dd class="cifras" data-total="iva"></dd>
+          </div>
+          <div class="totales__fila totales__fila--total">
+            <dt>{R.totales.total}</dt>
+            <dd class="cifras" data-total="total"></dd>
+          </div>
+        </dl>
+        <p class="campo__ayuda">{R.totales.nota}</p>
+      </div>
+    </div>
+
+    <div class="revision__panel revision__panel--respuesta tarjeta" id="revision-panel-respuesta" data-panel-revision="respuesta">
+      <h3 class="revision__titulo" id="revision-titulo-respuesta" tabindex="-1">{R.titulos.respuesta}</h3>
+      <div data-respuesta-editor>
+        <label class="campo__etiqueta" for="revision-borrador">{T.respuesta.encima}</label>
+        <textarea id="revision-borrador" class="campo__control borrador" rows="10" spellcheck="true" data-borrador></textarea>
+        <p class="campo__ayuda borrador__nota" id="revision-borrador-nota" data-borrador-nota hidden>{T.respuesta.cambiadoAMano}</p>
+      </div>
+      <p class="revision__sin-respuesta texto-suave" data-respuesta-no-pedido hidden>{T.errores.noEsPedido.respuesta}</p>
+    </div>
+
+    <div class="revision__aprobar" data-aprobar-barra>
+      <Boton ancho aria-disabled="true" data-aprobar>{R.aprobar.listo}</Boton>
+    </div>
+  </div>
+
+  {/* Páginas en grande del PDF subido (ventana-hoja.ts) */}
+  <dialog class="ventana-hoja" aria-labelledby="ventana-hoja-titulo" data-ventana-hoja>
+    <div class="ventana-hoja__marco">
+      <div class="ventana-hoja__barra">
+        <p class="ventana-hoja__titulo" id="ventana-hoja-titulo" data-hoja-titulo></p>
+        <div class="ventana-hoja__zoom">
+          <Boton variante="secundario" tamano="pequeno" aria-label={R.hoja.alejar} title={R.hoja.alejar} data-hoja-alejar><span aria-hidden="true">−</span></Boton>
+          <span class="ventana-hoja__nivel cifras" role="status" data-hoja-nivel></span>
+          <Boton variante="secundario" tamano="pequeno" aria-label={R.hoja.acercar} title={R.hoja.acercar} data-hoja-acercar><span aria-hidden="true">+</span></Boton>
+        </div>
+        <Boton variante="secundario" tamano="pequeno" autofocus data-hoja-cerrar>{R.hoja.cerrar}</Boton>
+      </div>
+      <div class="ventana-hoja__zona" role="region" aria-labelledby="ventana-hoja-titulo" tabindex="0" data-hoja-zona></div>
+    </div>
+  </dialog>
+</div>

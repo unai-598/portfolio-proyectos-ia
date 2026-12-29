@@ -1,0 +1,82 @@
+---
+// Páginas legales (aviso legal y privacidad). Textos: src/data/textos-legales.ts (CONTENIDO.md, apartado 12).
+//
+// Uso: <PaginaLegal titular="Aviso legal" texto={AVISO_LEGAL} />
+import { AUTOR, mailtoAutor } from '@/data/negocio'
+import { rellenar } from '@/data/textos'
+import type { TextoLegal } from '@/data/textos-legales'
+
+interface Props {
+  titular: string
+  texto: TextoLegal
+}
+const { titular, texto } = Astro.props
+
+const escapar = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const mailto = mailtoAutor()
+const correo = mailto ? `<a href="${escapar(mailto)}">${escapar(AUTOR.correo)}</a>` : escapar(AUTOR.correo)
+/** Marcas del autor, **negrita** y enlace a la AEPD. */
+const html = (t: string) =>
+  rellenar(escapar(t), { AUTOR_NOMBRE: escapar(AUTOR.nombre), AUTOR_CORREO: correo })
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace('(aepd.es)', '(<a href="https://www.aepd.es/">aepd.es</a>)')
+---
+
+<article class="contenedor legal">
+  <h1>{titular}</h1>
+  <div class="legal__texto">
+    {
+      texto.secciones.map((s) => (
+        <>
+          <h2>{s.titulo}</h2>
+          {s.bloques.map((b) =>
+            typeof b === 'string' ? (
+              <p set:html={html(b)} />
+            ) : (
+              <ul>
+                {b.map((punto) => (
+                  <li set:html={html(punto)} />
+                ))}
+              </ul>
+            ),
+          )}
+        </>
+      ))
+    }
+    <p class="legal__fecha">{texto.actualizacion}</p>
+  </div>
+</article>
+
+<style>
+  .legal {
+    padding-block: var(--esp-seccion) 0;
+  }
+  .legal h1 {
+    font-size: var(--fs-h2);
+    margin-bottom: var(--esp-5);
+  }
+  .legal__texto {
+    max-width: var(--ancho-texto);
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+  }
+  .legal__texto :global(h2) {
+    font-size: var(--fs-h3);
+    margin-top: var(--esp-5);
+  }
+  .legal__texto ul {
+    display: grid;
+    gap: var(--esp-3);
+    padding-left: 1.25em;
+    list-style: disc;
+  }
+  .legal__texto :global(a) {
+    overflow-wrap: anywhere;
+  }
+  .legal__fecha {
+    margin-top: var(--esp-5);
+    font-size: var(--fs-pequeno);
+    color: var(--color-texto-suave);
+  }
+</style>

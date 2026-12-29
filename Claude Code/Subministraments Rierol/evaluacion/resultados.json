@@ -1,0 +1,3019 @@
+{
+  "fecha": "2026-12-25",
+  "cambio": {
+    "usdEur": 0.935,
+    "fecha": "2026-12-24"
+  },
+  "modelos": [
+    {
+      "modelo": "gpt-5.4-mini",
+      "pedidos": [
+        {
+          "id": "P001",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2592,
+            "entradaCache": 0,
+            "salida": 580
+          }
+        },
+        {
+          "id": "P002",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2883,
+            "entradaCache": 0,
+            "salida": 508
+          }
+        },
+        {
+          "id": "P003",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 2444,
+            "entradaCache": 0,
+            "salida": 569
+          }
+        },
+        {
+          "id": "P004",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2773,
+            "entradaCache": 0,
+            "salida": 490
+          }
+        },
+        {
+          "id": "P005",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2405,
+            "entradaCache": 0,
+            "salida": 466
+          }
+        },
+        {
+          "id": "P006",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2509,
+            "entradaCache": 0,
+            "salida": 477
+          }
+        },
+        {
+          "id": "P007",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2782,
+            "entradaCache": 0,
+            "salida": 465
+          }
+        },
+        {
+          "id": "P008",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3291,
+            "entradaCache": 0,
+            "salida": 585
+          }
+        },
+        {
+          "id": "P009",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2883,
+            "entradaCache": 0,
+            "salida": 409
+          }
+        },
+        {
+          "id": "P010",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2316,
+            "entradaCache": 0,
+            "salida": 449
+          }
+        },
+        {
+          "id": "P011",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2663,
+            "entradaCache": 0,
+            "salida": 529
+          }
+        },
+        {
+          "id": "P012",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2165,
+            "entradaCache": 0,
+            "salida": 454
+          }
+        },
+        {
+          "id": "P013",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2169,
+            "entradaCache": 0,
+            "salida": 417
+          }
+        },
+        {
+          "id": "P014",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2172,
+            "entradaCache": 0,
+            "salida": 418
+          }
+        },
+        {
+          "id": "P015",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3033,
+            "entradaCache": 0,
+            "salida": 440
+          }
+        },
+        {
+          "id": "P016",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2623,
+            "entradaCache": 0,
+            "salida": 526
+          }
+        },
+        {
+          "id": "P017",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2792,
+            "entradaCache": 0,
+            "salida": 373
+          }
+        },
+        {
+          "id": "P018",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2794,
+            "entradaCache": 0,
+            "salida": 388
+          }
+        },
+        {
+          "id": "P019",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2715,
+            "entradaCache": 0,
+            "salida": 469
+          }
+        },
+        {
+          "id": "P020",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2133,
+            "entradaCache": 0,
+            "salida": 465
+          }
+        },
+        {
+          "id": "P021",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2565,
+            "entradaCache": 0,
+            "salida": 442
+          }
+        },
+        {
+          "id": "P022",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2344,
+            "entradaCache": 0,
+            "salida": 379
+          }
+        },
+        {
+          "id": "P023",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2728,
+            "entradaCache": 0,
+            "salida": 526
+          }
+        },
+        {
+          "id": "P024",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2086,
+            "entradaCache": 0,
+            "salida": 371
+          }
+        },
+        {
+          "id": "P025",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2558,
+            "entradaCache": 0,
+            "salida": 442
+          }
+        },
+        {
+          "id": "P026",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2904,
+            "entradaCache": 0,
+            "salida": 477
+          }
+        },
+        {
+          "id": "P027",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2467,
+            "entradaCache": 0,
+            "salida": 478
+          }
+        },
+        {
+          "id": "P028",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 3,
+          "verdesMal": 1,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 2310,
+            "entradaCache": 1280,
+            "salida": 336
+          }
+        },
+        {
+          "id": "P029",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2512,
+            "entradaCache": 0,
+            "salida": 476
+          }
+        },
+        {
+          "id": "P030",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2146,
+            "entradaCache": 0,
+            "salida": 399
+          }
+        },
+        {
+          "id": "P031",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2703,
+            "entradaCache": 0,
+            "salida": 451
+          }
+        },
+        {
+          "id": "P032",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 2,
+          "lineasCorrectas": 1,
+          "lineasVerdes": 1,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 2182,
+            "entradaCache": 0,
+            "salida": 299
+          }
+        },
+        {
+          "id": "P033",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2163,
+            "entradaCache": 0,
+            "salida": 505
+          }
+        },
+        {
+          "id": "P034",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 5,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 5,
+          "verdesMal": 1,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 3116,
+            "entradaCache": 0,
+            "salida": 622
+          }
+        },
+        {
+          "id": "P035",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 1744,
+            "entradaCache": 0,
+            "salida": 285
+          }
+        },
+        {
+          "id": "P036",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2177,
+            "entradaCache": 0,
+            "salida": 334
+          }
+        },
+        {
+          "id": "P037",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 925,
+            "entradaCache": 0,
+            "salida": 103
+          }
+        },
+        {
+          "id": "P038",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1997,
+            "entradaCache": 0,
+            "salida": 273
+          }
+        },
+        {
+          "id": "P039",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2041,
+            "entradaCache": 0,
+            "salida": 324
+          }
+        },
+        {
+          "id": "P040",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 910,
+            "entradaCache": 0,
+            "salida": 58
+          }
+        },
+        {
+          "id": "P041",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2202,
+            "entradaCache": 0,
+            "salida": 356
+          }
+        },
+        {
+          "id": "P042",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2478,
+            "entradaCache": 0,
+            "salida": 375
+          }
+        },
+        {
+          "id": "P043",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1952,
+            "entradaCache": 0,
+            "salida": 347
+          }
+        },
+        {
+          "id": "P044",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2197,
+            "entradaCache": 0,
+            "salida": 439
+          }
+        },
+        {
+          "id": "P045",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2583,
+            "entradaCache": 0,
+            "salida": 365
+          }
+        },
+        {
+          "id": "P046",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2526,
+            "entradaCache": 0,
+            "salida": 417
+          }
+        },
+        {
+          "id": "P047",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2425,
+            "entradaCache": 0,
+            "salida": 348
+          }
+        },
+        {
+          "id": "P048",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1938,
+            "entradaCache": 0,
+            "salida": 280
+          }
+        },
+        {
+          "id": "P049",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2130,
+            "entradaCache": 0,
+            "salida": 249
+          }
+        },
+        {
+          "id": "P050",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2237,
+            "entradaCache": 0,
+            "salida": 364
+          }
+        },
+        {
+          "id": "P051",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1928,
+            "entradaCache": 0,
+            "salida": 426
+          }
+        },
+        {
+          "id": "P052",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2176,
+            "entradaCache": 0,
+            "salida": 341
+          }
+        },
+        {
+          "id": "P053",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2031,
+            "entradaCache": 0,
+            "salida": 441
+          }
+        },
+        {
+          "id": "P054",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1664,
+            "entradaCache": 0,
+            "salida": 276
+          }
+        },
+        {
+          "id": "P055",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2126,
+            "entradaCache": 0,
+            "salida": 349
+          }
+        },
+        {
+          "id": "P056",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2419,
+            "entradaCache": 0,
+            "salida": 365
+          }
+        },
+        {
+          "id": "P057",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 3,
+          "verdesMal": 3,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 2273,
+            "entradaCache": 0,
+            "salida": 868
+          }
+        },
+        {
+          "id": "P058",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2154,
+            "entradaCache": 0,
+            "salida": 467
+          }
+        },
+        {
+          "id": "P059",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2597,
+            "entradaCache": 0,
+            "salida": 457
+          }
+        },
+        {
+          "id": "P060",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2055,
+            "entradaCache": 0,
+            "salida": 446
+          }
+        },
+        {
+          "id": "P061",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 883,
+            "entradaCache": 0,
+            "salida": 86
+          }
+        },
+        {
+          "id": "P062",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 882,
+            "entradaCache": 0,
+            "salida": 90
+          }
+        },
+        {
+          "id": "P063",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2038,
+            "entradaCache": 0,
+            "salida": 232
+          }
+        },
+        {
+          "id": "P064",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1981,
+            "entradaCache": 0,
+            "salida": 446
+          }
+        },
+        {
+          "id": "P065",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1837,
+            "entradaCache": 0,
+            "salida": 217
+          }
+        },
+        {
+          "id": "P066",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3218,
+            "entradaCache": 0,
+            "salida": 461
+          }
+        },
+        {
+          "id": "P067",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3072,
+            "entradaCache": 0,
+            "salida": 476
+          }
+        },
+        {
+          "id": "P068",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2791,
+            "entradaCache": 0,
+            "salida": 476
+          }
+        },
+        {
+          "id": "P069",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3220,
+            "entradaCache": 0,
+            "salida": 529
+          }
+        },
+        {
+          "id": "P070",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3804,
+            "entradaCache": 0,
+            "salida": 475
+          }
+        },
+        {
+          "id": "P071",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1960,
+            "entradaCache": 0,
+            "salida": 448
+          }
+        },
+        {
+          "id": "P072",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2131,
+            "entradaCache": 0,
+            "salida": 438
+          }
+        },
+        {
+          "id": "P073",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4107,
+            "entradaCache": 0,
+            "salida": 450
+          }
+        },
+        {
+          "id": "P074",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 7,
+          "lineasCorrectas": 7,
+          "lineasVerdes": 7,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3059,
+            "entradaCache": 0,
+            "salida": 656
+          }
+        },
+        {
+          "id": "P075",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2791,
+            "entradaCache": 0,
+            "salida": 441
+          }
+        },
+        {
+          "id": "P076",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4351,
+            "entradaCache": 0,
+            "salida": 528
+          }
+        },
+        {
+          "id": "P077",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3638,
+            "entradaCache": 0,
+            "salida": 521
+          }
+        },
+        {
+          "id": "P078",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2919,
+            "entradaCache": 0,
+            "salida": 347
+          }
+        },
+        {
+          "id": "P079",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2847,
+            "entradaCache": 0,
+            "salida": 509
+          }
+        },
+        {
+          "id": "P080",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2239,
+            "entradaCache": 0,
+            "salida": 400
+          }
+        },
+        {
+          "id": "P081",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 5,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 2,
+          "verdesMal": 1,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 3090,
+            "entradaCache": 0,
+            "salida": 583
+          }
+        },
+        {
+          "id": "P082",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2597,
+            "entradaCache": 0,
+            "salida": 379
+          }
+        },
+        {
+          "id": "P083",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2827,
+            "entradaCache": 0,
+            "salida": 497
+          }
+        },
+        {
+          "id": "P084",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2325,
+            "entradaCache": 0,
+            "salida": 324
+          }
+        },
+        {
+          "id": "P085",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 921,
+            "entradaCache": 0,
+            "salida": 73
+          }
+        },
+        {
+          "id": "P086",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4679,
+            "entradaCache": 2560,
+            "salida": 404
+          }
+        },
+        {
+          "id": "P087",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4669,
+            "entradaCache": 0,
+            "salida": 452
+          }
+        },
+        {
+          "id": "P088",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4455,
+            "entradaCache": 0,
+            "salida": 449
+          }
+        },
+        {
+          "id": "P089",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4668,
+            "entradaCache": 0,
+            "salida": 441
+          }
+        },
+        {
+          "id": "P090",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4463,
+            "entradaCache": 0,
+            "salida": 379
+          }
+        },
+        {
+          "id": "P091",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4473,
+            "entradaCache": 0,
+            "salida": 384
+          }
+        },
+        {
+          "id": "P092",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4240,
+            "entradaCache": 0,
+            "salida": 369
+          }
+        },
+        {
+          "id": "P093",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4407,
+            "entradaCache": 0,
+            "salida": 320
+          }
+        },
+        {
+          "id": "P094",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4900,
+            "entradaCache": 0,
+            "salida": 551
+          }
+        },
+        {
+          "id": "P095",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 1,
+          "lineasVerdes": 2,
+          "verdesMal": 1,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4434,
+            "entradaCache": 0,
+            "salida": 1065
+          }
+        },
+        {
+          "id": "P096",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4280,
+            "entradaCache": 0,
+            "salida": 1285
+          }
+        },
+        {
+          "id": "P097",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4493,
+            "entradaCache": 0,
+            "salida": 364
+          }
+        },
+        {
+          "id": "P098",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4517,
+            "entradaCache": 0,
+            "salida": 504
+          }
+        },
+        {
+          "id": "P099",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4240,
+            "entradaCache": 0,
+            "salida": 315
+          }
+        },
+        {
+          "id": "P100",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4633,
+            "entradaCache": 0,
+            "salida": 853
+          }
+        }
+      ]
+    },
+    {
+      "modelo": "gpt-5.4",
+      "pedidos": [
+        {
+          "id": "P001",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2656,
+            "entradaCache": 0,
+            "salida": 351
+          }
+        },
+        {
+          "id": "P002",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2887,
+            "entradaCache": 0,
+            "salida": 364
+          }
+        },
+        {
+          "id": "P003",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2442,
+            "entradaCache": 0,
+            "salida": 414
+          }
+        },
+        {
+          "id": "P004",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2769,
+            "entradaCache": 0,
+            "salida": 404
+          }
+        },
+        {
+          "id": "P005",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2405,
+            "entradaCache": 0,
+            "salida": 446
+          }
+        },
+        {
+          "id": "P006",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2509,
+            "entradaCache": 0,
+            "salida": 353
+          }
+        },
+        {
+          "id": "P007",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2782,
+            "entradaCache": 0,
+            "salida": 400
+          }
+        },
+        {
+          "id": "P008",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3324,
+            "entradaCache": 0,
+            "salida": 489
+          }
+        },
+        {
+          "id": "P009",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2883,
+            "entradaCache": 0,
+            "salida": 369
+          }
+        },
+        {
+          "id": "P010",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2316,
+            "entradaCache": 0,
+            "salida": 377
+          }
+        },
+        {
+          "id": "P011",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2643,
+            "entradaCache": 0,
+            "salida": 364
+          }
+        },
+        {
+          "id": "P012",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2165,
+            "entradaCache": 0,
+            "salida": 428
+          }
+        },
+        {
+          "id": "P013",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2169,
+            "entradaCache": 0,
+            "salida": 400
+          }
+        },
+        {
+          "id": "P014",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2170,
+            "entradaCache": 0,
+            "salida": 390
+          }
+        },
+        {
+          "id": "P015",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3029,
+            "entradaCache": 0,
+            "salida": 393
+          }
+        },
+        {
+          "id": "P016",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2624,
+            "entradaCache": 0,
+            "salida": 359
+          }
+        },
+        {
+          "id": "P017",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2792,
+            "entradaCache": 0,
+            "salida": 347
+          }
+        },
+        {
+          "id": "P018",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2792,
+            "entradaCache": 0,
+            "salida": 351
+          }
+        },
+        {
+          "id": "P019",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2715,
+            "entradaCache": 0,
+            "salida": 499
+          }
+        },
+        {
+          "id": "P020",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2134,
+            "entradaCache": 0,
+            "salida": 346
+          }
+        },
+        {
+          "id": "P021",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2565,
+            "entradaCache": 0,
+            "salida": 384
+          }
+        },
+        {
+          "id": "P022",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2344,
+            "entradaCache": 0,
+            "salida": 302
+          }
+        },
+        {
+          "id": "P023",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2727,
+            "entradaCache": 0,
+            "salida": 382
+          }
+        },
+        {
+          "id": "P024",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2086,
+            "entradaCache": 0,
+            "salida": 295
+          }
+        },
+        {
+          "id": "P025",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 4,
+          "verdesMal": 1,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 2558,
+            "entradaCache": 0,
+            "salida": 352
+          }
+        },
+        {
+          "id": "P026",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2898,
+            "entradaCache": 0,
+            "salida": 370
+          }
+        },
+        {
+          "id": "P027",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2467,
+            "entradaCache": 0,
+            "salida": 321
+          }
+        },
+        {
+          "id": "P028",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2310,
+            "entradaCache": 0,
+            "salida": 363
+          }
+        },
+        {
+          "id": "P029",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2512,
+            "entradaCache": 0,
+            "salida": 421
+          }
+        },
+        {
+          "id": "P030",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2146,
+            "entradaCache": 0,
+            "salida": 360
+          }
+        },
+        {
+          "id": "P031",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2703,
+            "entradaCache": 0,
+            "salida": 343
+          }
+        },
+        {
+          "id": "P032",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 2488,
+            "entradaCache": 0,
+            "salida": 533
+          }
+        },
+        {
+          "id": "P033",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2163,
+            "entradaCache": 0,
+            "salida": 337
+          }
+        },
+        {
+          "id": "P034",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 5,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 5,
+          "verdesMal": 1,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 3121,
+            "entradaCache": 2048,
+            "salida": 420
+          }
+        },
+        {
+          "id": "P035",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1834,
+            "entradaCache": 0,
+            "salida": 373
+          }
+        },
+        {
+          "id": "P036",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2177,
+            "entradaCache": 0,
+            "salida": 332
+          }
+        },
+        {
+          "id": "P037",
+          "canal": "correo",
+          "dificil": true,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 925,
+            "entradaCache": 0,
+            "salida": 70
+          }
+        },
+        {
+          "id": "P038",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1998,
+            "entradaCache": 0,
+            "salida": 242
+          }
+        },
+        {
+          "id": "P039",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2041,
+            "entradaCache": 0,
+            "salida": 283
+          }
+        },
+        {
+          "id": "P040",
+          "canal": "correo",
+          "dificil": false,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 910,
+            "entradaCache": 0,
+            "salida": 141
+          }
+        },
+        {
+          "id": "P041",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2200,
+            "entradaCache": 0,
+            "salida": 294
+          }
+        },
+        {
+          "id": "P042",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2474,
+            "entradaCache": 0,
+            "salida": 276
+          }
+        },
+        {
+          "id": "P043",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1952,
+            "entradaCache": 0,
+            "salida": 266
+          }
+        },
+        {
+          "id": "P044",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2197,
+            "entradaCache": 0,
+            "salida": 274
+          }
+        },
+        {
+          "id": "P045",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2583,
+            "entradaCache": 0,
+            "salida": 315
+          }
+        },
+        {
+          "id": "P046",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2526,
+            "entradaCache": 0,
+            "salida": 340
+          }
+        },
+        {
+          "id": "P047",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2425,
+            "entradaCache": 0,
+            "salida": 289
+          }
+        },
+        {
+          "id": "P048",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1938,
+            "entradaCache": 0,
+            "salida": 317
+          }
+        },
+        {
+          "id": "P049",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2128,
+            "entradaCache": 0,
+            "salida": 248
+          }
+        },
+        {
+          "id": "P050",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2237,
+            "entradaCache": 0,
+            "salida": 272
+          }
+        },
+        {
+          "id": "P051",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1928,
+            "entradaCache": 0,
+            "salida": 337
+          }
+        },
+        {
+          "id": "P052",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2176,
+            "entradaCache": 0,
+            "salida": 262
+          }
+        },
+        {
+          "id": "P053",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2033,
+            "entradaCache": 0,
+            "salida": 287
+          }
+        },
+        {
+          "id": "P054",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1663,
+            "entradaCache": 0,
+            "salida": 216
+          }
+        },
+        {
+          "id": "P055",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2125,
+            "entradaCache": 0,
+            "salida": 217
+          }
+        },
+        {
+          "id": "P056",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2412,
+            "entradaCache": 0,
+            "salida": 292
+          }
+        },
+        {
+          "id": "P057",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2273,
+            "entradaCache": 0,
+            "salida": 570
+          }
+        },
+        {
+          "id": "P058",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2155,
+            "entradaCache": 0,
+            "salida": 413
+          }
+        },
+        {
+          "id": "P059",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2600,
+            "entradaCache": 0,
+            "salida": 340
+          }
+        },
+        {
+          "id": "P060",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2054,
+            "entradaCache": 0,
+            "salida": 435
+          }
+        },
+        {
+          "id": "P061",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 883,
+            "entradaCache": 0,
+            "salida": 75
+          }
+        },
+        {
+          "id": "P062",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 882,
+            "entradaCache": 0,
+            "salida": 86
+          }
+        },
+        {
+          "id": "P063",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2038,
+            "entradaCache": 0,
+            "salida": 248
+          }
+        },
+        {
+          "id": "P064",
+          "canal": "whatsapp",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1982,
+            "entradaCache": 0,
+            "salida": 548
+          }
+        },
+        {
+          "id": "P065",
+          "canal": "whatsapp",
+          "dificil": false,
+          "lineas": 2,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1837,
+            "entradaCache": 0,
+            "salida": 248
+          }
+        },
+        {
+          "id": "P066",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3218,
+            "entradaCache": 0,
+            "salida": 407
+          }
+        },
+        {
+          "id": "P067",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3068,
+            "entradaCache": 0,
+            "salida": 444
+          }
+        },
+        {
+          "id": "P068",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2787,
+            "entradaCache": 0,
+            "salida": 393
+          }
+        },
+        {
+          "id": "P069",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2968,
+            "entradaCache": 0,
+            "salida": 516
+          }
+        },
+        {
+          "id": "P070",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3800,
+            "entradaCache": 0,
+            "salida": 359
+          }
+        },
+        {
+          "id": "P071",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 1960,
+            "entradaCache": 0,
+            "salida": 376
+          }
+        },
+        {
+          "id": "P072",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2132,
+            "entradaCache": 0,
+            "salida": 389
+          }
+        },
+        {
+          "id": "P073",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4104,
+            "entradaCache": 0,
+            "salida": 418
+          }
+        },
+        {
+          "id": "P074",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 7,
+          "lineasCorrectas": 7,
+          "lineasVerdes": 7,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3265,
+            "entradaCache": 0,
+            "salida": 542
+          }
+        },
+        {
+          "id": "P075",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2791,
+            "entradaCache": 0,
+            "salida": 414
+          }
+        },
+        {
+          "id": "P076",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4344,
+            "entradaCache": 0,
+            "salida": 472
+          }
+        },
+        {
+          "id": "P077",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 6,
+          "lineasCorrectas": 6,
+          "lineasVerdes": 6,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3639,
+            "entradaCache": 0,
+            "salida": 491
+          }
+        },
+        {
+          "id": "P078",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2920,
+            "entradaCache": 0,
+            "salida": 337
+          }
+        },
+        {
+          "id": "P079",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2850,
+            "entradaCache": 0,
+            "salida": 416
+          }
+        },
+        {
+          "id": "P080",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2235,
+            "entradaCache": 0,
+            "salida": 329
+          }
+        },
+        {
+          "id": "P081",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 1,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 3090,
+            "entradaCache": 0,
+            "salida": 658
+          }
+        },
+        {
+          "id": "P082",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2605,
+            "entradaCache": 0,
+            "salida": 326
+          }
+        },
+        {
+          "id": "P083",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 5,
+          "lineasCorrectas": 5,
+          "lineasVerdes": 5,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2842,
+            "entradaCache": 0,
+            "salida": 554
+          }
+        },
+        {
+          "id": "P084",
+          "canal": "pdf",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 2325,
+            "entradaCache": 0,
+            "salida": 355
+          }
+        },
+        {
+          "id": "P085",
+          "canal": "pdf",
+          "dificil": true,
+          "lineas": 0,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 921,
+            "entradaCache": 0,
+            "salida": 117
+          }
+        },
+        {
+          "id": "P086",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4679,
+            "entradaCache": 3968,
+            "salida": 313
+          }
+        },
+        {
+          "id": "P087",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4668,
+            "entradaCache": 0,
+            "salida": 523
+          }
+        },
+        {
+          "id": "P088",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 4,
+          "lineasCorrectas": 4,
+          "lineasVerdes": 4,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4458,
+            "entradaCache": 0,
+            "salida": 319
+          }
+        },
+        {
+          "id": "P089",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4668,
+            "entradaCache": 2560,
+            "salida": 276
+          }
+        },
+        {
+          "id": "P090",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4463,
+            "entradaCache": 0,
+            "salida": 287
+          }
+        },
+        {
+          "id": "P091",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4473,
+            "entradaCache": 0,
+            "salida": 265
+          }
+        },
+        {
+          "id": "P092",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4242,
+            "entradaCache": 0,
+            "salida": 274
+          }
+        },
+        {
+          "id": "P093",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4408,
+            "entradaCache": 0,
+            "salida": 321
+          }
+        },
+        {
+          "id": "P094",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4898,
+            "entradaCache": 0,
+            "salida": 580
+          }
+        },
+        {
+          "id": "P095",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 2,
+          "lineasVerdes": 1,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4377,
+            "entradaCache": 0,
+            "salida": 493
+          }
+        },
+        {
+          "id": "P096",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 0,
+          "lineasVerdes": 0,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 3134,
+            "entradaCache": 0,
+            "salida": 181
+          }
+        },
+        {
+          "id": "P097",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4497,
+            "entradaCache": 0,
+            "salida": 246
+          }
+        },
+        {
+          "id": "P098",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 4,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4205,
+            "entradaCache": 0,
+            "salida": 476
+          }
+        },
+        {
+          "id": "P099",
+          "canal": "foto",
+          "dificil": false,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 3,
+          "verdesMal": 0,
+          "perfecto": true,
+          "tokens": {
+            "entrada": 4240,
+            "entradaCache": 0,
+            "salida": 255
+          }
+        },
+        {
+          "id": "P100",
+          "canal": "foto",
+          "dificil": true,
+          "lineas": 3,
+          "lineasCorrectas": 3,
+          "lineasVerdes": 2,
+          "verdesMal": 0,
+          "perfecto": false,
+          "tokens": {
+            "entrada": 4635,
+            "entradaCache": 0,
+            "salida": 464
+          }
+        }
+      ]
+    }
+  ]
+}

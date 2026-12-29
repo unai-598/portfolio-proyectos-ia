@@ -1,0 +1,39 @@
+---
+// Hoja de pedido en PDF de E3 (CONTENIDO.md 5.2), pintada en HTML sobre la bandeja gris para que se lea
+// bien en el móvil y con lector de pantalla. El PDF de verdad (el que se envía a la IA con «Pasarlo ahora
+// por la IA») lo genera `npm run pdf-e3` con los mismos datos: public/media/demo/e3-hoja-malagrida.pdf.
+import type { PedidoEjemplo } from '@/data/pedidos-ejemplo'
+
+interface Props {
+  pdf: NonNullable<PedidoEjemplo['pdf']>
+}
+const { pdf } = Astro.props
+const [tienda, poblacion, ...resto] = pdf.cabecera.split(' · ')
+---
+
+<figure class="hoja-pdf original__papel" aria-label={pdf.alt}>
+  <header class="hoja-pdf__cabecera">
+    <p class="hoja-pdf__tienda">{tienda}</p>
+    <p class="hoja-pdf__poblacion">{poblacion}</p>
+    <p class="hoja-pdf__datos">{resto.join(' · ')}</p>
+  </header>
+  <table class="hoja-pdf__tabla">
+    <thead>
+      <tr>
+        <th scope="col">{pdf.columnas[0]}</th>
+        <th scope="col" class="hoja-pdf__cantidad">{pdf.columnas[1]}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        pdf.filas.map((f) => (
+          <tr>
+            <td>{f.descripcion}</td>
+            <td class="hoja-pdf__cantidad">{f.cantidad}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="hoja-pdf__pie">{pdf.pie}</p>
+</figure>

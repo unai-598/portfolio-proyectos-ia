@@ -1,0 +1,102 @@
+{
+  "aviso": "LECTURAS DE REFERENCIA escritas a mano por Claude Code a partir de CONTENIDO.md 5.2 (texto, hoja PDF y fotos de E1 a E9). NO son una llamada real a la IA ni un resultado de la prueba. Tienen el mismo formato que devuelve la IA (RespuestaIA de src/lib/reglas/ia.ts) y pasan por las mismas reglas. Sirven para que la demo funcione sin IA hasta que npm run evaluar guarde las lecturas reales.",
+  "origen": "referencia-manual",
+  "fecha": null,
+  "modelo": null,
+  "pedidos": {
+    "E1": {
+      "tipo": "pedido",
+      "motivoIlegible": null,
+      "remitente": { "nombre": "Ramon Vallsurtell", "tienda": "Fontaneria Vallsurtell", "telefono": null, "correo": "ramon@vallsurtell.example" },
+      "lineas": [
+        { "loQuePidio": "10 tubos de cobre de 15 mm, barra de 5 m", "cantidad": 10, "busqueda": "tubo cobre 15 mm barra 5 m", "referencia": "CU-TB-15", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "20 codos de cobre de 90° de 15 mm", "cantidad": 20, "busqueda": "codo 90 cobre 15 mm", "referencia": "CU-C90-15", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "4 llaves de paso de esfera de 1/2\"", "cantidad": 4, "busqueda": "llave de paso de esfera 1/2", "referencia": "LL-ESF-12", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "2 botes de pasta de soldar de 250 g", "cantidad": 2, "busqueda": "pasta de soldar 250 g", "referencia": "SE-PSO-250", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null }
+      ]
+    },
+    "E2": {
+      "tipo": "pedido",
+      "motivoIlegible": null,
+      "remitente": { "nombre": "Toni Torrisquell", "tienda": null, "telefono": "+34 600 000 107", "correo": null },
+      "lineas": [
+        { "loQuePidio": "20 codos cu del 22", "cantidad": 20, "busqueda": "codo cobre 22 mm", "referencia": "CU-C90-22", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "10 manguitos del 22", "cantidad": 10, "busqueda": "manguito 22 mm", "referencia": "MC-MG-22", "seguridad": "dudo", "opciones": ["MC-MG-22", "CU-MG-22"], "motivo": "Hay 2 manguitos del 22: de cobre y de multicapa", "pregunta": "¿Los manguitos del 22 son de cobre o de multicapa?" },
+        { "loQuePidio": "2 rollos teflon", "cantidad": 2, "busqueda": "cinta de teflón", "referencia": "SE-TEF-12", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null }
+      ]
+    },
+    "E3": {
+      "tipo": "pedido",
+      "motivoIlegible": null,
+      "remitente": { "nombre": "Carme Ribasquera", "tienda": "Ferreteria Malagrida", "telefono": null, "correo": null },
+      "lineas": [
+        { "loQuePidio": "Llave de paso de esfera 1/2\"", "cantidad": 6, "busqueda": "llave de paso de esfera 1/2", "referencia": "LL-ESF-12", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Llave de paso de esfera 3/4\"", "cantidad": 4, "busqueda": "llave de paso de esfera 3/4", "referencia": "LL-ESF-34", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Grifo de jardín 1/2\"", "cantidad": 5, "busqueda": "grifo de jardín 1/2", "referencia": "GR-JAR-12", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Cinta de teflón 12 m", "cantidad": 20, "busqueda": "cinta de teflón 12 m", "referencia": "SE-TEF-12", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Latiguillo flexible 1/2\" 30 cm", "cantidad": 10, "busqueda": "latiguillo flexible 1/2 30 cm", "referencia": "FL-12-30", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Latiguillo flexible 1/2\" 40 cm", "cantidad": 0, "busqueda": "latiguillo flexible 1/2 40 cm", "referencia": "FL-12-40", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Sifón de lavabo extensible", "cantidad": 6, "busqueda": "sifón de lavabo extensible", "referencia": "DS-SIF-LVE", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Válvula de desagüe de lavabo", "cantidad": 4, "busqueda": "válvula de desagüe de lavabo", "referencia": "DS-VAL-LAV", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Tapón de radiador 1\"", "cantidad": 8, "busqueda": "tapón de radiador 1", "referencia": "RD-TAP-1", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Purgador manual de radiador", "cantidad": 12, "busqueda": "purgador manual de radiador", "referencia": "RD-PUR-MAN", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Junta de fibra 3/4\" (bolsa de 10)", "cantidad": 5, "busqueda": "junta de fibra 3/4 bolsa de 10", "referencia": "SE-JFI-34", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "Silicona sanitaria blanca 280 ml", "cantidad": 12, "busqueda": "silicona sanitaria blanca 280 ml", "referencia": "SE-SIL-BL", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null }
+      ]
+    },
+    "E4": {
+      "tipo": "pedido",
+      "motivoIlegible": null,
+      "remitente": { "nombre": "Lluís Cardellans", "tienda": "Sanromà", "telefono": "+34 600 000 131", "correo": null },
+      "lineas": [
+        { "loQuePidio": "6 claus de pas de 1/2", "cantidad": 6, "busqueda": "llave de paso 1/2", "referencia": "LL-ESF-12", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "10 colzes del 16", "cantidad": 10, "busqueda": "codo 16 mm", "referencia": "CU-C90-16", "seguridad": "dudo", "opciones": ["CU-C90-16", "MC-C90-16"], "motivo": "Hay 2 codos del 16: de cobre y de multicapa", "pregunta": "¿Los colzes del 16 son de cobre o de multicapa?" },
+        { "loQuePidio": "2 vasos d'expansió de 8 l", "cantidad": 2, "busqueda": "vaso de expansión 8 l", "referencia": "CA-VE-8", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "4 purgadors automàtics", "cantidad": 4, "busqueda": "purgador automático", "referencia": "RD-PUR-AUT", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "3 tubs de silicona", "cantidad": 3, "busqueda": "silicona", "referencia": "SE-SIL-BL", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "5 rotllos de tefló", "cantidad": 5, "busqueda": "cinta de teflón", "referencia": "SE-TEF-12", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null }
+      ]
+    },
+    "E5": {
+      "tipo": "ilegible",
+      "motivoIlegible": "La foto está movida: no se leen ni los productos ni las cantidades.",
+      "remitente": { "nombre": "Pau Brugalla", "tienda": null, "telefono": "+34 600 000 119", "correo": null },
+      "lineas": []
+    },
+    "E6": {
+      "tipo": "pedido",
+      "motivoIlegible": null,
+      "remitente": { "nombre": "Sílvia Pratgallo", "tienda": "Reformes Montfalgà", "telefono": null, "correo": "silvia@reformesmontfalga.example" },
+      "lineas": [
+        { "loQuePidio": "4 válvulas termostáticas para radiador con cabezal wifi", "cantidad": 4, "busqueda": "válvula termostática radiador cabezal wifi", "referencia": null, "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "2 llaves de escuadra 1/2 x 3/8", "cantidad": 2, "busqueda": "llave de escuadra 1/2 x 3/8", "referencia": "LL-ESC-1238", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "6 latiguillos de 40 cm", "cantidad": 6, "busqueda": "latiguillo 40 cm", "referencia": "FL-12-40", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null }
+      ]
+    },
+    "E7": {
+      "tipo": "pedido",
+      "motivoIlegible": null,
+      "remitente": { "nombre": "Marc", "tienda": null, "telefono": "+34 600 000 117", "correo": null },
+      "lineas": [
+        { "loQuePidio": "3 radiadores de aluminio de 6 elementos", "cantidad": 3, "busqueda": "radiador aluminio 6 elementos", "referencia": "RD-AL-6", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "6 tapones de radiador de 1\"", "cantidad": 6, "busqueda": "tapón de radiador 1", "referencia": "RD-TAP-1", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null }
+      ]
+    },
+    "E8": {
+      "tipo": "pedido",
+      "motivoIlegible": null,
+      "remitente": { "nombre": "Quim Ferrandolla", "tienda": null, "telefono": null, "correo": "quim@rovello.example" },
+      "lineas": [
+        { "loQuePidio": "500 purgadores manuales de radiador", "cantidad": 500, "busqueda": "purgador manual de radiador", "referencia": "RD-PUR-MAN", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "10 tapones de radiador de 1\"", "cantidad": 10, "busqueda": "tapón de radiador 1", "referencia": "RD-TAP-1", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null },
+        { "loQuePidio": "2 vasos de expansión de 18 l", "cantidad": 2, "busqueda": "vaso de expansión 18 l", "referencia": "CA-VE-18", "seguridad": "segura", "opciones": [], "motivo": null, "pregunta": null }
+      ]
+    },
+    "E9": {
+      "tipo": "noEsPedido",
+      "motivoIlegible": null,
+      "remitente": { "nombre": "Eva Garrigosta", "tienda": null, "telefono": "+34 600 000 135", "correo": null },
+      "lineas": []
+    }
+  }
+}

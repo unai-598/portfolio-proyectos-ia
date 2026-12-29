@@ -1,0 +1,46 @@
+---
+// Sección «La herramienta» (#herramienta): la demo (PRD, apartado 5; CONTENIDO.md 5, 6, 7, 8 y 11).
+// Se monta en src/pages/index.astro en lugar de <Seccion id="herramienta" … />:
+//   import Herramienta from '@/components/secciones/Herramienta.astro'
+//   <Herramienta />
+//
+// 3 vistas en el mismo sitio (solo una visible): elegir pedido (ejemplos + pedido propio), revisión y
+// «Después de aprobar». Toda la lógica de reglas sale de src/lib/reglas/; el script solo pinta y conecta.
+import Seccion from '@/components/Seccion.astro'
+import Ejemplos from '@/components/herramienta/Ejemplos.astro'
+import PedidoPropio from '@/components/herramienta/PedidoPropio.astro'
+import Revision from '@/components/herramienta/Revision.astro'
+import Aprobado from '@/components/herramienta/Aprobado.astro'
+import OriginalEjemplo from '@/components/herramienta/OriginalEjemplo.astro'
+import { PEDIDOS_EJEMPLO } from '@/data/pedidos-ejemplo'
+import { T } from '@/data/textos'
+import '@/components/herramienta/herramienta.css'
+---
+
+<Seccion id="herramienta" titular={T.herramienta.titular} entradilla={T.herramienta.entradilla}>
+  <div class="herramienta" data-herramienta>
+    <div class="herramienta__vista herramienta__elegir" data-vista="elegir">
+      <Ejemplos />
+      <PedidoPropio />
+    </div>
+    <div class="herramienta__vista" data-vista="revision" hidden>
+      <Revision />
+    </div>
+    <div class="herramienta__vista" data-vista="aprobado" hidden>
+      <Aprobado />
+    </div>
+
+    {
+      PEDIDOS_EJEMPLO.map((p) => (
+        <template data-original-ejemplo={p.id}>
+          <OriginalEjemplo pedido={p} />
+        </template>
+      ))
+    }
+  </div>
+</Seccion>
+
+<script>
+  import { iniciarHerramienta } from '@/components/herramienta/herramienta'
+  iniciarHerramienta()
+</script>

@@ -1,0 +1,10 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "scripts", "supabase/functions", "node_modules"],
+  "compilerOptions": {
+    "types": ["node"],
+    "resolveJsonModule": true,
+    "paths": { "@/*": ["src/*"], "@datos/*": ["datos/*"] }
+  }
+}

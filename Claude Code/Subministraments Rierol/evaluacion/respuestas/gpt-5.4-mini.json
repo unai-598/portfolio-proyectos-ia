@@ -1,0 +1,5978 @@
+{
+  "fecha": "2026-12-25",
+  "modelo": "gpt-5.4-mini",
+  "pedidos": {
+    "P004": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Pere Morralbet",
+          "tienda": "Clima Morralbet",
+          "telefono": null,
+          "correo": "pere@morralbet.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 bomba circuladora 25-60",
+            "cantidad": 1,
+            "busqueda": "bomba circuladora 25-60",
+            "referencia": "CA-BOM-2560",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 vaso de expansión de calefacción de 35 litros",
+            "cantidad": 1,
+            "busqueda": "vaso de expansión de calefacción de 35 litros",
+            "referencia": "CA-VE-35",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 válvulas de seguridad de 3 bar",
+            "cantidad": 2,
+            "busqueda": "válvula de seguridad de 3 bar",
+            "referencia": "VL-SEG-3B",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 filtro magnético de 3/4\"",
+            "cantidad": 1,
+            "busqueda": "filtro magnético de 3/4\"",
+            "referencia": "CA-FMG-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 botes de inhibidor para calefacción de 1 l",
+            "cantidad": 2,
+            "busqueda": "inhibidor para calefacción de 1 l",
+            "referencia": "CA-INH-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2773,
+        "entradaCache": 0,
+        "salida": 490
+      }
+    },
+    "P002": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Albert Tossalgrell",
+          "tienda": null,
+          "telefono": null,
+          "correo": "albert@tossalgrell.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 rollo de 100 m de tubo multicapa de 16 mm",
+            "cantidad": 1,
+            "busqueda": "tubo multicapa 16 mm",
+            "referencia": "MC-TR-16",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "20 codos de multicapa de 16 mm",
+            "cantidad": 20,
+            "busqueda": "codo multicapa 16 mm",
+            "referencia": "MC-C90-16",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 tes de multicapa de 16 mm",
+            "cantidad": 10,
+            "busqueda": "te multicapa 16 mm",
+            "referencia": "MC-TE-16",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "8 codos con placa de multicapa de 16 a 1/2\"",
+            "cantidad": 8,
+            "busqueda": "codo con placa multicapa 16 a 1/2\"",
+            "referencia": "MC-CP-1612",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2883,
+        "entradaCache": 0,
+        "salida": 508
+      }
+    },
+    "P001": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Jaume Ferriolassa",
+          "tienda": null,
+          "telefono": null,
+          "correo": "jaume@ferriolassa.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "12 codos de cobre de 90° de 18 mm",
+            "cantidad": 12,
+            "busqueda": "codo de cobre de 90° de 18 mm",
+            "referencia": "CU-C90-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 tes de cobre de 18 mm",
+            "cantidad": 6,
+            "busqueda": "te de cobre de 18 mm",
+            "referencia": "CU-TE-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 barras de tubo de cobre de 18 mm",
+            "cantidad": 5,
+            "busqueda": "barra de tubo de cobre de 18 mm",
+            "referencia": "CU-TB-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 rollos de estaño en hilo de 250 g",
+            "cantidad": 2,
+            "busqueda": "rollo de estaño en hilo de 250 g",
+            "referencia": "SE-EST-250",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2592,
+        "entradaCache": 0,
+        "salida": 580
+      }
+    },
+    "P003": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Rosa Escudallat",
+          "tienda": "Ferreteria Escudallat",
+          "telefono": null,
+          "correo": "rosa@escudallat.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 grifos de jardín de 1/2\"",
+            "cantidad": 10,
+            "busqueda": "grifo de jardín de 1/2\"",
+            "referencia": "GR-JAR-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "20 cintas de teflón de 12 m",
+            "cantidad": 20,
+            "busqueda": "cinta de teflón de 12 m",
+            "referencia": "SE-TEF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "12 tubos de silicona sanitaria blanca",
+            "cantidad": 12,
+            "busqueda": "tubo de silicona sanitaria blanca",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 flexos de ducha de 1,50 m",
+            "cantidad": 6,
+            "busqueda": "flexo de ducha de 1,50 m",
+            "referencia": "GR-FLX-150",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 teléfonos de ducha de 3 funciones",
+            "cantidad": 4,
+            "busqueda": "teléfono de ducha de 3 funciones",
+            "referencia": "GR-TEL-3",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2444,
+        "entradaCache": 0,
+        "salida": 569
+      }
+    },
+    "P005": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Laia Vilanoguer",
+          "tienda": null,
+          "telefono": null,
+          "correo": "laia@vilanoguer.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 grifo monomando de lavabo",
+            "cantidad": 1,
+            "busqueda": "grifo monomando de lavabo",
+            "referencia": "GR-MLV",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 columna de ducha termostática",
+            "cantidad": 1,
+            "busqueda": "columna de ducha termostática",
+            "referencia": "GR-COL",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 válvula de desagüe de plato de ducha de 90 mm",
+            "cantidad": 1,
+            "busqueda": "válvula de desagüe de plato de ducha de 90 mm",
+            "referencia": "DS-VAL-DU",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 bote sifónico de 5 entradas",
+            "cantidad": 1,
+            "busqueda": "bote sifónico de 5 entradas",
+            "referencia": "DS-BOT-5",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 llaves de escuadra de 1/2 x 3/8",
+            "cantidad": 2,
+            "busqueda": "llave de escuadra de 1/2 x 3/8",
+            "referencia": "LL-ESC-1238",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2405,
+        "entradaCache": 0,
+        "salida": 466
+      }
+    },
+    "P007": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Marta Caldersolla",
+          "tienda": "Ferreteria Caldersolla",
+          "telefono": null,
+          "correo": "marta@caldersolla.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "15 latiguillos de 1/2\" de 30 cm hembra-hembra",
+            "cantidad": 15,
+            "busqueda": "latiguillo de 1/2\" de 30 cm hembra-hembra",
+            "referencia": "FL-12-30",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 latiguillos de 1/2\" de 50 cm hembra-hembra",
+            "cantidad": 10,
+            "busqueda": "latiguillo de 1/2\" de 50 cm hembra-hembra",
+            "referencia": "FL-12-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 mecanismos de descarga de cisterna de doble pulsador",
+            "cantidad": 5,
+            "busqueda": "mecanismo de descarga de cisterna de doble pulsador",
+            "referencia": "CS-DES-DP",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "8 grifos de lavadora de 1/2\"",
+            "cantidad": 8,
+            "busqueda": "grifo de lavadora de 1/2\"",
+            "referencia": "GR-LAV-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2782,
+        "entradaCache": 0,
+        "salida": 465
+      }
+    },
+    "P006": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Sergi Rocabrunet",
+          "tienda": null,
+          "telefono": null,
+          "correo": "sergi@rocabrunet.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "4 radiadors d'alumini de 8 elements",
+            "cantidad": 4,
+            "busqueda": "radiador de aluminio de 8 elementos",
+            "referencia": "RD-AL-8",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 radiadors d'alumini de 10 elements",
+            "cantidad": 2,
+            "busqueda": "radiador de aluminio de 10 elementos",
+            "referencia": "RD-AL-10",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 kits de muntatge de radiador",
+            "cantidad": 6,
+            "busqueda": "kit de montaje de radiador",
+            "referencia": "RD-KIT-MON",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 detentors d'escaire de 1/2",
+            "cantidad": 6,
+            "busqueda": "detentor de escuadra de 1/2",
+            "referencia": "RD-DET-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2509,
+        "entradaCache": 0,
+        "salida": 477
+      }
+    },
+    "P008": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Arnau Pedrallisa",
+          "tienda": null,
+          "telefono": null,
+          "correo": "arnau@pedrallisa.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "4 tubos de PVC de evacuación de 110 mm",
+            "cantidad": 4,
+            "busqueda": "tubo de PVC de evacuación de 110 mm",
+            "referencia": "PV-TB-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 codos de PVC de 87° de 110 mm",
+            "cantidad": 6,
+            "busqueda": "codo de PVC de 87° de 110 mm",
+            "referencia": "PV-C87-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 codos de PVC de 45° de 110 mm",
+            "cantidad": 2,
+            "busqueda": "codo de PVC de 45° de 110 mm",
+            "referencia": "PV-C45-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 tes de PVC de 110 mm",
+            "cantidad": 3,
+            "busqueda": "tes de PVC de 110 mm",
+            "referencia": "PV-TE-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 botes de adhesivo para PVC de 500 ml",
+            "cantidad": 2,
+            "busqueda": "adhesivo para PVC de 500 ml",
+            "referencia": "PV-CL-500",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 abrazaderas para tubo de PVC de 110 mm",
+            "cantidad": 10,
+            "busqueda": "abrazadera para tubo de PVC de 110 mm",
+            "referencia": "FI-PVC-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3291,
+        "entradaCache": 0,
+        "salida": 585
+      }
+    },
+    "P009": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Dolors Fargatell",
+          "tienda": null,
+          "telefono": null,
+          "correo": "dolors@fargatell.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 llaves de paso de esfera de 3/4\"",
+            "cantidad": 10,
+            "busqueda": "llave de paso de esfera de 3/4\"",
+            "referencia": "LL-ESF-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 válvulas de retención de 3/4\"",
+            "cantidad": 4,
+            "busqueda": "válvula de retención de 3/4\"",
+            "referencia": "VL-RET-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 reductores de presión de 1/2\"",
+            "cantidad": 2,
+            "busqueda": "reductor de presión de 1/2\"",
+            "referencia": "VL-RPR-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 filtros de agua en Y de 1/2\"",
+            "cantidad": 2,
+            "busqueda": "filtro de agua en Y de 1/2\"",
+            "referencia": "VL-FY-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2883,
+        "entradaCache": 0,
+        "salida": 409
+      }
+    },
+    "P010": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Enric Bosquerrat",
+          "tienda": "Reformes Bosquerrat",
+          "telefono": null,
+          "correo": "enric@bosquerrat.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 termo eléctrico de 80 litros",
+            "cantidad": 1,
+            "busqueda": "termo eléctrico de 80 litros",
+            "referencia": "AC-TER-80",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 grupo de seguridad para termo de 3/4\"",
+            "cantidad": 1,
+            "busqueda": "grupo de seguridad para termo de 3/4\"",
+            "referencia": "AC-GSE-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 latiguillos de 3/4\" de 50 cm hembra-hembra",
+            "cantidad": 2,
+            "busqueda": "latiguillo de 3/4\" de 50 cm hembra-hembra",
+            "referencia": "FL-34-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 vaso de expansión de agua sanitaria de 5 l",
+            "cantidad": 1,
+            "busqueda": "vaso de expansión de agua sanitaria de 5 l",
+            "referencia": "CA-VS-5",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2316,
+        "entradaCache": 0,
+        "salida": 449
+      }
+    },
+    "P012": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "David Querolgat",
+          "tienda": "Ferreteria Querolgat",
+          "telefono": null,
+          "correo": "david@querolgat.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 sifones de botella para lavabo de 1 1/4\"",
+            "cantidad": 10,
+            "busqueda": "sifón de botella para lavabo de 1 1/4\"",
+            "referencia": "DS-SIF-LVB",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 válvulas de desagüe de lavabo clic-clac",
+            "cantidad": 10,
+            "busqueda": "válvula de desagüe de lavabo clic-clac",
+            "referencia": "DS-VAL-LAV",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 sifones de fregadero de 2 senos",
+            "cantidad": 5,
+            "busqueda": "sifón de fregadero de 2 senos",
+            "referencia": "DS-SIF-FR2",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "20 aireadores de grifo M24",
+            "cantidad": 20,
+            "busqueda": "aireador de grifo M24",
+            "referencia": "GR-AIR-24",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 surtidos de juntas tóricas",
+            "cantidad": 5,
+            "busqueda": "surtido de juntas tóricas",
+            "referencia": "SE-JTO-SUR",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2165,
+        "entradaCache": 0,
+        "salida": 454
+      }
+    },
+    "P011": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Glòria Sallavinyet",
+          "tienda": null,
+          "telefono": null,
+          "correo": "gloria@sallavinyet.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "15 colzes de coure del 22",
+            "cantidad": 15,
+            "busqueda": "codo de cobre 22",
+            "referencia": "CU-C90-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 maniguets de coure del 22",
+            "cantidad": 10,
+            "busqueda": "manguito de cobre 22",
+            "referencia": "CU-MG-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 barres de tub de coure del 22",
+            "cantidad": 4,
+            "busqueda": "barra de tubo de cobre 22",
+            "referencia": "CU-TB-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 pot de pasta de soldar de 100 g",
+            "cantidad": 1,
+            "busqueda": "pasta de soldar 100 g",
+            "referencia": "SE-PSO-100",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2663,
+        "entradaCache": 0,
+        "salida": 529
+      }
+    },
+    "P013": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Joan Ribafosca",
+          "tienda": null,
+          "telefono": null,
+          "correo": "joan@ribafosca.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "7 radiadores de aluminio de 6 elementos",
+            "cantidad": 7,
+            "busqueda": "radiador de aluminio de 6 elementos",
+            "referencia": "RD-AL-6",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "7 kits de válvula termostática con cabezal y detentor de 1/2\"",
+            "cantidad": 7,
+            "busqueda": "kit de válvula termostática con cabezal y detentor de 1/2\"",
+            "referencia": "RD-KIT-TER",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "14 purgadores manuales de radiador",
+            "cantidad": 14,
+            "busqueda": "purgador manual de radiador",
+            "referencia": "RD-PUR-MAN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 cronotermostato de ambiente",
+            "cantidad": 1,
+            "busqueda": "cronotermostato de ambiente",
+            "referencia": "CA-TER-CRO",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2169,
+        "entradaCache": 0,
+        "salida": 417
+      }
+    },
+    "P014": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Anna Clotaverd",
+          "tienda": null,
+          "telefono": null,
+          "correo": "anna@clotaverd.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 colectores de calefacción de 4 salidas",
+            "cantidad": 2,
+            "busqueda": "colectores de calefacción de 4 salidas",
+            "referencia": "CA-COL-4",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 colector de calefacción de 2 salidas",
+            "cantidad": 1,
+            "busqueda": "colector de calefacción de 2 salidas",
+            "referencia": "CA-COL-2",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 válvula de 3 vías de 3/4\" con motor",
+            "cantidad": 1,
+            "busqueda": "válvula de 3 vías de 3/4\" con motor",
+            "referencia": "CA-V3V-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 manómetros de 0 a 4 bar",
+            "cantidad": 3,
+            "busqueda": "manómetro de 0 a 4 bar",
+            "referencia": "CA-MAN-4",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2172,
+        "entradaCache": 0,
+        "salida": 418
+      }
+    },
+    "P015": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Ferran Masgrallo",
+          "tienda": null,
+          "telefono": null,
+          "correo": "ferran@masgrallo.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "20 machones dobles de latón de 1/2\"",
+            "cantidad": 20,
+            "busqueda": "machón doble de latón de 1/2\"",
+            "referencia": "LT-MAD-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 codos de latón macho-hembra de 1/2\"",
+            "cantidad": 10,
+            "busqueda": "codo de latón macho-hembra de 1/2\"",
+            "referencia": "LT-CMH-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 reducciones de latón de macho 3/4\" a hembra 1/2\"",
+            "cantidad": 10,
+            "busqueda": "reducción de latón de macho 3/4\" a hembra 1/2\"",
+            "referencia": "LT-RMH-3412",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 enlaces de 3 piezas de 3/4\"",
+            "cantidad": 6,
+            "busqueda": "enlace de 3 piezas de 3/4\"",
+            "referencia": "LT-E3P-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3033,
+        "entradaCache": 0,
+        "salida": 440
+      }
+    },
+    "P016": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Mireia Tordallops",
+          "tienda": "Ferreteria Tordallops",
+          "telefono": null,
+          "correo": "mireia@tordallops.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "12 aixetes de jardí de 1/2",
+            "cantidad": 12,
+            "busqueda": "grifo de jardín de 1/2",
+            "referencia": "GR-JAR-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "30 rotllos de tefló",
+            "cantidad": 30,
+            "busqueda": "teflón en rollo",
+            "referencia": "SE-TEF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 claus de pas d'esfera de 3/4",
+            "cantidad": 10,
+            "busqueda": "llave de paso de esfera de 3/4",
+            "referencia": "LL-ESF-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 cartutxos de gas per bufador",
+            "cantidad": 6,
+            "busqueda": "cartucho de gas para bufador",
+            "referencia": "SE-GAS-400",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2623,
+        "entradaCache": 0,
+        "salida": 526
+      }
+    },
+    "P018": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Imma Feixaplana",
+          "tienda": null,
+          "telefono": null,
+          "correo": "imma@feixaplana.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "30 coquillas aislantes para tubo de 22 mm",
+            "cantidad": 30,
+            "busqueda": "coquillas aislantes para tubo de 22 mm",
+            "referencia": "AI-COQ-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "20 coquillas aislantes para tubo de 15 mm",
+            "cantidad": 20,
+            "busqueda": "coquillas aislantes para tubo de 15 mm",
+            "referencia": "AI-COQ-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "50 abrazaderas isofónicas de 22 mm",
+            "cantidad": 50,
+            "busqueda": "abrazaderas isofónicas de 22 mm",
+            "referencia": "FI-ISO-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 rollos de cinta para coquilla",
+            "cantidad": 3,
+            "busqueda": "cinta para coquilla",
+            "referencia": "AI-CIN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2794,
+        "entradaCache": 0,
+        "salida": 388
+      }
+    },
+    "P019": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Roger Batllorell",
+          "tienda": null,
+          "telefono": null,
+          "correo": "roger@batllorell.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 cortatubos de cobre",
+            "cantidad": 1,
+            "busqueda": "cortatubos de cobre",
+            "referencia": "HE-CTT-30",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 tijera para multicapa",
+            "cantidad": 1,
+            "busqueda": "tijera para multicapa",
+            "referencia": "HE-TIJ-MC",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 calibrador de multicapa",
+            "cantidad": 1,
+            "busqueda": "calibrador de multicapa",
+            "referencia": "HE-CAL-MC",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 llave grifa de 14\"",
+            "cantidad": 1,
+            "busqueda": "llave grifa de 14\"",
+            "referencia": "HE-GRI-14",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 soplete para cartucho",
+            "cantidad": 1,
+            "busqueda": "soplete para cartucho",
+            "referencia": "SE-SOP",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2715,
+        "entradaCache": 0,
+        "salida": 469
+      }
+    },
+    "P017": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Pol Serracalda",
+          "tienda": null,
+          "telefono": null,
+          "correo": "pol@serracalda.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 tubos de PPR de 25 mm",
+            "cantidad": 10,
+            "busqueda": "tubo de PPR de 25 mm",
+            "referencia": "PP-TB-25",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "30 codos de PPR de 25 mm",
+            "cantidad": 30,
+            "busqueda": "codo de PPR de 25 mm",
+            "referencia": "PP-C90-25",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "15 tes de PPR de 25 mm",
+            "cantidad": 15,
+            "busqueda": "te de PPR de 25 mm",
+            "referencia": "PP-TE-25",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "20 manguitos de PPR de 25 mm",
+            "cantidad": 20,
+            "busqueda": "manguito de PPR de 25 mm",
+            "referencia": "PP-MG-25",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2792,
+        "entradaCache": 0,
+        "salida": 373
+      }
+    },
+    "P020": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Neus Cabrafiga",
+          "tienda": null,
+          "telefono": null,
+          "correo": "neus@cabrafiga.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "5 mecanismes de descàrrega de cisterna de doble polsador",
+            "cantidad": 5,
+            "busqueda": "mecanismo de descarga de cisterna de doble pulsador",
+            "referencia": "CS-DES-DP",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 sifons de banyera",
+            "cantidad": 4,
+            "busqueda": "sifón de bañera",
+            "referencia": "DS-SIF-BAN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 flexos de dutxa d'1,75 m",
+            "cantidad": 10,
+            "busqueda": "flexo de ducha 1,75 m",
+            "referencia": "GR-FLX-175",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "8 tubs de silicona blanca",
+            "cantidad": 8,
+            "busqueda": "tubo de silicona blanca",
+            "referencia": "SE-SIL-BL",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2133,
+        "entradaCache": 0,
+        "salida": 465
+      }
+    },
+    "P021": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Manel Olivassec",
+          "tienda": null,
+          "telefono": null,
+          "correo": "manel@olivassec.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "3 grifos monomando de bidé",
+            "cantidad": 3,
+            "busqueda": "grifo monomando de bidé",
+            "referencia": "GR-MBI",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 grifos monomando de ducha",
+            "cantidad": 3,
+            "busqueda": "grifo monomando de ducha",
+            "referencia": "GR-MDU",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 rociadores de ducha de 20 cm",
+            "cantidad": 3,
+            "busqueda": "rociador de ducha de 20 cm",
+            "referencia": "GR-ROC-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 barras de ducha con soporte",
+            "cantidad": 3,
+            "busqueda": "barra de ducha con soporte",
+            "referencia": "GR-BAR",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 radiadores toalleros",
+            "cantidad": 3,
+            "busqueda": "radiador toallero",
+            "referencia": "RD-TOA-125",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2565,
+        "entradaCache": 0,
+        "salida": 442
+      }
+    },
+    "P022": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Judit Pallerosa",
+          "tienda": null,
+          "telefono": null,
+          "correo": "judit@pallerosa.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 reductor de presión de 3/4\"",
+            "cantidad": 1,
+            "busqueda": "reductor de presión de 3/4\"",
+            "referencia": "VL-RPR-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 válvula de seguridad de 6 bar para agua caliente",
+            "cantidad": 1,
+            "busqueda": "válvula de seguridad de 6 bar para agua caliente",
+            "referencia": "VL-SEG-6B",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 llaves de paso de empotrar de 1/2\"",
+            "cantidad": 2,
+            "busqueda": "llave de paso de empotrar de 1/2\"",
+            "referencia": "LL-EMP-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2344,
+        "entradaCache": 0,
+        "salida": 379
+      }
+    },
+    "P024": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Cristina Arenyolet",
+          "tienda": "Ferreteria Arenyolet",
+          "telefono": null,
+          "correo": "cristina@arenyolet.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "25 varillas roscadas M8 de 1 m",
+            "cantidad": 25,
+            "busqueda": "varillas roscadas M8 de 1 m",
+            "referencia": "FI-VAR-M8",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "40 abrazaderas metálicas simples de 15 mm",
+            "cantidad": 40,
+            "busqueda": "abrazaderas metálicas simples de 15 mm",
+            "referencia": "FI-MET-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 rollos de lija de fontanero",
+            "cantidad": 5,
+            "busqueda": "rollos de lija de fontanero",
+            "referencia": "SE-LIJ",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2086,
+        "entradaCache": 0,
+        "salida": 371
+      }
+    },
+    "P023": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Àlex Bruguerall",
+          "tienda": null,
+          "telefono": null,
+          "correo": "alex@bruguerall.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 aixetes monocomandament de lavabo",
+            "cantidad": 2,
+            "busqueda": "grifo monomando de lavabo",
+            "referencia": "GR-MLV",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 claus d'escaire de 1/2 x 1/2",
+            "cantidad": 4,
+            "busqueda": "llave de escuadra de 1/2 x 1/2",
+            "referencia": "LL-ESC-1212",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 flexibles de 1/2 de 20 cm femella-femella",
+            "cantidad": 4,
+            "busqueda": "flexible de 1/2 de 20 cm hembra-hembra",
+            "referencia": "FL-12-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 vàlvula de desguàs de banyera amb sobreeixidor",
+            "cantidad": 1,
+            "busqueda": "válvula de desagüe de bañera con sobreejidor",
+            "referencia": "DS-VAL-BAN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2728,
+        "entradaCache": 0,
+        "salida": 526
+      }
+    },
+    "P025": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Òscar Vinyamorta",
+          "tienda": null,
+          "telefono": null,
+          "correo": "oscar@vinyamorta.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "3 radiadores de panel de acero de 600 x 1000",
+            "cantidad": 3,
+            "busqueda": "radiador de panel de acero 600 x 1000",
+            "referencia": "RD-PA-610",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 radiadores de panel de acero de 600 x 600",
+            "cantidad": 2,
+            "busqueda": "radiador de panel de acero 600 x 600",
+            "referencia": "RD-PA-66",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 pares de soportes para radiador",
+            "cantidad": 5,
+            "busqueda": "soportes para radiador",
+            "referencia": "RD-SOP-PAR",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 purgadores automáticos de radiador",
+            "cantidad": 5,
+            "busqueda": "purgador automático de radiador",
+            "referencia": "RD-PUR-AUT",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2558,
+        "entradaCache": 0,
+        "salida": 442
+      }
+    },
+    "P026": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Elisenda Gorgatell",
+          "tienda": null,
+          "telefono": null,
+          "correo": "elisenda@gorgatell.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 reducciones de cobre de 22 a 18",
+            "cantidad": 10,
+            "busqueda": "reducción de cobre de 22 a 18",
+            "referencia": "CU-RD-2218",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 racores de cobre de 22 mm a rosca macho de 3/4\"",
+            "cantidad": 10,
+            "busqueda": "racor de cobre de 22 mm a rosca macho de 3/4\"",
+            "referencia": "CU-RM-2234",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 tapones de cobre de 22 mm",
+            "cantidad": 6,
+            "busqueda": "tapón de cobre de 22 mm",
+            "referencia": "CU-TP-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "8 codos de cobre de 45° de 22 mm",
+            "cantidad": 8,
+            "busqueda": "codo de cobre de 45° de 22 mm",
+            "referencia": "CU-C45-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2904,
+        "entradaCache": 0,
+        "salida": 477
+      }
+    },
+    "P028": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Rut Fonollerat",
+          "tienda": null,
+          "telefono": null,
+          "correo": "rut@fonollerat.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 vasos de expansión de 12 litros",
+            "cantidad": 2,
+            "busqueda": "vaso de expansión de 12 litros",
+            "referencia": "CA-VE-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 termomanómetro",
+            "cantidad": 1,
+            "busqueda": "termomanómetro",
+            "referencia": "CA-TMN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 llaves de llenado de caldera de 1/2\"",
+            "cantidad": 2,
+            "busqueda": "llave de llenado de caldera de 1/2\"",
+            "referencia": "CA-LLE-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2310,
+        "entradaCache": 1280,
+        "salida": 336
+      }
+    },
+    "P027": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Lluc Codinaplana",
+          "tienda": null,
+          "telefono": null,
+          "correo": "lluc@codinaplana.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "20 manguitos del 16",
+            "cantidad": 20,
+            "busqueda": "manguito del 16",
+            "referencia": "CU-MG-16",
+            "seguridad": "dudo",
+            "opciones": [
+              "CU-MG-16",
+              "MC-MG-16"
+            ],
+            "motivo": "Hay 2 manguitos del 16: de cobre y de multicapa",
+            "pregunta": "¿Los manguitos del 16 los quieres de cobre o de multicapa?"
+          },
+          {
+            "loQuePidio": "6 llaves de paso de esfera de 1\"",
+            "cantidad": 6,
+            "busqueda": "llave de paso de esfera de 1\"",
+            "referencia": "LL-ESF-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 bote de limpiador para PVC",
+            "cantidad": 1,
+            "busqueda": "limpiador para PVC",
+            "referencia": "PV-LM-1000",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2467,
+        "entradaCache": 0,
+        "salida": 478
+      }
+    },
+    "P029": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Gerard Esquellat",
+          "tienda": null,
+          "telefono": null,
+          "correo": "gerard@esquellat.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "6 grifos temporizados de lavabo",
+            "cantidad": 6,
+            "busqueda": "grifo temporizado de lavabo",
+            "referencia": "GR-TEM",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 descalcificadores de 15 litros",
+            "cantidad": 2,
+            "busqueda": "descalcificador de 15 litros",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 juntas para manguetón de 110",
+            "cantidad": 10,
+            "busqueda": "junta para manguetón de 110",
+            "referencia": "DS-JMG-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 manguetones de inodoro de 110",
+            "cantidad": 4,
+            "busqueda": "manguetón de inodoro de 110",
+            "referencia": "DS-MGT-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2512,
+        "entradaCache": 0,
+        "salida": 476
+      }
+    },
+    "P030": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Berta Trullafort",
+          "tienda": null,
+          "telefono": null,
+          "correo": "berta@trullafort.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 grifo de fregadero monomando de caño alto",
+            "cantidad": 1,
+            "busqueda": "grifo de fregadero monomando de caño alto",
+            "referencia": "GR-MFR",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 sifón de fregadero de 1 seno",
+            "cantidad": 1,
+            "busqueda": "sifón de fregadero de 1 seno",
+            "referencia": "DS-SIF-FR1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 válvula de desagüe de fregadero de 70 mm",
+            "cantidad": 1,
+            "busqueda": "válvula de desagüe de fregadero de 70 mm",
+            "referencia": "DS-VAL-FR",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 campana extractora de 60 cm",
+            "cantidad": 1,
+            "busqueda": "campana extractora de 60 cm",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2146,
+        "entradaCache": 0,
+        "salida": 399
+      }
+    },
+    "P032": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Ramon Vallsurtell",
+          "tienda": null,
+          "telefono": null,
+          "correo": "ramon@vallsurtell.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "los codos que sean 16 en vez de 10",
+            "cantidad": 16,
+            "busqueda": "codo de cobre de 22 mm",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 manguitos de cobre de 22 mm",
+            "cantidad": 6,
+            "busqueda": "manguito de cobre de 22 mm",
+            "referencia": "CU-MG-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2182,
+        "entradaCache": 0,
+        "salida": 299
+      }
+    },
+    "P031": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Núria Coscallendra",
+          "tienda": null,
+          "telefono": null,
+          "correo": "nuria@coscallendra.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "15 kodos de cobre del 15",
+            "cantidad": 15,
+            "busqueda": "codos de cobre del 15",
+            "referencia": "CU-C90-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 yaves de paso de esfera 1/2",
+            "cantidad": 4,
+            "busqueda": "llaves de paso de esfera 1/2",
+            "referencia": "LL-ESF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 votes de pasta de soldar 250",
+            "cantidad": 2,
+            "busqueda": "botes de pasta de soldar 250",
+            "referencia": "SE-PSO-250",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 rroyos de teflon",
+            "cantidad": 3,
+            "busqueda": "rollos de teflón",
+            "referencia": "SE-TEF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2703,
+        "entradaCache": 0,
+        "salida": 451
+      }
+    },
+    "P036": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Carme Ribasquera",
+          "tienda": "Ferreteria Malagrida",
+          "telefono": null,
+          "correo": "carme@ferreteriamalagrida.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 codos de cobre de 28 mm",
+            "cantidad": 10,
+            "busqueda": "codo de cobre de 28 mm",
+            "referencia": "CU-C90-28",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 llaves de esfera para soldar de 22 mm",
+            "cantidad": 5,
+            "busqueda": "llave de esfera para soldar de 22 mm",
+            "referencia": "LL-ESS-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2177,
+        "entradaCache": 0,
+        "salida": 334
+      }
+    },
+    "P033": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Pau Brugalla",
+          "tienda": null,
+          "telefono": null,
+          "correo": "pau@brugalla.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "300 cabezales termostáticos para radiador M30",
+            "cantidad": 300,
+            "busqueda": "cabezal termostático para radiador M30",
+            "referencia": "RD-CAB-M30",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "25 radiadores de aluminio de 12 elementos",
+            "cantidad": 25,
+            "busqueda": "radiador de aluminio de 12 elementos",
+            "referencia": "RD-AL-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "-3 purgadores automáticos",
+            "cantidad": -3,
+            "busqueda": "purgador automático",
+            "referencia": "RD-PUR-AUT",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 bombas circuladoras 25-40",
+            "cantidad": 2,
+            "busqueda": "bomba circuladora 25-40",
+            "referencia": "CA-BOM-2540",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2163,
+        "entradaCache": 0,
+        "salida": 505
+      }
+    },
+    "P035": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Quim Ferrandolla",
+          "tienda": null,
+          "telefono": null,
+          "correo": "quim@rovello.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "4 purgadores automáticos",
+            "cantidad": 4,
+            "busqueda": "purgador automático",
+            "referencia": "RD-PUR-AUT",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 termostatos de ambiente digitales",
+            "cantidad": 2,
+            "busqueda": "termostato de ambiente digital",
+            "referencia": "CA-TER-DIG",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 1744,
+        "entradaCache": 0,
+        "salida": 285
+      }
+    },
+    "P034": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Toni Torrisquell",
+          "tienda": null,
+          "telefono": null,
+          "correo": "toni@escarre.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "media docena de llaves de paso de 1/2",
+            "cantidad": 6,
+            "busqueda": "llave de paso de 1/2",
+            "referencia": "LL-ESF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "un par de grifos de lavadora",
+            "cantidad": 2,
+            "busqueda": "grifo de lavadora",
+            "referencia": "GR-LAV-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "una docena de codos cu del 15",
+            "cantidad": 12,
+            "busqueda": "codo de cobre del 15",
+            "referencia": "CU-C90-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 rollo de tubo de cobre recocido del 12",
+            "cantidad": 1,
+            "busqueda": "tubo de cobre recocido del 12",
+            "referencia": "CU-TR-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "15 m de tubo de cobre del 22 en barras de 5",
+            "cantidad": 15,
+            "busqueda": "tubo de cobre del 22",
+            "referencia": "CU-TB-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3116,
+        "entradaCache": 0,
+        "salida": 622
+      }
+    },
+    "P037": {
+      "respuesta": {
+        "tipo": "noEsPedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Sílvia Pratgallo",
+          "tienda": "Reformes Montfalgà",
+          "telefono": null,
+          "correo": "silvia@reformesmontfalga.example"
+        },
+        "lineas": []
+      },
+      "tokens": {
+        "entrada": 925,
+        "entradaCache": 0,
+        "salida": 103
+      }
+    },
+    "P040": {
+      "respuesta": {
+        "tipo": "noEsPedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Publicidad Envases",
+          "tienda": null,
+          "telefono": null,
+          "correo": "ofertas@envases.example"
+        },
+        "lineas": []
+      },
+      "tokens": {
+        "entrada": 910,
+        "entradaCache": 0,
+        "salida": 58
+      }
+    },
+    "P038": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Iván",
+          "tienda": null,
+          "telefono": null,
+          "correo": "ivan.obras@correo.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 calentador de gas butano de 11 litros",
+            "cantidad": 1,
+            "busqueda": "calentador de gas butano de 11 litros",
+            "referencia": "AC-CAL-11",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 latiguillo de 1/2\" de 50 cm hembra-hembra",
+            "cantidad": 1,
+            "busqueda": "latiguillo de 1/2\" de 50 cm hembra-hembra",
+            "referencia": "FL-12-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 1997,
+        "entradaCache": 0,
+        "salida": 273
+      }
+    },
+    "P039": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Mercè",
+          "tienda": null,
+          "telefono": null,
+          "correo": "merce.lloguers@correo.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 mecanismes de càrrega de cisterna amb entrada lateral",
+            "cantidad": 2,
+            "busqueda": "mecanismo de carga de cisterna con entrada lateral",
+            "referencia": "CS-LLE-LAT",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 kits de fixació de vàter a terra",
+            "cantidad": 2,
+            "busqueda": "kit de fijación de váter a suelo",
+            "referencia": "CS-FIJ-WC",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 termo elèctric de 50 litres",
+            "cantidad": 1,
+            "busqueda": "termo eléctrico de 50 litros",
+            "referencia": "AC-TER-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2041,
+        "entradaCache": 0,
+        "salida": 324
+      }
+    },
+    "P041": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Jaume Ferriolassa",
+          "tienda": null,
+          "telefono": "+34 600 000 101",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 tes de cobre del 15",
+            "cantidad": 10,
+            "busqueda": "tee de cobre del 15",
+            "referencia": "CU-TE-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 tapones de cobre del 15",
+            "cantidad": 10,
+            "busqueda": "tapón de cobre del 15",
+            "referencia": "CU-TP-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 carrete de estaño",
+            "cantidad": 1,
+            "busqueda": "carrete de estaño",
+            "referencia": "SE-EST-250",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2202,
+        "entradaCache": 0,
+        "salida": 356
+      }
+    },
+    "P042": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Albert Tossalgrell",
+          "tienda": null,
+          "telefono": "+34 600 000 103",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "50 m de tubo multicapa del 20",
+            "cantidad": 50,
+            "busqueda": "tubo multicapa del 20",
+            "referencia": "MC-TM-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 codos multicapa del 20",
+            "cantidad": 10,
+            "busqueda": "codos multicapa del 20",
+            "referencia": "MC-C90-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 tes multicapa del 20",
+            "cantidad": 6,
+            "busqueda": "tes multicapa del 20",
+            "referencia": "MC-TE-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2478,
+        "entradaCache": 0,
+        "salida": 375
+      }
+    },
+    "P043": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Pere Morralbet",
+          "tienda": null,
+          "telefono": "+34 600 000 105",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 bombas 25-60",
+            "cantidad": 2,
+            "busqueda": "bomba 25-60",
+            "referencia": "CA-BOM-2560",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 termomanómetro",
+            "cantidad": 1,
+            "busqueda": "termomanómetro",
+            "referencia": "CA-TMN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 botes de limpiador de circuitos de calefacción",
+            "cantidad": 4,
+            "busqueda": "limpiador de circuitos de calefacción",
+            "referencia": "CA-LIM-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 1952,
+        "entradaCache": 0,
+        "salida": 347
+      }
+    },
+    "P044": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Marta Caldersolla",
+          "tienda": null,
+          "telefono": "+34 600 000 109",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 rotllos de tefló",
+            "cantidad": 10,
+            "busqueda": "rollos de teflón",
+            "referencia": "SE-TEF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 aixetes de rentadora",
+            "cantidad": 5,
+            "busqueda": "grifos de lavadora",
+            "referencia": "GR-LAV-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 telèfons de dutxa de 3 funcions",
+            "cantidad": 5,
+            "busqueda": "teléfono de ducha de 3 funciones",
+            "referencia": "GR-TEL-3",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2197,
+        "entradaCache": 0,
+        "salida": 439
+      }
+    },
+    "P045": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Arnau Pedrallisa",
+          "tienda": null,
+          "telefono": "+34 600 000 110",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "6 tubos pvc 40",
+            "cantidad": 6,
+            "busqueda": "tubo PVC 40",
+            "referencia": "PV-TB-40",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 codos pvc 40 de 87",
+            "cantidad": 10,
+            "busqueda": "codo PVC 40 de 87",
+            "referencia": "PV-C87-40",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 tes pvc 40",
+            "cantidad": 4,
+            "busqueda": "te PVC 40",
+            "referencia": "PV-TE-40",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 cola pvc 250",
+            "cantidad": 1,
+            "busqueda": "cola PVC 250",
+            "referencia": "PV-CL-250",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2583,
+        "entradaCache": 0,
+        "salida": 365
+      }
+    },
+    "P046": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Dolors Fargatell",
+          "tienda": null,
+          "telefono": "+34 600 000 112",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "8 claus de pas de 1/2",
+            "cantidad": 8,
+            "busqueda": "llave de paso de 1/2",
+            "referencia": "LL-ESF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 vàlvules de retenció de 1/2",
+            "cantidad": 4,
+            "busqueda": "válvula de retención de 1/2",
+            "referencia": "VL-RET-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 filtres d'aigua en Y de 3/4",
+            "cantidad": 2,
+            "busqueda": "filtro de agua en Y de 3/4",
+            "referencia": "VL-FY-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2526,
+        "entradaCache": 0,
+        "salida": 417
+      }
+    },
+    "P047": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Glòria Sallavinyet",
+          "tienda": null,
+          "telefono": "+34 600 000 115",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "3 radiadores de aluminio de 4 elementos",
+            "cantidad": 3,
+            "busqueda": "radiador de aluminio de 4 elementos",
+            "referencia": "RD-AL-4",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 llaves de radiador de escuadra 1/2",
+            "cantidad": 3,
+            "busqueda": "llave de radiador de escuadra 1/2",
+            "referencia": "RD-VLL-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 detentores de 1/2",
+            "cantidad": 3,
+            "busqueda": "detentor de 1/2",
+            "referencia": "RD-DET-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2425,
+        "entradaCache": 0,
+        "salida": 348
+      }
+    },
+    "P048": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Joan Ribafosca",
+          "tienda": null,
+          "telefono": "+34 600 000 118",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 termo de 100 litros",
+            "cantidad": 1,
+            "busqueda": "termo de 100 litros",
+            "referencia": "AC-TER-100",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 grupo de seguridad de termo",
+            "cantidad": 1,
+            "busqueda": "grupo de seguridad de termo",
+            "referencia": "AC-GSE-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 ánodo de magnesio",
+            "cantidad": 1,
+            "busqueda": "ánodo de magnesio",
+            "referencia": "AC-ANO-MG",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 1938,
+        "entradaCache": 0,
+        "salida": 280
+      }
+    },
+    "P049": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Ferran Masgrallo",
+          "tienda": null,
+          "telefono": "+34 600 000 121",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "4 llaves de esfera de soldar del 18",
+            "cantidad": 4,
+            "busqueda": "llave de esfera de soldar del 18",
+            "referencia": "LL-ESS-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 codos de cobre del 18",
+            "cantidad": 10,
+            "busqueda": "codo de cobre del 18",
+            "referencia": "CU-C90-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2130,
+        "entradaCache": 0,
+        "salida": 249
+      }
+    },
+    "P052": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Manel Olivassec",
+          "tienda": null,
+          "telefono": "+34 600 000 129",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "6 grifos de jardín de 3/4",
+            "cantidad": 6,
+            "busqueda": "grifo de jardín 3/4",
+            "referencia": "GR-JAR-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 machones de latón de 3/4",
+            "cantidad": 6,
+            "busqueda": "machón de latón 3/4",
+            "referencia": "LT-MAD-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2176,
+        "entradaCache": 0,
+        "salida": 341
+      }
+    },
+    "P050": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Pol Serracalda",
+          "tienda": null,
+          "telefono": "+34 600 000 124",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "20 colzes de multicapa del 26",
+            "cantidad": 20,
+            "busqueda": "codo de multicapa del 26",
+            "referencia": "MC-C90-26",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 tes de multicapa del 26",
+            "cantidad": 10,
+            "busqueda": "tee de multicapa del 26",
+            "referencia": "MC-TE-26",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 tisora per tallar multicapa",
+            "cantidad": 1,
+            "busqueda": "tijera para cortar multicapa",
+            "referencia": "HE-TIJ-MC",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2237,
+        "entradaCache": 0,
+        "salida": 364
+      }
+    },
+    "P051": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Imma Feixaplana",
+          "tienda": null,
+          "telefono": "+34 600 000 125",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 sifones de lavabo extensibles",
+            "cantidad": 2,
+            "busqueda": "sifón de lavabo extensible",
+            "referencia": "DS-SIF-LVE",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 válvulas clic clac de lavabo",
+            "cantidad": 2,
+            "busqueda": "válvula clic clac de lavabo",
+            "referencia": "DS-VAL-LAV",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 llaves de escuadra 1/2 3/8",
+            "cantidad": 4,
+            "busqueda": "llave de escuadra 1/2 3/8",
+            "referencia": "LL-ESC-1238",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 silicona",
+            "cantidad": 1,
+            "busqueda": "silicona",
+            "referencia": "SE-SIL-BL",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 1928,
+        "entradaCache": 0,
+        "salida": 426
+      }
+    },
+    "P053": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Lluís Cardellans",
+          "tienda": null,
+          "telefono": "+34 600 000 131",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 vasos d'expansió de calefacció de 24 l",
+            "cantidad": 2,
+            "busqueda": "vaso de expansión de calefacción 24 l",
+            "referencia": "CA-VE-24",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 vàlvules de seguretat de 3 bar",
+            "cantidad": 2,
+            "busqueda": "válvula de seguridad 3 bar",
+            "referencia": "VL-SEG-3B",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 bomba 25-40",
+            "cantidad": 1,
+            "busqueda": "bomba 25-40",
+            "referencia": "CA-BOM-2540",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2031,
+        "entradaCache": 0,
+        "salida": 441
+      }
+    },
+    "P054": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Lluc Codinaplana",
+          "tienda": null,
+          "telefono": "+34 600 000 137",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 columna de ducha termostática",
+            "cantidad": 1,
+            "busqueda": "columna de ducha termostática",
+            "referencia": "GR-COL",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 flexo de ducha de 1,75?",
+            "cantidad": 1,
+            "busqueda": "flexo de ducha de 1,75",
+            "referencia": "GR-FLX-175",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 1664,
+        "entradaCache": 0,
+        "salida": 276
+      }
+    },
+    "P055": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Rut Fonollerat",
+          "tienda": null,
+          "telefono": "+34 600 000 138",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "30 abraçadores isofòniques del 15",
+            "cantidad": 30,
+            "busqueda": "abrazaderas isofónicas del 15",
+            "referencia": "FI-ISO-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 coquilles del 15",
+            "cantidad": 10,
+            "busqueda": "coquillas del 15",
+            "referencia": "AI-COQ-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2126,
+        "entradaCache": 0,
+        "salida": 349
+      }
+    },
+    "P056": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Núria Coscallendra",
+          "tienda": null,
+          "telefono": "+34 600 000 102",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 cod cu 22",
+            "cantidad": 10,
+            "busqueda": "codo de cobre 22",
+            "referencia": "CU-C90-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 tes cu 22",
+            "cantidad": 6,
+            "busqueda": "tee de cobre 22",
+            "referencia": "CU-TE-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 mang cu 22",
+            "cantidad": 4,
+            "busqueda": "manguito de cobre 22",
+            "referencia": "CU-MG-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2419,
+        "entradaCache": 0,
+        "salida": 365
+      }
+    },
+    "P058": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Enric Bosquerrat",
+          "tienda": null,
+          "telefono": "+34 600 000 113",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "unos codos de cobre del 18",
+            "cantidad": 0,
+            "busqueda": "codos de cobre 18",
+            "referencia": "CU-C90-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 llaves de escuadra de 1/2",
+            "cantidad": 3,
+            "busqueda": "llave de escuadra 1/2",
+            "referencia": "LL-ESC-1238",
+            "seguridad": "dudo",
+            "opciones": [
+              "LL-ESC-1238",
+              "LL-ESC-1212"
+            ],
+            "motivo": "Hay 2 llaves de escuadra de 1/2, una 1/2 x 3/8 y otra 1/2 x 1/2",
+            "pregunta": "¿La llave de escuadra de 1/2 la quieres 1/2 x 3/8 o 1/2 x 1/2?"
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2154,
+        "entradaCache": 0,
+        "salida": 467
+      }
+    },
+    "P060": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Pau Brugalla",
+          "tienda": "Brugalla",
+          "telefono": "+34 600 000 119",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2,5 vasos de expansion de 50 l",
+            "cantidad": 2.5,
+            "busqueda": "vaso de expansión 50 l",
+            "referencia": "CA-VE-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 caldera de condensación 24 kw",
+            "cantidad": 1,
+            "busqueda": "caldera de condensación 24 kW",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 radiadores aluminio 14 elementos",
+            "cantidad": 2,
+            "busqueda": "radiador de aluminio 14 elementos",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2055,
+        "entradaCache": 0,
+        "salida": 446
+      }
+    },
+    "P059": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Teresa Mollfarrà",
+          "tienda": null,
+          "telefono": "+34 600 000 158",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 colzes coure 15",
+            "cantidad": 10,
+            "busqueda": "codos de cobre 15",
+            "referencia": "CU-C90-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 tes del 15 de coure",
+            "cantidad": 5,
+            "busqueda": "tes de cobre 15",
+            "referencia": "CU-TE-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "un parell de claus de pas 3/4",
+            "cantidad": 2,
+            "busqueda": "llaves de paso 3/4",
+            "referencia": "LL-ESF-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 botes de cola pvc de medio litro",
+            "cantidad": 2,
+            "busqueda": "cola PVC de medio litro",
+            "referencia": "PV-CL-500",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2597,
+        "entradaCache": 0,
+        "salida": 457
+      }
+    },
+    "P057": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Toni Torrisquell",
+          "tienda": null,
+          "telefono": "+34 600 000 107",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 abrazaderas del 22",
+            "cantidad": 10,
+            "busqueda": "abrazaderas del 22",
+            "referencia": "FI-MET-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 purgadores",
+            "cantidad": 5,
+            "busqueda": "purgadores",
+            "referencia": "RD-PUR-MAN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 pastas de soldar",
+            "cantidad": 2,
+            "busqueda": "pastas de soldar",
+            "referencia": "SE-PSO-100",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2273,
+        "entradaCache": 0,
+        "salida": 868
+      }
+    },
+    "P061": {
+      "respuesta": {
+        "tipo": "noEsPedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Eva Garrigosta",
+          "tienda": null,
+          "telefono": "+34 600 000 135",
+          "correo": null
+        },
+        "lineas": []
+      },
+      "tokens": {
+        "entrada": 883,
+        "entradaCache": 0,
+        "salida": 86
+      }
+    },
+    "P062": {
+      "respuesta": {
+        "tipo": "noEsPedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Rosa Escudallat",
+          "tienda": null,
+          "telefono": "+34 600 000 104",
+          "correo": null
+        },
+        "lineas": []
+      },
+      "tokens": {
+        "entrada": 882,
+        "entradaCache": 0,
+        "salida": 90
+      }
+    },
+    "P063": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": null,
+          "telefono": "+34 600 000 171",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 mecanismo de llenado de cisterna de entrada inferior",
+            "cantidad": 1,
+            "busqueda": "mecanismo de llenado de cisterna de entrada inferior",
+            "referencia": "CS-LLE-INF",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 latiguillo 1/2 de 30 cm hembra hembra",
+            "cantidad": 1,
+            "busqueda": "latiguillo 1/2 de 30 cm hembra hembra",
+            "referencia": "FL-12-30",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2038,
+        "entradaCache": 0,
+        "salida": 232
+      }
+    },
+    "P065": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Montse",
+          "tienda": null,
+          "telefono": "+34 600 000 173",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 termòstat d'ambient digital",
+            "cantidad": 1,
+            "busqueda": "termostato de ambiente digital",
+            "referencia": "CA-TER-DIG",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 radiador tovalloler",
+            "cantidad": 1,
+            "busqueda": "radiador toallero",
+            "referencia": "RD-TOA-125",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 1837,
+        "entradaCache": 0,
+        "salida": 217
+      }
+    },
+    "P064": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Antonio",
+          "tienda": null,
+          "telefono": "+34 600 000 172",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 grifos de gardin de media",
+            "cantidad": 2,
+            "busqueda": "grifo de jardín de media",
+            "referencia": "GR-JAR-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 yabe grifa",
+            "cantidad": 1,
+            "busqueda": "llave grifa",
+            "referencia": "HE-GRI-14",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 juegos latiguiyos de grifo",
+            "cantidad": 4,
+            "busqueda": "juego latiguillos de grifo",
+            "referencia": "FL-GR-35",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 1981,
+        "entradaCache": 0,
+        "salida": 446
+      }
+    },
+    "P066": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Fontaneria Ferriolassa",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Tubo de cobre 15 mm, barra 5 m",
+            "cantidad": 20,
+            "busqueda": "tubo de cobre 15 mm, barra 5 m",
+            "referencia": "CU-TB-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Codo cobre 90° 15 mm",
+            "cantidad": 60,
+            "busqueda": "codo de cobre 90° 15 mm",
+            "referencia": "CU-C90-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Te cobre 15 mm",
+            "cantidad": 20,
+            "busqueda": "te de cobre 15 mm",
+            "referencia": "CU-TE-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Manguito cobre 15 mm",
+            "cantidad": 30,
+            "busqueda": "manguito de cobre 15 mm",
+            "referencia": "CU-MG-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Racor cobre 15 mm rosca macho 1/2\"",
+            "cantidad": 12,
+            "busqueda": "racor de cobre 15 mm rosca macho 1/2\"",
+            "referencia": "CU-RM-1512",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3218,
+        "entradaCache": 0,
+        "salida": 461
+      }
+    },
+    "P067": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Ferreteria Escudallat",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "4 Grifo monomando lavabo",
+            "cantidad": 4,
+            "busqueda": "grifo monomando lavabo",
+            "referencia": "GR-MLV",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 Grifo monomando baño y ducha",
+            "cantidad": 3,
+            "busqueda": "grifo monomando baño y ducha",
+            "referencia": "GR-MBD",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 Teléfono de ducha 1 función",
+            "cantidad": 10,
+            "busqueda": "teléfono de ducha 1 función",
+            "referencia": "GR-TEL-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 Flexo de ducha 1,50 m",
+            "cantidad": 10,
+            "busqueda": "flexo de ducha 1,50 m",
+            "referencia": "GR-FLX-150",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 Barra de ducha con soporte",
+            "cantidad": 3,
+            "busqueda": "barra de ducha con soporte",
+            "referencia": "GR-BAR",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "20 Aireador M24",
+            "cantidad": 20,
+            "busqueda": "aireador M24",
+            "referencia": "GR-AIR-24",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3072,
+        "entradaCache": 0,
+        "salida": 476
+      }
+    },
+    "P068": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Ferreteria Caldersolla",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "3 Sifón de bañera",
+            "cantidad": 3,
+            "busqueda": "sifón de bañera",
+            "referencia": "DS-SIF-BAN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 Sifón desagüe lavadora",
+            "cantidad": 6,
+            "busqueda": "sifón desagüe lavadora",
+            "referencia": "DS-SIF-LAV",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 Válvula desagüe bidé",
+            "cantidad": 2,
+            "busqueda": "válvula desagüe bidé",
+            "referencia": "DS-VAL-BI",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 Sumidero sifónico 15 x 15 cm",
+            "cantidad": 4,
+            "busqueda": "sumidero sifónico 15 x 15 cm",
+            "referencia": "DS-SUM-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 Junta manguetón 110 mm",
+            "cantidad": 10,
+            "busqueda": "junta manguetón 110 mm",
+            "referencia": "DS-JMG-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2791,
+        "entradaCache": 0,
+        "salida": 476
+      }
+    },
+    "P069": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Ferreteria Querolgat",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Junta de fibra 1/2\" (bolsa de 10)",
+            "cantidad": 10,
+            "busqueda": "junta de fibra 1/2\"",
+            "referencia": "SE-JFI-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Junta de fibra 1\" (bolsa de 10)",
+            "cantidad": 5,
+            "busqueda": "junta de fibra 1\"",
+            "referencia": "SE-JFI-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Junta de goma 1/2\" (bolsa de 10)",
+            "cantidad": 10,
+            "busqueda": "junta de goma 1/2\"",
+            "referencia": "SE-JGO-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Junta de goma 3/4\" (bolsa de 10)",
+            "cantidad": 10,
+            "busqueda": "junta de goma 3/4\"",
+            "referencia": "SE-JGO-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Hilo sellador de roscas 50 m",
+            "cantidad": 6,
+            "busqueda": "hilo sellador de roscas 50 m",
+            "referencia": "SE-HIL-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Pasta selladora para roscas 150 g",
+            "cantidad": 6,
+            "busqueda": "pasta selladora para roscas 150 g",
+            "referencia": "SE-PSE-150",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3220,
+        "entradaCache": 0,
+        "salida": 529
+      }
+    },
+    "P070": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Ferreteria Tordallops",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 Colze de llautó femella-femella 1/2\"",
+            "cantidad": 10,
+            "busqueda": "codo de latón hembra-hembra 1/2\"",
+            "referencia": "LT-CHH-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 Te de llautó 1/2\"",
+            "cantidad": 10,
+            "busqueda": "te de latón 1/2\"",
+            "referencia": "LT-TEH-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "20 Tap mascle de llautó 1/2\"",
+            "cantidad": 20,
+            "busqueda": "tapón macho de latón 1/2\"",
+            "referencia": "LT-TPM-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 Maniguet de llautó 3/4\"",
+            "cantidad": 10,
+            "busqueda": "manguito de latón 3/4\"",
+            "referencia": "LT-MHH-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3804,
+        "entradaCache": 0,
+        "salida": 475
+      }
+    },
+    "P072": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Ferreteria Arenyolet",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Cartucho de gas para soplete 400 g",
+            "cantidad": 12,
+            "busqueda": "cartucho de gas para soplete 400 g",
+            "referencia": "SE-GAS-400",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Soplete",
+            "cantidad": 2,
+            "busqueda": "soplete",
+            "referencia": "SE-SOP",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Llave grifa 14\"",
+            "cantidad": 2,
+            "busqueda": "llave grifa 14\"",
+            "referencia": "HE-GRI-14",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Llave para tuercas de lavabo",
+            "cantidad": 2,
+            "busqueda": "llave para tuercas de lavabo",
+            "referencia": "HE-LLL",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Cortatubos cobre 3-30 mm",
+            "cantidad": 1,
+            "busqueda": "cortatubos cobre 3-30 mm",
+            "referencia": "HE-CTT-30",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2131,
+        "entradaCache": 0,
+        "salida": 438
+      }
+    },
+    "P071": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Ferreteria Cabrafiga",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Mecanismo descarga doble pulsador",
+            "cantidad": 6,
+            "busqueda": "mecanismo de descarga doble pulsador",
+            "referencia": "CS-DES-DP",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Mecanismo llenado entrada lateral",
+            "cantidad": 6,
+            "busqueda": "mecanismo de llenado entrada lateral",
+            "referencia": "CS-LLE-LAT",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Mecanismo llenado entrada inferior",
+            "cantidad": 4,
+            "busqueda": "mecanismo de llenado entrada inferior",
+            "referencia": "CS-LLE-INF",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Kit reparación cisterna",
+            "cantidad": 3,
+            "busqueda": "kit de reparación de cisterna",
+            "referencia": "CS-KIT-REP",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Kit fijación inodoro",
+            "cantidad": 5,
+            "busqueda": "kit de fijación de inodoro",
+            "referencia": "CS-FIJ-WC",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 1960,
+        "entradaCache": 0,
+        "salida": 448
+      }
+    },
+    "P073": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Gerard Esquellat",
+          "tienda": "Ferreteria Esquellat",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "15 Llave de paso esfera 1/2\"",
+            "cantidad": 15,
+            "busqueda": "llave de paso esfera 1/2\"",
+            "referencia": "LL-ESF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 Llave de paso esfera 1\"",
+            "cantidad": 5,
+            "busqueda": "llave de paso esfera 1\"",
+            "referencia": "LL-ESF-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 Llave de paso esfera 1 1/4\"",
+            "cantidad": 2,
+            "busqueda": "llave de paso esfera 1 1/4\"",
+            "referencia": "LL-ESF-114",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 Llave corte mariposa 1/2\"",
+            "cantidad": 6,
+            "busqueda": "llave corte mariposa 1/2\"",
+            "referencia": "LL-MAR-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 Válvula retención 1\"",
+            "cantidad": 3,
+            "busqueda": "válvula retención 1\"",
+            "referencia": "VL-RET-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4107,
+        "entradaCache": 0,
+        "salida": 450
+      }
+    },
+    "P074": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Clima Morralbet",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "6           Radiador aluminio 10 elementos",
+            "cantidad": 6,
+            "busqueda": "radiador de aluminio 10 elementos",
+            "referencia": "RD-AL-10",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4           Radiador aluminio 6 elementos",
+            "cantidad": 4,
+            "busqueda": "radiador de aluminio 6 elementos",
+            "referencia": "RD-AL-6",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10          Kit de montaje de radiador",
+            "cantidad": 10,
+            "busqueda": "kit de montaje de radiador",
+            "referencia": "RD-KIT-MON",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10          Soportes radiador (par)",
+            "cantidad": 10,
+            "busqueda": "soportes de radiador (par)",
+            "referencia": "RD-SOP-PAR",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10          Válvula termostatizable escuadra 1/2\"",
+            "cantidad": 10,
+            "busqueda": "válvula termostatizable escuadra 1/2\"",
+            "referencia": "RD-VTZ-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10          Cabezal termostático M30",
+            "cantidad": 10,
+            "busqueda": "cabezal termostático M30",
+            "referencia": "RD-CAB-M30",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10          Detentor escuadra 1/2\"",
+            "cantidad": 10,
+            "busqueda": "detentor escuadra 1/2\"",
+            "referencia": "RD-DET-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3059,
+        "entradaCache": 0,
+        "salida": 656
+      }
+    },
+    "P075": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Calefaccions Rocabrunet",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Vas d'expansió calefacció 18 l",
+            "cantidad": 2,
+            "busqueda": "vaso de expansión calefacción 18 l",
+            "referencia": "CA-VE-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Bomba circuladora 25-60",
+            "cantidad": 2,
+            "busqueda": "bomba circuladora 25-60",
+            "referencia": "CA-BOM-2560",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Filtre magnètic 3/4\"",
+            "cantidad": 2,
+            "busqueda": "filtro magnético 3/4\"",
+            "referencia": "CA-FMG-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Clau d'ompliment de caldera 1/2\"",
+            "cantidad": 2,
+            "busqueda": "llave de llenado de caldera 1/2\"",
+            "referencia": "CA-LLE-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Col·lector de calefacció 3 sortides",
+            "cantidad": 2,
+            "busqueda": "colector de calefacción 3 salidas",
+            "referencia": "CA-COL-3",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2791,
+        "entradaCache": 0,
+        "salida": 441
+      }
+    },
+    "P076": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Instal·lacions Pedrallisa",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 Tubo PVC evacuación 50 mm, 3 m",
+            "cantidad": 10,
+            "busqueda": "tubo PVC evacuación 50 mm, 3 m",
+            "referencia": "PV-TB-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "15 Codo PVC 87° 50 mm",
+            "cantidad": 15,
+            "busqueda": "codo PVC 87° 50 mm",
+            "referencia": "PV-C87-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 Codo PVC 45° 50 mm",
+            "cantidad": 10,
+            "busqueda": "codo PVC 45° 50 mm",
+            "referencia": "PV-C45-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "8 Te PVC 50 mm",
+            "cantidad": 8,
+            "busqueda": "te PVC 50 mm",
+            "referencia": "PV-TE-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 Manguito PVC 50 mm",
+            "cantidad": 10,
+            "busqueda": "manguito PVC 50 mm",
+            "referencia": "PV-MG-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 Limpiador PVC 1 l",
+            "cantidad": 2,
+            "busqueda": "limpiador PVC 1 l",
+            "referencia": "PV-LM-1000",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4351,
+        "entradaCache": 0,
+        "salida": 528
+      }
+    },
+    "P077": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Instal·lacions Serracalda",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Tubo multicapa 20 mm, rollo 100 m",
+            "cantidad": 3,
+            "busqueda": "tubo multicapa 20 mm rollo 100 m",
+            "referencia": "MC-TR-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Manguito multicapa 20 mm",
+            "cantidad": 20,
+            "busqueda": "manguito multicapa 20 mm",
+            "referencia": "MC-MG-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Reducción multicapa 20 a 16 mm",
+            "cantidad": 15,
+            "busqueda": "reducción multicapa 20 a 16 mm",
+            "referencia": "MC-RD-2016",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Racor multicapa 20 mm macho 3/4\"",
+            "cantidad": 10,
+            "busqueda": "racor multicapa 20 mm macho 3/4\"",
+            "referencia": "MC-RM-2034",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Codo multicapa 20 mm con placa 1/2\"",
+            "cantidad": 12,
+            "busqueda": "codo multicapa 20 mm con placa 1/2\"",
+            "referencia": "MC-CP-2012",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Tapón multicapa 20 mm",
+            "cantidad": 6,
+            "busqueda": "tapón multicapa 20 mm",
+            "referencia": "MC-TP-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3638,
+        "entradaCache": 0,
+        "salida": 521
+      }
+    },
+    "P078": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Instal·lacions Gorgatell",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Tubo PPR 32 mm, barra 4 m",
+            "cantidad": 8,
+            "busqueda": "tubo PPR 32 mm barra 4 m",
+            "referencia": "PP-TB-32",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Codo PPR 32 mm",
+            "cantidad": 24,
+            "busqueda": "codo PPR 32 mm",
+            "referencia": "PP-C90-32",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Te PPR 32 mm",
+            "cantidad": 10,
+            "busqueda": "te PPR 32 mm",
+            "referencia": "PP-TE-32",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Manguito PPR 32 mm",
+            "cantidad": 10,
+            "busqueda": "manguito PPR 32 mm",
+            "referencia": "PP-MG-32",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2919,
+        "entradaCache": 0,
+        "salida": 347
+      }
+    },
+    "P079": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Reformes Bosquerrat",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 Columna de ducha termostática",
+            "cantidad": 2,
+            "busqueda": "columna de ducha termostática",
+            "referencia": "GR-COL",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 Válvula desagüe plato de ducha 90 mm",
+            "cantidad": 2,
+            "busqueda": "válvula desagüe plato de ducha 90 mm",
+            "referencia": "DS-VAL-DU",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 Bañera acrílica 160 x 70",
+            "cantidad": 1,
+            "busqueda": "bañera acrílica 160 x 70",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 Grifo monomando fregadero caño alto",
+            "cantidad": 1,
+            "busqueda": "grifo monomando fregadero caño alto",
+            "referencia": "GR-MFR",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 Latiguillos grifo M10 x 3/8\" 35 cm (juego de 2)",
+            "cantidad": 3,
+            "busqueda": "latiguillos grifo M10 x 3/8\" 35 cm",
+            "referencia": "FL-GR-35",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2847,
+        "entradaCache": 0,
+        "salida": 509
+      }
+    },
+    "P081": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Carme Ribasquera",
+          "tienda": "Ferreteria Malagrida",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Codo 22 mm",
+            "cantidad": 30,
+            "busqueda": "codo 22 mm",
+            "referencia": "CU-C90-22",
+            "seguridad": "dudo",
+            "opciones": [
+              "CU-C90-22",
+              "MC-C90-22"
+            ],
+            "motivo": "Hay 2 codos del 22: de cobre y de multicapa",
+            "pregunta": "¿El codo del 22 lo quieres de cobre o de multicapa?"
+          },
+          {
+            "loQuePidio": "Codo latón 3/4\"",
+            "cantidad": 10,
+            "busqueda": "codo latón 3/4\"",
+            "referencia": "LT-CHH-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Purgador automático",
+            "cantidad": 10,
+            "busqueda": "purgador automático",
+            "referencia": "RD-PUR-AUT",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Tapón radiador 1\"",
+            "cantidad": 0,
+            "busqueda": "tapón radiador 1\"",
+            "referencia": "RD-TAP-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Latiguillo 1/2\" 20 cm",
+            "cantidad": 400,
+            "busqueda": "latiguillo 1/2\" 20 cm",
+            "referencia": "FL-12-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 3090,
+        "entradaCache": 0,
+        "salida": 583
+      }
+    },
+    "P080": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Climatització Batllorell",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "3 Cronotermostato de ambiente",
+            "cantidad": 3,
+            "busqueda": "cronotermostato de ambiente",
+            "referencia": "CA-TER-CRO",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 Válvula mezcladora termostática 3/4\"",
+            "cantidad": 1,
+            "busqueda": "válvula mezcladora termostática 3/4\"",
+            "referencia": "VL-MEZ-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 Reductor de presión 3/4\"",
+            "cantidad": 2,
+            "busqueda": "reductor de presión 3/4\"",
+            "referencia": "VL-RPR-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 Unidad exterior de aire acondicionado",
+            "cantidad": 1,
+            "busqueda": "unidad exterior de aire acondicionado",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2239,
+        "entradaCache": 0,
+        "salida": 400
+      }
+    },
+    "P082": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Calefaccions Clotaverd",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Ref. CA-VE-50",
+            "cantidad": 1,
+            "busqueda": "CA-VE-50",
+            "referencia": "CA-VE-50",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Ref. RD-AL-8",
+            "cantidad": 5,
+            "busqueda": "RD-AL-8",
+            "referencia": "RD-AL-8",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Ref. CA-BOM-9999",
+            "cantidad": 1,
+            "busqueda": "CA-BOM-9999",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Ref. VL-SEG-3B",
+            "cantidad": 2,
+            "busqueda": "VL-SEG-3B",
+            "referencia": "VL-SEG-3B",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2597,
+        "entradaCache": 0,
+        "salida": 379
+      }
+    },
+    "P085": {
+      "respuesta": {
+        "tipo": "noEsPedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": null,
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": []
+      },
+      "tokens": {
+        "entrada": 921,
+        "entradaCache": 0,
+        "salida": 73
+      }
+    },
+    "P084": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Comunidad de vecinos del bloque 4",
+          "tienda": null,
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Llave de paso de esfera 3/4\"",
+            "cantidad": 2,
+            "busqueda": "llave de paso de esfera 3/4\"",
+            "referencia": "LL-ESF-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Filtro de agua en Y 3/4\"",
+            "cantidad": 1,
+            "busqueda": "filtro de agua en Y 3/4\"",
+            "referencia": "VL-FY-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Manómetro 0 a 4 bar",
+            "cantidad": 1,
+            "busqueda": "manómetro 0 a 4 bar",
+            "referencia": "CA-MAN-4",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2325,
+        "entradaCache": 0,
+        "salida": 324
+      }
+    },
+    "P083": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Calefaccions Vinyamorta",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "rad. alum. 12 elem.",
+            "cantidad": 3,
+            "busqueda": "radiador de aluminio 12 elementos",
+            "referencia": "RD-AL-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "válv. termost. 1/2 c/ cabezal y det.",
+            "cantidad": 3,
+            "busqueda": "válvula termostática 1/2 con cabezal y detentor",
+            "referencia": "RD-KIT-TER",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "reducc. rad. 1 a 1/2 izq.",
+            "cantidad": 3,
+            "busqueda": "reducción radiador 1 a 1/2 izquierda",
+            "referencia": "RD-RED-112I",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "reducc. rad. 1 a 1/2 dcha.",
+            "cantidad": 3,
+            "busqueda": "reducción radiador 1 a 1/2 derecha",
+            "referencia": "RD-RED-112D",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "jtas. rad. 1\" (bolsa)",
+            "cantidad": 1,
+            "busqueda": "juntas radiador 1\"",
+            "referencia": "RD-JUN-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2827,
+        "entradaCache": 0,
+        "salida": 497
+      }
+    },
+    "P086": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Vilanoguer",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 codos cobre 15",
+            "cantidad": 10,
+            "busqueda": "codo de cobre 15",
+            "referencia": "CU-C90-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 tes cobre 15",
+            "cantidad": 6,
+            "busqueda": "te de cobre 15",
+            "referencia": "CU-TE-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 llaves de paso 3/4",
+            "cantidad": 4,
+            "busqueda": "llave de paso 3/4",
+            "referencia": "LL-ESF-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4679,
+        "entradaCache": 2560,
+        "salida": 404
+      }
+    },
+    "P087": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Lampisteria Fargatell",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "5 aixetes de jardí 1/2",
+            "cantidad": 5,
+            "busqueda": "grifo de jardín 1/2",
+            "referencia": "GR-JAR-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "8 rotllos de tefló",
+            "cantidad": 8,
+            "busqueda": "rollos de teflón",
+            "referencia": "SE-TEF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 tubs de silicona",
+            "cantidad": 2,
+            "busqueda": "tubos de silicona",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4669,
+        "entradaCache": 0,
+        "salida": 452
+      }
+    },
+    "P088": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Ferreteria Querolgat",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "6 flexos ducha 1,50",
+            "cantidad": 6,
+            "busqueda": "flexo ducha 1,50",
+            "referencia": "GR-FLX-150",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 sifones bañera",
+            "cantidad": 4,
+            "busqueda": "sifón bañera",
+            "referencia": "DS-SIF-BAN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 aireadores M24",
+            "cantidad": 10,
+            "busqueda": "aireador M24",
+            "referencia": "GR-AIR-24",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 grifos lavadora",
+            "cantidad": 3,
+            "busqueda": "grifo lavadora",
+            "referencia": "GR-LAV-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4455,
+        "entradaCache": 0,
+        "salida": 449
+      }
+    },
+    "P089": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Lampisteria Masgarallo",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "12 codos multicapa 20",
+            "cantidad": 12,
+            "busqueda": "codo multicapa 20",
+            "referencia": "MC-C90-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 tes multicapa 20",
+            "cantidad": 6,
+            "busqueda": "te multicapa 20",
+            "referencia": "MC-TE-20",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 calibrador multicapa",
+            "cantidad": 1,
+            "busqueda": "calibrador multicapa",
+            "referencia": "HE-CAL-MC",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4668,
+        "entradaCache": 0,
+        "salida": 441
+      }
+    },
+    "P091": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Lampisteria Olivassec",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "4 radiadors alumini 6 elements",
+            "cantidad": 4,
+            "busqueda": "radiador de aluminio 6 elementos",
+            "referencia": "RD-AL-6",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 detentors 1/2",
+            "cantidad": 4,
+            "busqueda": "detentor 1/2",
+            "referencia": "RD-DET-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 purgadors manuals",
+            "cantidad": 4,
+            "busqueda": "purgador manual",
+            "referencia": "RD-PUR-MAN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4473,
+        "entradaCache": 0,
+        "salida": 384
+      }
+    },
+    "P090": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Feixaplana",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "3 tubos PVC 110",
+            "cantidad": 3,
+            "busqueda": "tubo PVC 110",
+            "referencia": "PV-TB-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 codos PVC 110 45°",
+            "cantidad": 4,
+            "busqueda": "codo PVC 110 45°",
+            "referencia": "PV-C45-110",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 cola PVC 500",
+            "cantidad": 1,
+            "busqueda": "cola PVC 500",
+            "referencia": "PV-CL-500",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4463,
+        "entradaCache": 0,
+        "salida": 379
+      }
+    },
+    "P092": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Pallerosa",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 termo 80 litros",
+            "cantidad": 1,
+            "busqueda": "termo 80 litros",
+            "referencia": "AC-TER-80",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 latiguillos 3/4 30 cm",
+            "cantidad": 2,
+            "busqueda": "latiguillos 3/4 30 cm",
+            "referencia": "FL-34-30",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 grupo seguridad termo",
+            "cantidad": 1,
+            "busqueda": "grupo seguridad termo",
+            "referencia": "AC-GSE-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4240,
+        "entradaCache": 0,
+        "salida": 369
+      }
+    },
+    "P093": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Fontaneria Bruguerall",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 grifos lavabo monomando",
+            "cantidad": 2,
+            "busqueda": "grifo de lavabo monomando",
+            "referencia": "GR-MLV",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 sifones botella lavabo",
+            "cantidad": 2,
+            "busqueda": "sifón botella lavabo",
+            "referencia": "DS-SIF-LVB",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 llaves escuadra 1/2 x 1/2",
+            "cantidad": 4,
+            "busqueda": "llave de escuadra 1/2 x 1/2",
+            "referencia": "LL-ESC-1212",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4407,
+        "entradaCache": 0,
+        "salida": 320
+      }
+    },
+    "P094": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": null,
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "8 cod. cu 28",
+            "cantidad": 8,
+            "busqueda": "codo de cobre 28",
+            "referencia": "CU-C90-28",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 mang. cu 28",
+            "cantidad": 4,
+            "busqueda": "manguito de cobre 28",
+            "referencia": "CU-MG-28",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 red cu 28-22",
+            "cantidad": 2,
+            "busqueda": "reducción de cobre 28-22",
+            "referencia": "CU-RD-2822",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 barras cu 28",
+            "cantidad": 3,
+            "busqueda": "barra de cobre 28",
+            "referencia": "CU-TB-28",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4900,
+        "entradaCache": 0,
+        "salida": 551
+      }
+    },
+    "P097": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": null,
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "15 codos cobre 18",
+            "cantidad": 15,
+            "busqueda": "codo cobre 18",
+            "referencia": "CU-C90-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 barras cobre 18",
+            "cantidad": 5,
+            "busqueda": "barra cobre 18",
+            "referencia": "CU-TB-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 pasta soldar 250 g",
+            "cantidad": 1,
+            "busqueda": "pasta soldar 250 g",
+            "referencia": "SE-PSO-250",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4493,
+        "entradaCache": 0,
+        "salida": 364
+      }
+    },
+    "P098": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": null,
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "20 abrazaderas isofónicas 28",
+            "cantidad": 20,
+            "busqueda": "abrazaderas isofónicas 28",
+            "referencia": "FI-ISO-28",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 coquillas 28",
+            "cantidad": 10,
+            "busqueda": "coquillas 28",
+            "referencia": "AI-COQ-28",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 varillas M8",
+            "cantidad": 6,
+            "busqueda": "varillas M8",
+            "referencia": "FI-VAR-M8",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "7 cajas de tornillos",
+            "cantidad": 7,
+            "busqueda": "cajas de tornillos",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4517,
+        "entradaCache": 0,
+        "salida": 504
+      }
+    },
+    "P099": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Fontaneria Masclans",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "2 bombes 25-40",
+            "cantidad": 2,
+            "busqueda": "bomba 25-40",
+            "referencia": "CA-BOM-2540",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 vas expansió 35 l",
+            "cantidad": 1,
+            "busqueda": "vaso de expansión 35 l",
+            "referencia": "CA-VE-35",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 vàlvules seguretat 3 bar",
+            "cantidad": 3,
+            "busqueda": "válvula de seguridad 3 bar",
+            "referencia": "VL-SEG-3B",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4240,
+        "entradaCache": 0,
+        "salida": 315
+      }
+    },
+    "P095": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Fornell granat",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 manguitos 1/2",
+            "cantidad": 10,
+            "busqueda": "manguito 1/2",
+            "referencia": "LT-MHH-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 llaves paso 1/2",
+            "cantidad": 5,
+            "busqueda": "llave de paso 1/2",
+            "referencia": "LL-ESF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 estribos",
+            "cantidad": 2,
+            "busqueda": "estribo",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4434,
+        "entradaCache": 0,
+        "salida": 1065
+      }
+    },
+    "P096": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": null,
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "1 mecanisme des… cisterna",
+            "cantidad": 1,
+            "busqueda": "mecanismo de cisterna",
+            "referencia": "CS-DES-DP",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 grifos bide",
+            "cantidad": 2,
+            "busqueda": "grifo de bidé",
+            "referencia": "GR-MBI",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "1 plat de dutxa 80-80",
+            "cantidad": 1,
+            "busqueda": "plato de ducha 80-80",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4280,
+        "entradaCache": 0,
+        "salida": 1285
+      }
+    },
+    "E1": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Ramon Vallsurtell",
+          "tienda": "Fontaneria Vallsurtell",
+          "telefono": null,
+          "correo": "ramon@vallsurtell.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "10 tubos de cobre de 15 mm, barra de 5 m",
+            "cantidad": 10,
+            "busqueda": "tubo de cobre 15 mm barra 5 m",
+            "referencia": "CU-TB-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "20 codos de cobre de 90° de 15 mm",
+            "cantidad": 20,
+            "busqueda": "codo de cobre 90° 15 mm",
+            "referencia": "CU-C90-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 llaves de paso de esfera de 1/2\"",
+            "cantidad": 4,
+            "busqueda": "llave de paso de esfera 1/2\"",
+            "referencia": "LL-ESF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 botes de pasta de soldar de 250 g",
+            "cantidad": 2,
+            "busqueda": "pasta de soldar 250 g",
+            "referencia": "SE-PSO-250",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2751,
+        "entradaCache": 0,
+        "salida": 444
+      }
+    },
+    "E2": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Toni Torrisquell",
+          "tienda": null,
+          "telefono": "+34 600 000 107",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "20 codos cu del 22",
+            "cantidad": 20,
+            "busqueda": "codos de cobre del 22",
+            "referencia": "CU-C90-22",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 manguitos del 22",
+            "cantidad": 10,
+            "busqueda": "manguitos del 22",
+            "referencia": "CU-MG-22",
+            "seguridad": "dudo",
+            "opciones": [
+              "CU-MG-22",
+              "MC-MG-22"
+            ],
+            "motivo": "Hay 2 manguitos del 22: de cobre y de multicapa",
+            "pregunta": "¿Los manguitos del 22 son de cobre o de multicapa?"
+          },
+          {
+            "loQuePidio": "2 rollos teflon",
+            "cantidad": 2,
+            "busqueda": "rollos de teflón",
+            "referencia": "SE-TEF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2445,
+        "entradaCache": 0,
+        "salida": 355
+      }
+    },
+    "E5": {
+      "respuesta": {
+        "tipo": "ilegible",
+        "motivoIlegible": "La foto está muy borrosa y oscura: no se leen con seguridad los productos ni las cantidades.",
+        "remitente": {
+          "nombre": null,
+          "tienda": null,
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": []
+      },
+      "tokens": {
+        "entrada": 3134,
+        "entradaCache": 0,
+        "salida": 81
+      }
+    },
+    "P100": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": null,
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "6 codos 15",
+            "cantidad": 6,
+            "busqueda": "codo 15",
+            "referencia": "CU-C90-15",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 vasos expansión 24",
+            "cantidad": 4,
+            "busqueda": "vaso de expansión 24",
+            "referencia": "CA-VE-24",
+            "seguridad": "dudo",
+            "opciones": [
+              "CA-VE-24",
+              "CA-VS-24"
+            ],
+            "motivo": "Hay 2 vasos de expansión de 24 l: para calefacción y para agua sanitaria",
+            "pregunta": "¿El vaso de expansión de 24 l es para calefacción o para agua sanitaria?"
+          },
+          {
+            "loQuePidio": "12 tapones cobre 18",
+            "cantidad": 12,
+            "busqueda": "tapón de cobre 18",
+            "referencia": "CU-TP-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4633,
+        "entradaCache": 0,
+        "salida": 853
+      }
+    },
+    "E6": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Sílvia Pratgallo",
+          "tienda": "Reformes Montfalgà",
+          "telefono": null,
+          "correo": "silvia@reformesmontfalga.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "4 válvulas termostáticas para radiador con cabezal wifi",
+            "cantidad": 4,
+            "busqueda": "válvula termostática para radiador con cabezal wifi",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 llaves de escuadra 1/2 x 3/8",
+            "cantidad": 2,
+            "busqueda": "llave de escuadra 1/2 x 3/8",
+            "referencia": "LL-ESC-1238",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 latiguillos de 40 cm",
+            "cantidad": 6,
+            "busqueda": "latiguillo de 40 cm",
+            "referencia": "FL-12-40",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2453,
+        "entradaCache": 0,
+        "salida": 410
+      }
+    },
+    "E3": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Carme Ribasquera",
+          "tienda": "Ferreteria Malagrida",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "Llave de paso de esfera 1/2\"",
+            "cantidad": 6,
+            "busqueda": "llave de paso de esfera 1/2\"",
+            "referencia": "LL-ESF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Llave de paso de esfera 3/4\"",
+            "cantidad": 4,
+            "busqueda": "llave de paso de esfera 3/4\"",
+            "referencia": "LL-ESF-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Grifo de jardín 1/2\"",
+            "cantidad": 5,
+            "busqueda": "grifo de jardín 1/2\"",
+            "referencia": "GR-JAR-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Cinta de teflón 12 m",
+            "cantidad": 20,
+            "busqueda": "cinta de teflón 12 m",
+            "referencia": "SE-TEF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Latiguillo flexible 1/2\" 30 cm",
+            "cantidad": 10,
+            "busqueda": "latiguillo flexible 1/2\" 30 cm",
+            "referencia": "FL-12-30",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Latiguillo flexible 1/2\" 40 cm",
+            "cantidad": 0,
+            "busqueda": "latiguillo flexible 1/2\" 40 cm",
+            "referencia": "FL-12-40",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Sifón de lavabo extensible",
+            "cantidad": 6,
+            "busqueda": "sifón de lavabo extensible",
+            "referencia": "DS-SIF-LVE",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Válvula de desagüe de lavabo",
+            "cantidad": 4,
+            "busqueda": "válvula de desagüe de lavabo",
+            "referencia": "DS-VAL-LAV",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Tapón de radiador 1\"",
+            "cantidad": 8,
+            "busqueda": "tapón de radiador 1\"",
+            "referencia": "RD-TAP-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Purgador manual de radiador",
+            "cantidad": 12,
+            "busqueda": "purgador manual de radiador",
+            "referencia": "RD-PUR-MAN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Junta de fibra 3/4\" (bolsa de 10)",
+            "cantidad": 5,
+            "busqueda": "junta de fibra 3/4\"",
+            "referencia": "SE-JFI-34",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "Silicona sanitaria blanca 280 ml",
+            "cantidad": 12,
+            "busqueda": "silicona sanitaria blanca 280 ml",
+            "referencia": "SE-SIL-BL",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 4615,
+        "entradaCache": 0,
+        "salida": 906
+      }
+    },
+    "E7": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Marc",
+          "tienda": null,
+          "telefono": "+34 600 000 117",
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "3 radiadores de aluminio de 6 elementos",
+            "cantidad": 3,
+            "busqueda": "radiador de aluminio de 6 elementos",
+            "referencia": "RD-AL-6",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "6 tapones de radiador de 1\"",
+            "cantidad": 6,
+            "busqueda": "tapón de radiador de 1\"",
+            "referencia": "RD-TAP-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2061,
+        "entradaCache": 0,
+        "salida": 297
+      }
+    },
+    "E4": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": null,
+          "tienda": "Sanroma",
+          "telefono": null,
+          "correo": null
+        },
+        "lineas": [
+          {
+            "loQuePidio": "6 claus de pas de 1/2",
+            "cantidad": 6,
+            "busqueda": "llave de paso de 1/2",
+            "referencia": "LL-ESF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 colzes del 16",
+            "cantidad": 10,
+            "busqueda": "codo del 16",
+            "referencia": "CU-C90-16",
+            "seguridad": "dudo",
+            "opciones": [
+              "CU-C90-16",
+              "MC-C90-16"
+            ],
+            "motivo": "Hay 2 codos del 16: de cobre y de multicapa",
+            "pregunta": "¿Los codos del 16 los quieres de cobre o de multicapa?"
+          },
+          {
+            "loQuePidio": "2 vasos d'expansió de 8 l",
+            "cantidad": 2,
+            "busqueda": "vaso de expansión de 8 l",
+            "referencia": "CA-VE-8",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "4 purgadors automàtics",
+            "cantidad": 4,
+            "busqueda": "purgador automático",
+            "referencia": "RD-PUR-AUT",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "3 tubs de silicona",
+            "cantidad": 3,
+            "busqueda": "tubo de silicona",
+            "referencia": null,
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "5 rotllos de tefló",
+            "cantidad": 5,
+            "busqueda": "rollo de teflón",
+            "referencia": "SE-TEF-12",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 5467,
+        "entradaCache": 0,
+        "salida": 816
+      }
+    },
+    "E9": {
+      "respuesta": {
+        "tipo": "noEsPedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Eva Garrigosta",
+          "tienda": null,
+          "telefono": "+34 600 000 135",
+          "correo": null
+        },
+        "lineas": []
+      },
+      "tokens": {
+        "entrada": 886,
+        "entradaCache": 0,
+        "salida": 91
+      }
+    },
+    "E8": {
+      "respuesta": {
+        "tipo": "pedido",
+        "motivoIlegible": null,
+        "remitente": {
+          "nombre": "Quim Ferrandolla",
+          "tienda": null,
+          "telefono": null,
+          "correo": "quim@rovello.example"
+        },
+        "lineas": [
+          {
+            "loQuePidio": "500 purgadores manuales de radiador",
+            "cantidad": 500,
+            "busqueda": "purgador manual de radiador",
+            "referencia": "RD-PUR-MAN",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "10 tapones de radiador de 1\"",
+            "cantidad": 10,
+            "busqueda": "tapón de radiador de 1\"",
+            "referencia": "RD-TAP-1",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          },
+          {
+            "loQuePidio": "2 vasos de expansión de 18 l",
+            "cantidad": 2,
+            "busqueda": "vaso de expansión de 18 l",
+            "referencia": "CA-VE-18",
+            "seguridad": "segura",
+            "opciones": [],
+            "motivo": null,
+            "pregunta": null
+          }
+        ]
+      },
+      "tokens": {
+        "entrada": 2250,
+        "entradaCache": 0,
+        "salida": 348
+      }
+    }
+  }
+}

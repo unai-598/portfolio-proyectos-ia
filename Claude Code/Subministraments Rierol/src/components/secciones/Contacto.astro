@@ -1,0 +1,18 @@
+---
+// Sección Contacto (#contacto, CONTENIDO.md apartado 10). Sin formulario: el botón abre el correo del
+// visitante con la dirección del autor (AUTOR_CORREO) y el asunto ya escritos. Sin correo en el .env,
+// el botón dice «Escribir a [PENDIENTE]» y no se puede pulsar.
+// Uso en index.astro: <Contacto />  (sustituye a la <Seccion id="contacto"> del esqueleto).
+import Seccion from '@/components/Seccion.astro'
+import Boton from '@/components/Boton.astro'
+import { AUTOR, PENDIENTE, mailtoAutor } from '@/data/negocio'
+import { T, rellenar } from '@/data/textos'
+
+const C = T.contacto
+const mailto = mailtoAutor()
+const textoBoton = rellenar(C.boton, { AUTOR_NOMBRE: mailto ? AUTOR.nombre : PENDIENTE })
+---
+
+<Seccion id="contacto" titular={C.titular} entradilla={C.texto}>
+  <Boton href={mailto ?? '#contacto'} desactivado={!mailto}>{textoBoton}</Boton>
+</Seccion>

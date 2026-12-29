@@ -1,0 +1,98 @@
+---
+// Sección Resumen (#resumen, CONTENIDO.md apartado 3, PRD apartado 4).
+// Los 3 números salen de evaluacion/ (src/data/evaluacion.ts) y son del modelo elegido para la demo.
+// Si falta un dato, <Dato valor={null}> enseña «Pendiente de medir».
+// Uso en index.astro: <Resumen />  (sustituye a la <Seccion id="resumen"> del esqueleto).
+import Seccion from '@/components/Seccion.astro'
+import Dato from '@/components/Dato.astro'
+import Boton from '@/components/Boton.astro'
+import { EVALUACION } from '@/data/evaluacion'
+import { AUTOR } from '@/data/negocio'
+import { T, rellenar } from '@/data/textos'
+import { textoCostePedido } from '@/lib/ahorro'
+import { fecha, numero, porcentaje } from '@/lib/formato'
+
+const R = T.resumen
+const N = R.numeros
+const { demo, cuentaDelCaso, prueba, modeloDemo } = EVALUACION
+
+const lineas = demo?.lineasCorrectas ?? null
+const coste = demo?.costePorPedido ?? null
+const horas = cuentaDelCaso.horasMes
+
+const valorLineas = lineas === null ? null : rellenar(N.lineasCorrectas.valor, { porcentaje: porcentaje(lineas) })
+const valorCoste = coste === null ? null : rellenar(N.costePorPedido.valor, { coste: textoCostePedido(coste) })
+const valorHoras = horas === null ? null : rellenar(N.horasAhorradas.valor, { horas: numero(horas, 1) })
+
+// «En la prueba con {n} pedidos» solo cuando hay número que enseñar.
+const notaLineas = demo ? rellenar(N.lineasCorrectas.nota, { n: demo.pedidos }) : undefined
+const medidoCon = demo && prueba && modeloDemo ? rellenar(R.medidoCon, { modelo: modeloDemo, fecha: fecha(prueba.fecha) }) : null
+const aviso = rellenar(R.aviso, { AUTOR_NOMBRE: AUTOR.nombre })
+---
+
+<Seccion id="resumen" nivel={1} antetitulo={R.antetitulo} titular={R.titular} entradilla={R.entradilla} class="resumen">
+  <div class="resumen__cuerpo">
+    <div class="resumen__numeros">
+      <div class="resumen__rejilla">
+        <Dato etiqueta={N.lineasCorrectas.etiqueta} valor={valorLineas} nota={notaLineas} />
+        <Dato etiqueta={N.costePorPedido.etiqueta} valor={valorCoste} nota={N.costePorPedido.nota} />
+        <Dato etiqueta={N.horasAhorradas.etiqueta} valor={valorHoras} nota={N.horasAhorradas.nota} />
+      </div>
+      {medidoCon && <p class="texto-pequeno texto-suave">{medidoCon}</p>}
+    </div>
+
+    <p class="resumen__frase">{R.fraseDestacada}</p>
+
+    <div class="resumen__acciones">
+      <Boton href="#herramienta">{R.boton}</Boton>
+      <a href="#resultados" class="resumen__secundario">{R.enlaceSecundario}</a>
+    </div>
+
+    <p class="resumen__aviso texto-pequeno texto-suave">{aviso}</p>
+  </div>
+</Seccion>
+
+<style>
+  .resumen__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-6);
+  }
+  .resumen__numeros {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-3);
+  }
+  .resumen__rejilla {
+    display: grid;
+    gap: var(--esp-3);
+  }
+  @media (min-width: 40em) {
+    .resumen__rejilla {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--esp-4);
+    }
+  }
+  .resumen__frase {
+    max-width: var(--ancho-texto);
+    padding-left: var(--esp-4);
+    border-left: 3px solid var(--color-acento);
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .resumen__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-3) var(--esp-5);
+  }
+  .resumen__secundario {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .resumen__aviso {
+    max-width: var(--ancho-texto);
+  }
+</style>

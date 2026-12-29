@@ -1,0 +1,78 @@
+---
+// Número destacado con su etiqueta y nota (Resumen: 3 números; Resultados: medidas y tiempos).
+// Si el valor aún no existe (no hay dato en evaluacion/), pasar `valor={null}`: se ve «Pendiente de medir».
+//
+// Uso:
+//   <Dato etiqueta="Líneas correctas" valor="92,3 %" nota="En la prueba con 100 pedidos" />
+//   <Dato etiqueta="Horas ahorradas al mes" valor={null} nota="Con las suposiciones del caso" />
+//
+// Props:
+//   etiqueta  Texto encima del número.
+//   valor     Texto ya formateado (con src/lib/formato.ts) o null.
+//   nota      Texto pequeño debajo (opcional).
+//   destacado true para la tarjeta con borde azul petróleo (p. ej. «Errores colados en verde», el más importante).
+//   class     Clases extra.
+// Slot «etiqueta-extra»: p. ej. una <Etiqueta> «Suposición del caso» junto a la etiqueta.
+import { T } from '@/data/textos'
+
+interface Props {
+  etiqueta: string
+  valor: string | null
+  nota?: string
+  destacado?: boolean
+  class?: string
+}
+const { etiqueta, valor, nota, destacado = false, class: clase } = Astro.props
+---
+
+<div class:list={['dato tarjeta', { 'dato--destacado': destacado }, clase]}>
+  <p class="dato__etiqueta">{etiqueta}<slot name="etiqueta-extra" /></p>
+  {
+    valor === null ? (
+      <p class="dato__valor dato__valor--pendiente pendiente">{T.pendienteDeMedir}</p>
+    ) : (
+      <p class="dato__valor">{valor}</p>
+    )
+  }
+  {nota && <p class="dato__nota">{nota}</p>}
+</div>
+
+<style>
+  .dato {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+    padding: var(--esp-5);
+    min-width: 0;
+  }
+  .dato--destacado {
+    border-color: var(--color-acento-borde);
+    box-shadow: inset 0 0 0 1px var(--color-acento-borde);
+  }
+  .dato__etiqueta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-2);
+    font-size: var(--fs-pequeno);
+    font-weight: 500;
+    color: var(--color-texto-suave);
+  }
+  .dato__valor {
+    font-size: var(--fs-cifra);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .dato__valor--pendiente {
+    font-family: var(--fuente-texto);
+    font-size: var(--fs-h3);
+    font-weight: 500;
+  }
+  .dato__nota {
+    font-size: var(--fs-pequeno);
+    color: var(--color-texto-suave);
+  }
+</style>

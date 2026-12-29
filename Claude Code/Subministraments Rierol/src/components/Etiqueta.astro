@@ -1,0 +1,51 @@
+---
+// Etiqueta pequeña en pastilla: «Suposición del caso», «Medido en la prueba», «Usado en la demo», canal…
+// No es un estado de línea (para eso, <Estado>).
+//
+// Uso:
+//   <Etiqueta>{T.resultados.tusNumeros.etiquetaSuposicion}</Etiqueta>
+//   <Etiqueta tono="acento">{T.resultados.usadoEnDemo}</Etiqueta>
+//
+// Props:
+//   tono   'neutro' (gris, por defecto) · 'acento' (azul petróleo suave).
+//   punto  true para un punto de color delante (como en las referencias visuales).
+//   class  Clases extra.
+interface Props {
+  tono?: 'neutro' | 'acento'
+  punto?: boolean
+  class?: string
+}
+const { tono = 'neutro', punto = false, class: clase } = Astro.props
+---
+
+<span class:list={['etiqueta', `etiqueta--${tono}`, { 'etiqueta--punto': punto }, clase]}><slot /></span>
+
+<style is:global>
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.1em 0.6em;
+    border: 1px solid var(--color-borde-fuerte);
+    border-radius: var(--radio-pastilla);
+    background: var(--color-superficie);
+    color: var(--color-texto-suave);
+    font-size: var(--fs-mini);
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .etiqueta--acento {
+    border-color: var(--color-acento-borde);
+    background: var(--color-acento-suave);
+    color: var(--color-acento);
+  }
+  .etiqueta--punto::before {
+    content: '';
+    flex: none;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+</style>

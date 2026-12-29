@@ -1,0 +1,502 @@
+---
+// Sección Resultados (#resultados, CONTENIDO.md apartado 9, PRD apartado 5 «Resultados»).
+// «Ningún número de la web se escribe a mano»: todo sale de evaluacion/ (src/data/evaluacion.ts).
+// Sin resultados.json o sin tiempos.json, en su sitio sale «Pendiente de medir».
+// La calculadora «Pon tus números» rehace la cuenta en el navegador con la misma función (src/lib/ahorro.ts).
+// Uso en index.astro: <Resultados />  (sustituye a la <Seccion id="resultados"> del esqueleto).
+import Seccion from '@/components/Seccion.astro'
+import Dato from '@/components/Dato.astro'
+import Etiqueta from '@/components/Etiqueta.astro'
+import Aviso from '@/components/Aviso.astro'
+import Boton from '@/components/Boton.astro'
+import { EVALUACION } from '@/data/evaluacion'
+import { GITHUB } from '@/data/negocio'
+import { T, rellenar } from '@/data/textos'
+import { textoCampo, textoCostePedido, textosCuenta } from '@/lib/ahorro'
+import { fecha, numero, porcentaje } from '@/lib/formato'
+
+const R = T.resultados
+const M = R.medidas
+const { prueba, modelos, modeloDemo, tarifas, tiempos, suposiciones, medido, cuentaDelCaso } = EVALUACION
+
+const entradilla = prueba ? rellenar(R.entradilla, { n: prueba.datos.n }) : undefined
+const datosPrueba = prueba ? rellenar(R.datosPrueba, { ...prueba.datos, difíciles: prueba.datos.dificiles, fecha: fecha(prueba.fecha) }) : null
+
+type Medidas = NonNullable<(typeof modelos)[number]['medidas']>
+const filas: { clave: string; etiqueta: string; explicacion: string; valor: (m: Medidas) => string | null; destacada?: boolean }[] = [
+  {
+    clave: 'lineas',
+    ...M.lineasCorrectas,
+    valor: (m) => (m.lineasCorrectas === null ? null : rellenar(M.lineasCorrectas.valor, { porcentaje: porcentaje(m.lineasCorrectas) })),
+  },
+  {
+    clave: 'perfectos',
+    ...M.pedidosPerfectos,
+    valor: (m) => (m.pedidosPerfectos === null ? null : rellenar(M.pedidosPerfectos.valor, { porcentaje: porcentaje(m.pedidosPerfectos) })),
+  },
+  {
+    clave: 'verdes',
+    ...M.erroresEnVerde,
+    destacada: true,
+    valor: (m) => rellenar(M.erroresEnVerde.valor, { X: m.verdesMal, Y: m.verdes }),
+  },
+  {
+    clave: 'coste',
+    ...M.costePorPedido,
+    valor: (m) => (m.costePorPedido === null ? null : rellenar(M.costePorPedido.valor, { coste: textoCostePedido(m.costePorPedido) })),
+  },
+]
+
+const notaPrecios =
+  prueba && tarifas
+    ? rellenar(R.notaPrecios, {
+        'fecha de la tarifa': fecha(tarifas.fecha),
+        cambio: numero(prueba.cambio.usdEur, 4),
+        fecha: fecha(prueba.cambio.fecha),
+      })
+    : null
+
+const Ti = R.tiempos
+const minutos = (v: number) => numero(v, 1)
+const tAMano = tiempos ? rellenar(Ti.aMano.valor, { minutos: minutos(tiempos.aMano) }) : null
+const tRevisando = tiempos ? rellenar(Ti.revisando.valor, { minutos: minutos(tiempos.revisando) }) : null
+const tAhorro = tiempos ? rellenar(Ti.ahorro.valor, { minutos: minutos(tiempos.aMano - tiempos.revisando) }) : null
+
+const C = R.cuenta
+const N = R.tusNumeros
+const resultadosCuenta = textosCuenta(cuentaDelCaso)
+
+const campos = [
+  { clave: 'pedidosDia', etiqueta: N.campos.pedidosDia, unidad: null },
+  { clave: 'diasLaborables', etiqueta: N.campos.diasLaborables, unidad: null },
+  { clave: 'precioHora', etiqueta: N.campos.precioHora, unidad: '€' },
+  { clave: 'precioProyecto', etiqueta: N.campos.precioProyecto, unidad: '€' },
+  { clave: 'mantenimiento', etiqueta: N.campos.mantenimiento, unidad: '€' },
+] as const
+
+const Rp = R.repetir
+/** Los textos de 9.5 marcan nombres de archivo y órdenes con `comillas invertidas`: se ven como código. */
+const trozos = (texto: string) => texto.split('`').map((t, i) => ({ t, codigo: i % 2 === 1 }))
+---
+
+<Seccion id="resultados" titular={R.titular} entradilla={entradilla} fondo="superficie">
+  <div class="resultados">
+    <Aviso class="resultados__como">{R.comoSeHizo}</Aviso>
+    {datosPrueba && <p class="texto-pequeno texto-suave cifras">{datosPrueba}</p>}
+
+    <table class="modelos">
+      <thead>
+        <tr>
+          <td></td>
+          {
+            modelos.map(({ modelo }) => (
+              <th scope="col">
+                <span class="modelos__nombre mono">{modelo}</span>
+                {modelo === modeloDemo && <Etiqueta tono="acento">{R.usadoEnDemo}</Etiqueta>}
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          filas.map((f) => (
+            <tr class:list={{ 'modelos__fila--destacada': f.destacada }}>
+              <th scope="row">
+                <span class="modelos__etiqueta">{f.etiqueta}</span>
+                <span class="modelos__explicacion">{f.explicacion}</span>
+              </th>
+              {modelos.map(({ medidas }) => {
+                const v = medidas ? f.valor(medidas) : null
+                return v === null ? <td class="pendiente">{T.pendienteDeMedir}</td> : <td class="cifras modelos__valor">{v}</td>
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    {notaPrecios && <p class="texto-pequeno texto-suave">{notaPrecios}</p>}
+
+    <div class="resultados__bloque">
+      <h3>{Ti.subtitulo}</h3>
+      <div class="tiempos">
+        <Dato etiqueta={Ti.aMano.etiqueta} valor={tAMano} />
+        <Dato etiqueta={Ti.revisando.etiqueta} valor={tRevisando} />
+        <Dato etiqueta={Ti.ahorro.etiqueta} valor={tAhorro} destacado />
+      </div>
+      {tiempos && <p class="texto-pequeno texto-suave resultados__texto">{Ti.comoSeMidio}</p>}
+      {tiempos && <p class="texto-pequeno texto-suave resultados__texto">{Ti.quienMidio}</p>}
+    </div>
+
+    <div class="calculadora" data-calculadora data-medido={JSON.stringify(medido)} data-caso={JSON.stringify(suposiciones)}>
+      <form class="calculadora__form tarjeta" novalidate aria-labelledby="tus-numeros-titulo">
+        <h3 id="tus-numeros-titulo">{N.subtitulo}</h3>
+        <p class="texto-suave">{N.entradilla}</p>
+        {
+          campos.map((c) => (
+            <div class="campo">
+              <div class="campo__cabecera">
+                <label for={`campo-${c.clave}`}>{c.etiqueta}</label>
+                <Etiqueta>
+                  <span id={`suposicion-${c.clave}`}>{N.etiquetaSuposicion}</span>
+                </Etiqueta>
+              </div>
+              <div class="campo__entrada">
+                <input
+                  id={`campo-${c.clave}`}
+                  name={c.clave}
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  maxlength="10"
+                  value={textoCampo(suposiciones[c.clave])}
+                  data-campo={c.clave}
+                  aria-describedby={`suposicion-${c.clave} error-${c.clave}`}
+                />
+                {c.unidad && <span class="campo__unidad">{c.unidad}</span>}
+              </div>
+              <p class="campo__error" id={`error-${c.clave}`} hidden />
+            </div>
+          ))
+        }
+        <Boton variante="secundario" data-reiniciar>{N.botonReiniciar}</Boton>
+      </form>
+
+      <div class="cuenta">
+        <h3>{C.subtitulo}</h3>
+        <ol class="cuenta__pasos">
+          {
+            C.pasos.map((p, i) => (
+              <li class="cuenta__paso">
+                <span class="cuenta__nombre">{p.paso}</span>
+                <span class="cuenta__formula mono">{p.formula}</span>
+                <output
+                  class:list={['cuenta__resultado cifras', { pendiente: resultadosCuenta[i] === C.pendiente }]}
+                  data-resultado={i}
+                  aria-live="polite"
+                >
+                  {resultadosCuenta[i]}
+                </output>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+
+    <div class="resultados__bloque resultados__texto">
+      <h3>{Rp.subtitulo}</h3>
+      <p>{trozos(Rp.texto).map(({ t, codigo }) => (codigo ? <code>{t}</code> : t))}</p>
+      <ol class="repetir__pasos">
+        {Rp.pasos.map((p) => <li>{trozos(p).map(({ t, codigo }) => (codigo ? <code>{t}</code> : t))}</li>)}
+      </ol>
+      <Aviso tipo="atencion">{Rp.aviso}</Aviso>
+      <p><a href={GITHUB.evaluacion} rel="noopener">{Rp.enlace}</a></p>
+    </div>
+  </div>
+</Seccion>
+
+<script>
+  import { T } from '@/data/textos'
+  import { calcularCuenta, leerNumero, textoCampo, textosCuenta, type Medido } from '@/lib/ahorro'
+  import type { Suposiciones } from '@/lib/evaluacion'
+
+  const N = T.resultados.tusNumeros
+  type Clave = keyof Suposiciones
+
+  document.querySelectorAll<HTMLElement>('[data-calculadora]').forEach((raiz) => {
+    const medido = JSON.parse(raiz.dataset.medido ?? '{}') as Medido
+    const caso = JSON.parse(raiz.dataset.caso ?? '{}') as Suposiciones
+    const form = raiz.querySelector('form')
+    const entradas = [...raiz.querySelectorAll<HTMLInputElement>('[data-campo]')]
+    const salidas = [...raiz.querySelectorAll<HTMLOutputElement>('[data-resultado]')]
+    if (!form) return
+
+    const error = (clave: Clave, valor: number | null): string | null => {
+      if (clave === 'diasLaborables') return valor === null || valor < 1 || valor > 31 ? N.errorDias : null
+      return valor === null || valor <= 0 ? N.errorCampo : null
+    }
+
+    const rehacer = () => {
+      const valores = {} as Suposiciones
+      let bien = true
+      for (const entrada of entradas) {
+        const clave = entrada.dataset.campo as Clave
+        const valor = leerNumero(entrada.value)
+        const mensaje = error(clave, valor)
+        const p = raiz.querySelector<HTMLElement>(`#error-${clave}`)
+        if (p) {
+          p.textContent = mensaje ?? ''
+          p.hidden = !mensaje
+        }
+        if (mensaje) {
+          entrada.setAttribute('aria-invalid', 'true')
+          bien = false
+        } else {
+          entrada.removeAttribute('aria-invalid')
+          valores[clave] = valor as number
+        }
+      }
+      // Con un campo mal escrito, la cuenta se queda como estaba hasta que se corrige.
+      if (!bien) return
+      const textos = textosCuenta(calcularCuenta(valores, medido))
+      salidas.forEach((salida, i) => {
+        if (salida.textContent !== textos[i]) salida.textContent = textos[i] ?? ''
+        salida.classList.toggle('pendiente', textos[i] === T.resultados.cuenta.pendiente)
+      })
+    }
+
+    form.addEventListener('input', rehacer)
+    form.addEventListener('submit', (e) => e.preventDefault())
+    raiz.querySelector('[data-reiniciar]')?.addEventListener('click', () => {
+      for (const entrada of entradas) entrada.value = textoCampo(caso[entrada.dataset.campo as Clave])
+      rehacer()
+    })
+  })
+</script>
+
+<style>
+  .resultados {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-5);
+  }
+  .resultados__como {
+    max-width: var(--ancho-texto);
+  }
+  .resultados__bloque {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+    margin-top: var(--esp-5);
+  }
+  .resultados__texto {
+    max-width: var(--ancho-texto);
+  }
+
+  /* Una columna por modelo (CONTENIDO.md 9.1). A 375 px cabe sin mover la página de lado. */
+  .modelos {
+    table-layout: fixed;
+    font-size: var(--fs-pequeno);
+  }
+  .modelos th,
+  .modelos td {
+    padding: var(--esp-3) var(--esp-2);
+    border-bottom: 1px solid var(--color-borde);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .modelos thead th,
+  .modelos thead td {
+    border-bottom-color: var(--color-borde-fuerte);
+    width: 32%;
+  }
+  .modelos thead td {
+    width: 36%;
+  }
+  .modelos thead th {
+    font-weight: 600;
+  }
+  .modelos__nombre {
+    display: block;
+    margin-bottom: var(--esp-1);
+    font-size: var(--fs-mini); /* en el móvil, «gpt-5.4-mini» cabe en 1 línea */
+  }
+  .modelos tbody th {
+    font-weight: 400;
+  }
+  /* En el móvil la columna es estrecha: la etiqueta «Usado en la demo» se parte en 2 líneas. */
+  .modelos :global(.etiqueta) {
+    white-space: normal;
+  }
+  .modelos__etiqueta {
+    display: block;
+    font-weight: 600;
+  }
+  .modelos__explicacion {
+    display: block;
+    margin-top: var(--esp-1);
+    color: var(--color-texto-suave);
+    font-size: var(--fs-mini);
+    line-height: 1.45;
+  }
+  .modelos__valor {
+    font-size: var(--fs-base);
+    font-weight: 500;
+  }
+  .modelos__fila--destacada th,
+  .modelos__fila--destacada td {
+    background: var(--color-acento-suave);
+  }
+  @media (min-width: 40em) {
+    .modelos th,
+    .modelos td {
+      padding: var(--esp-4);
+    }
+    .modelos__nombre {
+      font-size: 0.94em;
+    }
+    .modelos__explicacion {
+      font-size: var(--fs-pequeno);
+    }
+    .modelos__valor {
+      font-size: var(--fs-h3);
+    }
+  }
+
+  .tiempos {
+    display: grid;
+    gap: var(--esp-3);
+  }
+  /* «1,7 min por pedido» es más largo que un número suelto: cifra algo menor para que no se parta en 3 líneas */
+  .tiempos :global(.dato) {
+    justify-content: space-between;
+  }
+  .tiempos :global(.dato__valor) {
+    font-size: 1.75rem;
+  }
+  @media (min-width: 40em) {
+    .tiempos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--esp-4);
+    }
+    .tiempos :global(.dato__valor) {
+      font-size: clamp(1.125rem, 0.35rem + 1.75vw, 2rem);
+    }
+  }
+
+  /* Pon tus números + la cuenta: lado a lado en el ordenador */
+  .calculadora {
+    display: grid;
+    gap: var(--esp-5);
+    margin-top: var(--esp-5);
+    align-items: start;
+  }
+  @media (min-width: 60em) {
+    .calculadora {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--esp-6);
+    }
+  }
+  .calculadora__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+    padding: var(--esp-5);
+    min-width: 0;
+  }
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-1);
+  }
+  .campo__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-1) var(--esp-2);
+  }
+  .campo__cabecera label {
+    font-weight: 500;
+  }
+  .campo__entrada {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+  }
+  .campo__entrada input {
+    width: 100%;
+    max-width: 12rem;
+    min-height: 44px;
+    padding: var(--esp-2) var(--esp-3);
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio-s);
+    background: var(--color-superficie);
+    font-family: var(--fuente-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .campo__entrada input[aria-invalid='true'] {
+    border-color: var(--color-no-encuentro);
+    border-width: 2px;
+  }
+  .campo__unidad {
+    color: var(--color-texto-suave);
+  }
+  .campo__error {
+    color: var(--color-no-encuentro);
+    font-size: var(--fs-pequeno);
+    font-weight: 500;
+  }
+  .calculadora__form :global(.boton) {
+    align-self: flex-start;
+  }
+
+  .cuenta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+    min-width: 0;
+  }
+  .cuenta__pasos {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    list-style: none;
+    counter-reset: paso;
+  }
+  .cuenta__paso {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--esp-1) var(--esp-3);
+    padding-block: var(--esp-4);
+    border-bottom: 1px solid var(--color-borde);
+    counter-increment: paso;
+  }
+  .cuenta__paso:first-child {
+    border-top: 1px solid var(--color-borde);
+  }
+  .cuenta__paso::before {
+    content: counter(paso);
+    grid-row: span 3;
+    font-family: var(--fuente-mono);
+    color: var(--color-texto-suave);
+  }
+  .cuenta__nombre {
+    font-weight: 600;
+  }
+  .cuenta__formula {
+    color: var(--color-texto-suave);
+    font-size: var(--fs-pequeno);
+  }
+  .cuenta__resultado {
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .cuenta__resultado.pendiente {
+    font-family: var(--fuente-texto);
+    font-size: var(--fs-base);
+  }
+  @media (min-width: 40em) {
+    .cuenta__paso {
+      grid-template-columns: 2rem minmax(0, 1fr) fit-content(45%);
+    }
+    .cuenta__paso::before {
+      grid-row: span 2;
+    }
+    .cuenta__resultado {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      align-self: center;
+      text-align: right;
+    }
+  }
+
+  .repetir__pasos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+    padding-left: 1.4em;
+  }
+</style>
