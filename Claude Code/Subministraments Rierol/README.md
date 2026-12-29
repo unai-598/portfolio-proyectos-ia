@@ -38,7 +38,16 @@ Astro 7.5 (web estática, TypeScript estricto), CSS propio, IBM Plex servida des
 
 ## Cómo se hizo
 
-Con Claude Code y un orden fijo, documentado en [`CLAUDE.md`](CLAUDE.md): requisitos en [`PRD.md`](PRD.md), textos en [`CONTENIDO.md`](CONTENIDO.md), imágenes en [`ASSETS.md`](ASSETS.md), construcción, revisión y notas legales en [`LEGAL-NOTAS.md`](LEGAL-NOTAS.md). Para qué sirve cada archivo: [`MAPA-ARCHIVOS.md`](MAPA-ARCHIVOS.md).
+La web se hizo con Claude Code, paso a paso y en este orden:
+
+1. **Requisitos:** qué tiene que tener la web y cómo se comprueba que está bien. Están en [`PRD.md`](PRD.md).
+2. **Textos:** todo lo que se lee en la web, escrito antes de construirla. Están en [`CONTENIDO.md`](CONTENIDO.md).
+3. **Fotos con IA:** las 2 de la demo y las 15 de la prueba. La lista y lo que se pidió para cada una están en [`ASSETS.md`](ASSETS.md).
+4. **Construcción:** las páginas, la herramienta y la prueba de los 100 pedidos.
+5. **Revisión:** repaso de toda la web en ordenador y móvil para corregir fallos.
+6. **Páginas legales:** el aviso legal y la privacidad. En [`LEGAL-NOTAS.md`](LEGAL-NOTAS.md) está apuntado qué datos trata la web y quién los recibe.
+
+Las reglas del proyecto y el historial de cambios, con fecha, están en [`CLAUDE.md`](CLAUDE.md). Para saber qué hace cada archivo, mira [`MAPA-ARCHIVOS.md`](MAPA-ARCHIVOS.md).
 
 ## Puesta en marcha
 
