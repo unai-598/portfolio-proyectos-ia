@@ -27,7 +27,8 @@ Los pedidos y las fotos se prepararon con IA, y la letra real puede ser más dif
 ## Cómo funciona
 
 - El navegador no habla con OpenAI: envía el pedido a la función `procesar-pedido` de Supabase (`supabase/functions/procesar-pedido/`), la única que tiene la clave.
-- La IA lee el pedido y después elige entre los productos parecidos que encuentra el buscador. **No recibe precios ni hace cuentas:** del catálogo, los colores, los importes y los totales se encarga el código sin IA de `src/lib/reglas/`, que es el mismo en la demo y en la prueba.
+- **Qué hace la IA:** lee el pedido (qué productos pide el cliente y cuántos) y, entre los productos parecidos que encuentra el buscador del catálogo, elige el que corresponde.
+- **Qué no hace la IA:** poner precios ni calcular importes, para que no pueda inventárselos. De eso se encarga el código sin IA de `src/lib/reglas/`: toma el precio de cada producto del catálogo, calcula los importes, el IVA y el total, y decide el color de cada línea. Es el mismo código en la demo y en la prueba.
 - El registro de uso no guarda ni el pedido ni la IP (solo un código sacado de ella) y se borra a los 7 días. Cada visitante puede probar 8 pedidos por hora y 20 al día.
 - Los 9 ejemplos usan respuestas guardadas de la prueba, así que se abren al momento y sin gastar.
 
